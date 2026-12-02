@@ -1,0 +1,104 @@
+import { Link } from 'react-router-dom'
+import { FAMILIES, inkFor } from '../lib/content'
+import { AXIS_BY_ID, pctFirstPole } from '../lib/scoring'
+import type { AxisScore, Ideology } from '../lib/types'
+
+export function FamilyChip({ family }: { family: string }) {
+  const f = FAMILIES[family]
+  return (
+    <span className="chip" style={{ background: f?.colour, color: f?.ink }}>
+      {family}
+    </span>
+  )
+}
+
+export function IdeologyChip({ ideology, sim }: { ideology: Ideology; sim?: number }) {
+  return (
+    <Link to={`/library/${ideology.slug}`} className="ichip" style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
+      <span>{ideology.name}</span>
+      {sim !== undefined && <b>{sim}%</b>}
+    </Link>
+  )
+}
+
+/** Two-sided bar: both poles named, both percentages shown (plan section 8). */
+export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: boolean }) {
+  const axis = AXIS_BY_ID[score.axisId]
+  if (axis.kind === 'position') {
+    return (
+      <div className="axis">
+        <div className="axis-head">
+          <span className="axis-name">{axis.id}. {axis.name}</span>
+          <span className="axis-pos">{score.position ?? 'not enough answers'}</span>
+        </div>
+        <div className="positions">
+          {axis.positions!.map((p) => (
+            <span key={p} className={p === score.position ? 'pos on' : 'pos'}>{p}</span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  const [a, b] = axis.poles!
+  if (score.score == null) {
+    return (
+      <div className="axis muted">
+        <div className="axis-head"><span className="axis-name">{axis.id}. {axis.name}</span><span>not answered</span></div>
+      </div>
+    )
+  }
+  const pa = pctFirstPole(score.score)
+  return (
+    <div className="axis">
+      <div className="axis-head">
+        <span className="axis-name">{axis.id}. {axis.name}</span>
+        <span className={`conf conf-${score.confidence}`}>{score.confidence === 'none' ? '' : `${score.confidence} confidence`}</span>
+      </div>
+      <div className="bar" role="img" aria-label={`${a} ${pa}%, ${b} ${100 - pa}%`}>
+        <div className="bar-a" style={{ width: `${pa}%` }}><span>{pa >= 12 ? `${pa}%` : ''}</span></div>
+        <div className="bar-b" style={{ width: `${100 - pa}%` }}><span>{100 - pa >= 12 ? `${100 - pa}%` : ''}</span></div>
+      </div>
+      <div className="poles"><span>{a}</span><span>{b}</span></div>
+      {showFacets && score.facets.length > 1 && (
+        <div className="facets">
+          {score.facets.map((f) => {
+            const p = f.score == null ? null : pctFirstPole(f.score)
+            return (
+              <div className="facet" key={f.name}>
+                <span className="facet-name">{f.name}</span>
+                {f.n < 2 || p == null ? (
+                  <span className="facet-na">not enough answers</span>
+                ) : (
+                  <div className="fbar"><div style={{ width: `${p}%` }} /><span>{p}% / {100 - p}%</span></div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function Spider({ series, axes }: { series: { name: string; colour: string; values: (number | null)[] }[]; axes: string[] }) {
+  const N = axes.length, R = 150, cx = 200, cy = 190
+  const pt = (i: number, v: number) => {
+    const ang = (Math.PI * 2 * i) / N - Math.PI / 2
+    const r = ((v + 2) / 4) * R
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]
+  }
+  return (
+    <svg viewBox="0 0 400 390" className="spider" role="img" aria-label="Comparison chart">
+      {[0.25, 0.5, 0.75, 1].map((k) => (
+        <polygon key={k} points={axes.map((_, i) => pt(i, k * 4 - 2).join(',')).join(' ')} className="grid" />
+      ))}
+      {axes.map((a, i) => {
+        const [x, y] = pt(i, 2.35)
+        return <text key={a} x={x} y={y} className="spider-label" textAnchor="middle" dominantBaseline="middle">{a}</text>
+      })}
+      {series.map((s) => (
+        <polygon key={s.name} points={s.values.map((v, i) => pt(i, v ?? 0).join(',')).join(' ')} style={{ fill: s.colour, stroke: s.colour }} className="series" />
+      ))}
+    </svg>
+  )
+}

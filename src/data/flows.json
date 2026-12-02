@@ -1,0 +1,1846 @@
+{
+ "nodes": {
+  "family:Q2:6": {
+   "id": "family:Q2:6",
+   "code": "Q2",
+   "question": "Were the Enlightenment and the revolutions good?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Fascism"
+     }
+    },
+    {
+     "label": "Yes or mixed",
+     "family": {
+      "family": "Conservatism",
+      "modifier": "nationalist"
+     }
+    }
+   ]
+  },
+  "family:Q6:5": {
+   "id": "family:Q6:5",
+   "code": "Q6",
+   "question": "If nation and religion clashed, which side?",
+   "options": [
+    {
+     "label": "Religion",
+     "family": {
+      "family": "Religious politics"
+     }
+    },
+    {
+     "label": "Nation",
+     "next": "family:Q2:6"
+    }
+   ]
+  },
+  "family:Q5:4": {
+   "id": "family:Q5:4",
+   "code": "Q5",
+   "question": "Is religion or your nation the justification for your politics?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Conservatism"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q6:5"
+    }
+   ]
+  },
+  "family:Q4:3": {
+   "id": "family:Q4:3",
+   "code": "Q4",
+   "question": "Tradition and order above liberty and rights?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Liberalism",
+      "start": "L2"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q5:4"
+    }
+   ]
+  },
+  "family:Q3:2": {
+   "id": "family:Q3:2",
+   "code": "Q3",
+   "question": "Does the state exist in this society?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Liberalism",
+      "start": "L1a"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q4:3"
+    }
+   ]
+  },
+  "family:Q2:10": {
+   "id": "family:Q2:10",
+   "code": "Q2",
+   "question": "Were the Enlightenment and the revolutions good?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Fascism"
+     }
+    },
+    {
+     "label": "Yes or mixed",
+     "family": {
+      "family": "Socialism",
+      "modifier": "national liberation"
+     }
+    }
+   ]
+  },
+  "family:Q6:9": {
+   "id": "family:Q6:9",
+   "code": "Q6",
+   "question": "If nation and religion clashed, which side?",
+   "options": [
+    {
+     "label": "Religion",
+     "family": {
+      "family": "Religious politics"
+     }
+    },
+    {
+     "label": "Nation",
+     "next": "family:Q2:10"
+    }
+   ]
+  },
+  "family:Q5:8": {
+   "id": "family:Q5:8",
+   "code": "Q5",
+   "question": "Is religion or your nation the justification for your politics?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Socialism"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q6:9"
+    }
+   ]
+  },
+  "family:Q3:7": {
+   "id": "family:Q3:7",
+   "code": "Q3",
+   "question": "Does the state exist in this society?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Anarchism"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q5:8"
+    }
+   ]
+  },
+  "family:Q2:14": {
+   "id": "family:Q2:14",
+   "code": "Q2",
+   "question": "Were the Enlightenment and the revolutions good?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Fascism"
+     }
+    },
+    {
+     "label": "Yes or mixed",
+     "family": {
+      "family": "Conservatism",
+      "modifier": "nationalist"
+     }
+    }
+   ]
+  },
+  "family:Q6:13": {
+   "id": "family:Q6:13",
+   "code": "Q6",
+   "question": "If nation and religion clashed, which side?",
+   "options": [
+    {
+     "label": "Religion",
+     "family": {
+      "family": "Religious politics"
+     }
+    },
+    {
+     "label": "Nation",
+     "next": "family:Q2:14"
+    }
+   ]
+  },
+  "family:Q5:12": {
+   "id": "family:Q5:12",
+   "code": "Q5",
+   "question": "Is religion or your nation the justification for your politics?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Conservatism"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q6:13"
+    }
+   ]
+  },
+  "family:Q3:11": {
+   "id": "family:Q3:11",
+   "code": "Q3",
+   "question": "Does the state exist in this society?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Anarchism"
+     }
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q5:12"
+    }
+   ]
+  },
+  "family:Q2:16": {
+   "id": "family:Q2:16",
+   "code": "Q2",
+   "question": "Were the Enlightenment and the revolutions good?",
+   "options": [
+    {
+     "label": "Yes",
+     "family": {
+      "family": "Liberalism",
+      "start": "L2"
+     }
+    },
+    {
+     "label": "Mixed or no",
+     "family": {
+      "family": "Conservatism"
+     }
+    }
+   ]
+  },
+  "family:Q2:18": {
+   "id": "family:Q2:18",
+   "code": "Q2",
+   "question": "Were the Enlightenment and the revolutions good?",
+   "options": [
+    {
+     "label": "No",
+     "family": {
+      "family": "Fascism"
+     }
+    },
+    {
+     "label": "Yes or mixed",
+     "family": {
+      "family": "Conservatism",
+      "modifier": "nationalist"
+     }
+    }
+   ]
+  },
+  "family:Q6:17": {
+   "id": "family:Q6:17",
+   "code": "Q6",
+   "question": "If nation and religion clashed, which side?",
+   "options": [
+    {
+     "label": "Religion",
+     "family": {
+      "family": "Religious politics"
+     }
+    },
+    {
+     "label": "Nation",
+     "next": "family:Q2:18"
+    }
+   ]
+  },
+  "family:Q5:15": {
+   "id": "family:Q5:15",
+   "code": "Q5",
+   "question": "Is religion or your nation the justification for your politics?",
+   "options": [
+    {
+     "label": "No",
+     "next": "family:Q2:16"
+    },
+    {
+     "label": "Yes",
+     "next": "family:Q6:17"
+    }
+   ]
+  },
+  "family:Q1:1": {
+   "id": "family:Q1:1",
+   "code": "Q1",
+   "question": "What is the mode of production in this society?",
+   "options": [
+    {
+     "label": "Capitalism",
+     "next": "family:Q3:2"
+    },
+    {
+     "label": "Socialism",
+     "next": "family:Q3:7"
+    },
+    {
+     "label": "Something else (feudal, small property, religious)",
+     "next": "family:Q3:11"
+    },
+    {
+     "label": "Corporatism",
+     "next": "family:Q5:15"
+    }
+   ]
+  },
+  "Liberalism:L1a:20": {
+   "id": "Liberalism:L1a:20",
+   "code": "L1a",
+   "question": "Is a private-law monarchy better than democracy?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I009",
+     "resultName": "Paleolibertarianism"
+    },
+    {
+     "label": "No",
+     "result": "I008",
+     "resultName": "Anarcho-capitalism"
+    }
+   ]
+  },
+  "Liberalism:L4:23": {
+   "id": "Liberalism:L4:23",
+   "code": "L4",
+   "question": "Main reason for a small state?",
+   "options": [
+    {
+     "label": "Rational self-interest",
+     "result": "I007",
+     "resultName": "Objectivism"
+    },
+    {
+     "label": "Technology frees us from the state",
+     "result": "I014",
+     "resultName": "Technolibertarianism"
+    },
+    {
+     "label": "Free markets help the poor most",
+     "result": "I012",
+     "resultName": "Neoclassical liberalism"
+    },
+    {
+     "label": "Individual rights",
+     "result": "I006",
+     "resultName": "Libertarianism"
+    }
+   ]
+  },
+  "Liberalism:L3:22": {
+   "id": "Liberalism:L3:22",
+   "code": "L3",
+   "question": "Should land and natural resources belong to everyone?",
+   "options": [
+    {
+     "label": "Yes, one tax on land value",
+     "result": "I010",
+     "resultName": "Georgism"
+    },
+    {
+     "label": "Yes, an equal share for everyone",
+     "result": "I011",
+     "resultName": "Left-libertarianism"
+    },
+    {
+     "label": "No",
+     "next": "Liberalism:L4:23"
+    }
+   ]
+  },
+  "Liberalism:L5:24": {
+   "id": "Liberalism:L5:24",
+   "code": "L5",
+   "question": "Should tradition and religion guide society?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I005",
+     "resultName": "Conservative liberalism"
+    },
+    {
+     "label": "No",
+     "result": "I001",
+     "resultName": "Classical liberalism"
+    }
+   ]
+  },
+  "Liberalism:L5:25": {
+   "id": "Liberalism:L5:25",
+   "code": "L5",
+   "question": "Should tradition and religion guide society?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I005",
+     "resultName": "Conservative liberalism"
+    },
+    {
+     "label": "No",
+     "result": "I003",
+     "resultName": "Neoliberalism"
+    }
+   ]
+  },
+  "Liberalism:L6:26": {
+   "id": "Liberalism:L6:26",
+   "code": "L6",
+   "question": "Is freedom mainly not being under arbitrary power, kept by active citizens?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I013",
+     "resultName": "Civic republicanism"
+    },
+    {
+     "label": "No",
+     "result": "I002",
+     "resultName": "Social liberalism"
+    }
+   ]
+  },
+  "Liberalism:L7:27": {
+   "id": "Liberalism:L7:27",
+   "code": "L7",
+   "question": "Accept markets and globalisation, invest in skills?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I016",
+     "resultName": "Third Way"
+    },
+    {
+     "label": "No",
+     "result": "I015",
+     "resultName": "Social democracy"
+    }
+   ]
+  },
+  "Liberalism:L2:21": {
+   "id": "Liberalism:L2:21",
+   "code": "L2",
+   "question": "What should the state mainly do?",
+   "options": [
+    {
+     "label": "Only police, courts, defence",
+     "next": "Liberalism:L3:22"
+    },
+    {
+     "label": "Limited government, free trade",
+     "next": "Liberalism:L5:24"
+    },
+    {
+     "label": "Guarantee markets, privatise",
+     "next": "Liberalism:L5:25"
+    },
+    {
+     "label": "Strict rules for competition",
+     "result": "I004",
+     "resultName": "Ordoliberalism"
+    },
+    {
+     "label": "Regulate, provide welfare",
+     "next": "Liberalism:L6:26"
+    },
+    {
+     "label": "Full welfare state, strong unions",
+     "next": "Liberalism:L7:27"
+    }
+   ]
+  },
+  "Conservatism:C2a:30": {
+   "id": "Conservatism:C2a:30",
+   "code": "C2a",
+   "question": "What kind of monarchy?",
+   "options": [
+    {
+     "label": "Lords hold land under the king",
+     "result": "I020",
+     "resultName": "Feudal monarchy"
+    },
+    {
+     "label": "Estates share power",
+     "result": "I021",
+     "resultName": "Estates monarchy"
+    },
+    {
+     "label": "King chosen by the nobles",
+     "result": "I022",
+     "resultName": "Elective monarchy"
+    },
+    {
+     "label": "One ruler, full power",
+     "result": "I023",
+     "resultName": "Absolute monarchy"
+    },
+    {
+     "label": "A reforming ruler guided by reason",
+     "result": "I024",
+     "resultName": "Enlightened absolutism"
+    },
+    {
+     "label": "Only the rightful dynasty",
+     "result": "I027",
+     "resultName": "Legitimism"
+    },
+    {
+     "label": "Any monarchy",
+     "result": "I019",
+     "resultName": "Monarchism"
+    }
+   ]
+  },
+  "Conservatism:C2:29": {
+   "id": "Conservatism:C2:29",
+   "code": "C2",
+   "question": "What is at the centre of that order?",
+   "options": [
+    {
+     "label": "A monarchy",
+     "next": "Conservatism:C2a:30"
+    },
+    {
+     "label": "A sacred, esoteric tradition",
+     "result": "I036",
+     "resultName": "Traditionalist School"
+    },
+    {
+     "label": "A sovereign run like a company",
+     "result": "I037",
+     "resultName": "Neoreaction"
+    },
+    {
+     "label": "The old ways in general",
+     "result": "I018",
+     "resultName": "Reactionary"
+    }
+   ]
+  },
+  "Conservatism:C4a:33": {
+   "id": "Conservatism:C4a:33",
+   "code": "C4a",
+   "question": "Should the monarch keep real powers?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I025",
+     "resultName": "Limited constitutional monarchy"
+    },
+    {
+     "label": "No, ceremonial",
+     "result": "I026",
+     "resultName": "Parliamentary monarchy"
+    }
+   ]
+  },
+  "Conservatism:C4:32": {
+   "id": "Conservatism:C4:32",
+   "code": "C4",
+   "question": "What kind of conservative state?",
+   "options": [
+    {
+     "label": "A crown at the centre",
+     "next": "Conservatism:C4a:33"
+    },
+    {
+     "label": "Paternalist welfare",
+     "result": "I028",
+     "resultName": "One-nation conservatism"
+    },
+    {
+     "label": "Markets plus morality",
+     "result": "I031",
+     "resultName": "Fusionism"
+    },
+    {
+     "label": "Closed borders, protection",
+     "result": "I033",
+     "resultName": "Paleoconservatism"
+    },
+    {
+     "label": "Strong president, independence",
+     "result": "I030",
+     "resultName": "Gaullism"
+    },
+    {
+     "label": "Nation and faith over liberalism",
+     "result": "I034",
+     "resultName": "National conservatism"
+    },
+    {
+     "label": "State pursues the common good",
+     "result": "I035",
+     "resultName": "Postliberalism"
+    },
+    {
+     "label": "Spread democracy abroad",
+     "result": "I032",
+     "resultName": "Neoconservatism"
+    },
+    {
+     "label": "Gradual, prudent change",
+     "result": "I017",
+     "resultName": "Burkean conservatism"
+    },
+    {
+     "label": "Nation first, against immigration and elites",
+     "result": "I111",
+     "resultName": "Radical right populism"
+    }
+   ]
+  },
+  "Conservatism:C3:31": {
+   "id": "Conservatism:C3:31",
+   "code": "C3",
+   "question": "Should conservatives rule democratically?",
+   "options": [
+    {
+     "label": "No",
+     "result": "I029",
+     "resultName": "Authoritarian conservatism"
+    },
+    {
+     "label": "Yes",
+     "next": "Conservatism:C4:32"
+    }
+   ]
+  },
+  "Conservatism:C1:28": {
+   "id": "Conservatism:C1:28",
+   "code": "C1",
+   "question": "What should be conserved?",
+   "options": [
+    {
+     "label": "A pre-modern order, to be restored",
+     "next": "Conservatism:C2:29"
+    },
+    {
+     "label": "The existing order, changed slowly",
+     "next": "Conservatism:C3:31"
+    }
+   ]
+  },
+  "Socialism:N2a:37": {
+   "id": "Socialism:N2a:37",
+   "code": "N2a",
+   "question": "How?",
+   "options": [
+    {
+     "label": "Elections, mass movement",
+     "result": "I042",
+     "resultName": "Democratic socialism"
+    },
+    {
+     "label": "Gradual, expert-led",
+     "result": "I040",
+     "resultName": "Fabianism"
+    },
+    {
+     "label": "State-funded co-ops",
+     "result": "I039",
+     "resultName": "Lassalleanism"
+    }
+   ]
+  },
+  "Socialism:N2:36": {
+   "id": "Socialism:N2:36",
+   "code": "N2",
+   "question": "What builds it?",
+   "options": [
+    {
+     "label": "Model communities",
+     "result": "I038",
+     "resultName": "Utopian socialism"
+    },
+    {
+     "label": "Co-ops built now",
+     "result": "I046",
+     "resultName": "Cooperativism"
+    },
+    {
+     "label": "Self-governing guilds",
+     "result": "I041",
+     "resultName": "Guild socialism"
+    },
+    {
+     "label": "Councils negotiating plans",
+     "result": "I047",
+     "resultName": "Participatory economics"
+    },
+    {
+     "label": "Social firms in markets",
+     "result": "I043",
+     "resultName": "Market socialism"
+    },
+    {
+     "label": "The state, through reforms",
+     "next": "Socialism:N2a:37"
+    }
+   ]
+  },
+  "Socialism:N1:35": {
+   "id": "Socialism:N1:35",
+   "code": "N1",
+   "question": "Why socialism?",
+   "options": [
+    {
+     "label": "Ethics comes first",
+     "result": "I044",
+     "resultName": "Ethical socialism"
+    },
+    {
+     "label": "Our traditional communal life",
+     "result": "I045",
+     "resultName": "African socialism"
+    },
+    {
+     "label": "It works better for working people",
+     "next": "Socialism:N2:36"
+    }
+   ]
+  },
+  "Socialism:S2a:39": {
+   "id": "Socialism:S2a:39",
+   "code": "S2a",
+   "question": "Which method?",
+   "options": [
+    {
+     "label": "Class consciousness, Hegel",
+     "result": "I074",
+     "resultName": "Lukács, Korsch"
+    },
+    {
+     "label": "Hegemony, war of position",
+     "result": "I075",
+     "resultName": "Gramscianism"
+    },
+    {
+     "label": "Critical theory of culture",
+     "result": "I076",
+     "resultName": "Frankfurt School"
+    },
+    {
+     "label": "Structures without a subject",
+     "result": "I077",
+     "resultName": "Structural Marxism"
+    },
+    {
+     "label": "Alienation, young Marx",
+     "result": "I078",
+     "resultName": "Marxist humanism"
+    },
+    {
+     "label": "Analytic philosophy",
+     "result": "I080",
+     "resultName": "Analytical Marxism"
+    }
+   ]
+  },
+  "Socialism:S3a:41": {
+   "id": "Socialism:S3a:41",
+   "code": "S3a",
+   "question": "Who or what leads?",
+   "options": [
+    {
+     "label": "Workers' councils",
+     "result": "I071",
+     "resultName": "Council communism"
+    },
+    {
+     "label": "Mass spontaneous action",
+     "result": "I070",
+     "resultName": "Luxemburgism"
+    },
+    {
+     "label": "A party guarding a pure programme",
+     "result": "I072",
+     "resultName": "Bordigism"
+    },
+    {
+     "label": "No transition: communism at once",
+     "result": "I073",
+     "resultName": "Communization"
+    },
+    {
+     "label": "Workers' autonomy, refusal of work",
+     "result": "I079",
+     "resultName": "Autonomism"
+    },
+    {
+     "label": "A mass party winning a majority",
+     "result": "I049",
+     "resultName": "Orthodox Marxism"
+    },
+    {
+     "label": "A middle road, national autonomy",
+     "result": "I050",
+     "resultName": "Austro-Marxism"
+    },
+    {
+     "label": "Marx and Engels only",
+     "result": "I048",
+     "resultName": "Classical Marxism"
+    }
+   ]
+  },
+  "Socialism:S5a:44": {
+   "id": "Socialism:S5a:44",
+   "code": "S5a",
+   "question": "How should the party be built?",
+   "options": [
+    {
+     "label": "Independent Trotskyist parties",
+     "result": "I063",
+     "resultName": "Orthodox Trotskyism"
+    },
+    {
+     "label": "Inside mass reformist parties",
+     "result": "I067",
+     "resultName": "Grantism"
+    },
+    {
+     "label": "Reunified Fourth International",
+     "result": "I064",
+     "resultName": "Pabloism, USFI"
+    },
+    {
+     "label": "Democratic revolutions as steps",
+     "result": "I068",
+     "resultName": "Morenoism"
+    },
+    {
+     "label": "Nuclear war or aliens",
+     "result": "I069",
+     "resultName": "Posadism"
+    },
+    {
+     "label": "No firm view",
+     "result": "I062",
+     "resultName": "Trotskyism"
+    }
+   ]
+  },
+  "Socialism:S5:43": {
+   "id": "Socialism:S5:43",
+   "code": "S5",
+   "question": "What was the USSR?",
+   "options": [
+    {
+     "label": "Degenerated workers' state",
+     "next": "Socialism:S5a:44"
+    },
+    {
+     "label": "State capitalist",
+     "result": "I066",
+     "resultName": "Cliffism"
+    },
+    {
+     "label": "A new exploiting class",
+     "result": "I065",
+     "resultName": "Third Camp"
+    }
+   ]
+  },
+  "Socialism:S6a:46": {
+   "id": "Socialism:S6a:46",
+   "code": "S6a",
+   "question": "What does Maoism mean to you?",
+   "options": [
+    {
+     "label": "People's war is universal",
+     "result": "I055",
+     "resultName": "Marxism-Leninism-Maoism"
+    },
+    {
+     "label": "The leader's Thought is a new stage",
+     "result": "I056",
+     "resultName": "Gonzaloism"
+    },
+    {
+     "label": "Revolution only from the Global South",
+     "result": "I057",
+     "resultName": "Maoist Third-Worldism"
+    },
+    {
+     "label": "Mao's line for China and similar countries",
+     "result": "I054",
+     "resultName": "Maoism"
+    }
+   ]
+  },
+  "Socialism:S6:45": {
+   "id": "Socialism:S6:45",
+   "code": "S6",
+   "question": "Which model guides you?",
+   "options": [
+    {
+     "label": "USSR before and after 1956, Cuba, China, Vietnam, Laos",
+     "result": "I051",
+     "resultName": "Marxism-Leninism"
+    },
+    {
+     "label": "Stalin's USSR, not after 1956",
+     "result": "I052",
+     "resultName": "Anti-revisionism"
+    },
+    {
+     "label": "Albania under Hoxha",
+     "result": "I053",
+     "resultName": "Hoxhaism"
+    },
+    {
+     "label": "Mao's China",
+     "next": "Socialism:S6a:46"
+    },
+    {
+     "label": "Self-management outside both blocs",
+     "result": "I058",
+     "resultName": "Titoism"
+    },
+    {
+     "label": "A guerrilla band",
+     "result": "I060",
+     "resultName": "Guevarism"
+    },
+    {
+     "label": "Self-reliance under the leader",
+     "result": "I059",
+     "resultName": "Juche"
+    },
+    {
+     "label": "Parliamentary road, independent of Moscow",
+     "result": "I061",
+     "resultName": "Eurocommunism"
+    }
+   ]
+  },
+  "Socialism:S4:42": {
+   "id": "Socialism:S4:42",
+   "code": "S4",
+   "question": "Can socialism be built in one country?",
+   "options": [
+    {
+     "label": "No",
+     "next": "Socialism:S5:43"
+    },
+    {
+     "label": "Yes",
+     "next": "Socialism:S6:45"
+    }
+   ]
+  },
+  "Socialism:S3:40": {
+   "id": "Socialism:S3:40",
+   "code": "S3",
+   "question": "Is a vanguard party needed?",
+   "options": [
+    {
+     "label": "No",
+     "next": "Socialism:S3a:41"
+    },
+    {
+     "label": "Yes",
+     "next": "Socialism:S4:42"
+    }
+   ]
+  },
+  "Socialism:S2:38": {
+   "id": "Socialism:S2:38",
+   "code": "S2",
+   "question": "Is your Marxism mainly a method or a programme?",
+   "options": [
+    {
+     "label": "A method of analysis",
+     "next": "Socialism:S2a:39"
+    },
+    {
+     "label": "A programme for action",
+     "next": "Socialism:S3:40"
+    }
+   ]
+  },
+  "Socialism:S1:34": {
+   "id": "Socialism:S1:34",
+   "code": "S1",
+   "question": "How is socialism reached?",
+   "options": [
+    {
+     "label": "Moral persuasion, ethics or example",
+     "next": "Socialism:N1:35"
+    },
+    {
+     "label": "Laws of history, class struggle",
+     "next": "Socialism:S2:38"
+    }
+   ]
+  },
+  "Anarchism:A3a:50": {
+   "id": "Anarchism:A3a:50",
+   "code": "A3a",
+   "question": "Pay by work or by need?",
+   "options": [
+    {
+     "label": "By work",
+     "result": "I082",
+     "resultName": "Collectivist anarchism"
+    },
+    {
+     "label": "By need",
+     "result": "I083",
+     "resultName": "Anarcho-communism"
+    }
+   ]
+  },
+  "Anarchism:A3:49": {
+   "id": "Anarchism:A3:49",
+   "code": "A3",
+   "question": "How should anarchists organise?",
+   "options": [
+    {
+     "label": "Revolutionary unions",
+     "result": "I084",
+     "resultName": "Anarcho-syndicalism"
+    },
+    {
+     "label": "One unified organisation",
+     "result": "I085",
+     "resultName": "Platformism, especifismo"
+    },
+    {
+     "label": "One umbrella for all",
+     "result": "I086",
+     "resultName": "Synthesis anarchism"
+    },
+    {
+     "label": "Affinity groups, attack",
+     "result": "I087",
+     "resultName": "Insurrectionary anarchism"
+    },
+    {
+     "label": "No fixed form",
+     "next": "Anarchism:A3a:50"
+    }
+   ]
+  },
+  "Anarchism:A2:48": {
+   "id": "Anarchism:A2:48",
+   "code": "A2",
+   "question": "How is the economy organised?",
+   "options": [
+    {
+     "label": "Markets between worker-owners",
+     "result": "I081",
+     "resultName": "Mutualism"
+    },
+    {
+     "label": "Left open",
+     "result": "I096",
+     "resultName": "Anarchism without adjectives"
+    },
+    {
+     "label": "Collective ownership, by work or by need",
+     "next": "Anarchism:A3:49"
+    }
+   ]
+  },
+  "Anarchism:A4:51": {
+   "id": "Anarchism:A4:51",
+   "code": "A4",
+   "question": "Do individuals have natural rights?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I088",
+     "resultName": "Individualist anarchism"
+    },
+    {
+     "label": "No, rights are \"spooks\"",
+     "result": "I089",
+     "resultName": "Egoism (Stirner)"
+    }
+   ]
+  },
+  "Anarchism:A5:52": {
+   "id": "Anarchism:A5:52",
+   "code": "A5",
+   "question": "What is the problem?",
+   "options": [
+    {
+     "label": "Industry and ecological damage",
+     "result": "I093",
+     "resultName": "Green anarchism"
+    },
+    {
+     "label": "Civilisation itself",
+     "result": "I094",
+     "resultName": "Anarcho-primitivism"
+    },
+    {
+     "label": "Hierarchy over nature: municipal assemblies",
+     "result": "I092",
+     "resultName": "Communalism (Bookchin)"
+    }
+   ]
+  },
+  "Anarchism:A1:47": {
+   "id": "Anarchism:A1:47",
+   "code": "A1",
+   "question": "What is at the centre of your anarchism?",
+   "options": [
+    {
+     "label": "The economy and class",
+     "next": "Anarchism:A2:48"
+    },
+    {
+     "label": "The free individual",
+     "next": "Anarchism:A4:51"
+    },
+    {
+     "label": "Patriarchy",
+     "result": "I090",
+     "resultName": "Anarcha-feminism"
+    },
+    {
+     "label": "Nature and civilisation",
+     "next": "Anarchism:A5:52"
+    },
+    {
+     "label": "Coercion as un-Christian",
+     "result": "I091",
+     "resultName": "Christian anarchism"
+    },
+    {
+     "label": "The left itself",
+     "result": "I095",
+     "resultName": "Post-left anarchy"
+    }
+   ]
+  },
+  "Fascism:F1a:54": {
+   "id": "Fascism:F1a:54",
+   "code": "F1a",
+   "question": "After winning, replace the system with a new order?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I106",
+     "resultName": "Neo-fascism"
+    },
+    {
+     "label": "No, govern within it",
+     "result": "I111",
+     "resultName": "Radical right populism (conservatism, border case)"
+    }
+   ]
+  },
+  "Fascism:F1b:55": {
+   "id": "Fascism:F1b:55",
+   "code": "F1b",
+   "question": "Should each people keep to its own land and culture?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I110",
+     "resultName": "Identitarianism"
+    },
+    {
+     "label": "No, fight the culture war",
+     "result": "I112",
+     "resultName": "Alt-right"
+    }
+   ]
+  },
+  "Fascism:F2a:57": {
+   "id": "Fascism:F2a:57",
+   "code": "F2a",
+   "question": "What is the core?",
+   "options": [
+    {
+     "label": "An occult, spiritual worldview",
+     "result": "I109",
+     "resultName": "Esoteric fascism"
+    },
+    {
+     "label": "Hitler's programme as it was",
+     "result": "I098",
+     "resultName": "Nazism"
+    },
+    {
+     "label": "That programme adapted for today",
+     "result": "I100",
+     "resultName": "Neo-Nazism"
+    }
+   ]
+  },
+  "Fascism:F4a:60": {
+   "id": "Fascism:F4a:60",
+   "code": "F4a",
+   "question": "Which model?",
+   "options": [
+    {
+     "label": "Spain",
+     "result": "I101",
+     "resultName": "Falangism"
+    },
+    {
+     "label": "Austria",
+     "result": "I103",
+     "resultName": "Austrofascism"
+    },
+    {
+     "label": "Brazil",
+     "result": "I104",
+     "resultName": "Brazilian Integralism"
+    },
+    {
+     "label": "Church and nation fused",
+     "result": "I102",
+     "resultName": "Clerical fascism"
+    }
+   ]
+  },
+  "Fascism:F4:59": {
+   "id": "Fascism:F4:59",
+   "code": "F4",
+   "question": "What crowns the state?",
+   "options": [
+    {
+     "label": "A secular state",
+     "result": "I097",
+     "resultName": "Italian fascism"
+    },
+    {
+     "label": "An emperor",
+     "result": "I105",
+     "resultName": "Japanese statism"
+    },
+    {
+     "label": "Catholic faith",
+     "next": "Fascism:F4a:60"
+    }
+   ]
+  },
+  "Fascism:F3a:61": {
+   "id": "Fascism:F3a:61",
+   "code": "F3a",
+   "question": "Which line?",
+   "options": [
+    {
+     "label": "Against capitalism and communism, worldwide",
+     "result": "I107",
+     "resultName": "Third Position"
+    },
+    {
+     "label": "Bolshevik economics with nationalism",
+     "result": "I108",
+     "resultName": "National Bolshevism"
+    },
+    {
+     "label": "Anti-capitalist national socialism",
+     "result": "I099",
+     "resultName": "Strasserism"
+    }
+   ]
+  },
+  "Fascism:F3:58": {
+   "id": "Fascism:F3:58",
+   "code": "F3",
+   "question": "How should the economy work?",
+   "options": [
+    {
+     "label": "Corporations under the state",
+     "next": "Fascism:F4:59"
+    },
+    {
+     "label": "Nationalised against big capital",
+     "next": "Fascism:F3a:61"
+    }
+   ]
+  },
+  "Fascism:F2:56": {
+   "id": "Fascism:F2:56",
+   "code": "F2",
+   "question": "Who belongs to the nation?",
+   "options": [
+    {
+     "label": "A race",
+     "next": "Fascism:F2a:57"
+    },
+    {
+     "label": "The citizens of the national state",
+     "next": "Fascism:F3:58"
+    }
+   ]
+  },
+  "Fascism:F1:53": {
+   "id": "Fascism:F1:53",
+   "code": "F1",
+   "question": "How should power be won today?",
+   "options": [
+    {
+     "label": "Elections",
+     "next": "Fascism:F1a:54"
+    },
+    {
+     "label": "Culture and online metapolitics",
+     "next": "Fascism:F1b:55"
+    },
+    {
+     "label": "A national revolution",
+     "next": "Fascism:F2:56"
+    }
+   ]
+  },
+  "Religious politics:R3:65": {
+   "id": "Religious politics:R3:65",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I113",
+     "resultName": "Christian democracy"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I115",
+     "resultName": "Christian nationalism"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I114",
+     "resultName": "Catholic integralism"
+    }
+   ]
+  },
+  "Religious politics:R2:64": {
+   "id": "Religious politics:R2:64",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I117",
+     "resultName": "Liberation theology"
+    },
+    {
+     "label": "Widespread small property",
+     "result": "I118",
+     "resultName": "Distributism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:65"
+    }
+   ]
+  },
+  "Religious politics:R3:67": {
+   "id": "Religious politics:R3:67",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I113",
+     "resultName": "Christian democracy"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I115",
+     "resultName": "Christian nationalism"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I116",
+     "resultName": "Theonomy"
+    }
+   ]
+  },
+  "Religious politics:R2:66": {
+   "id": "Religious politics:R2:66",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I119",
+     "resultName": "Social Gospel"
+    },
+    {
+     "label": "Widespread small property",
+     "result": "I118",
+     "resultName": "Distributism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:67"
+    }
+   ]
+  },
+  "Religious politics:R3:69": {
+   "id": "Religious politics:R3:69",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I113",
+     "resultName": "Christian democracy"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I120",
+     "resultName": "Orthodox symphonia"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I120",
+     "resultName": "Orthodox symphonia"
+    }
+   ]
+  },
+  "Religious politics:R2:68": {
+   "id": "Religious politics:R2:68",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I137",
+     "resultName": "Christian socialism"
+    },
+    {
+     "label": "Widespread small property",
+     "result": "I118",
+     "resultName": "Distributism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:69"
+    }
+   ]
+  },
+  "Religious politics:R1a:63": {
+   "id": "Religious politics:R1a:63",
+   "code": "R1a",
+   "question": "Which church?",
+   "options": [
+    {
+     "label": "Catholic",
+     "next": "Religious politics:R2:64"
+    },
+    {
+     "label": "Protestant",
+     "next": "Religious politics:R2:66"
+    },
+    {
+     "label": "Orthodox",
+     "next": "Religious politics:R2:68"
+    }
+   ]
+  },
+  "Religious politics:R3a:72": {
+   "id": "Religious politics:R3a:72",
+   "code": "R3a",
+   "question": "Reinterpret Islam for modern times?",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "I121",
+     "resultName": "Islamic modernism"
+    },
+    {
+     "label": "No",
+     "result": "I122",
+     "resultName": "Muslim democracy"
+    }
+   ]
+  },
+  "Religious politics:R4:73": {
+   "id": "Religious politics:R4:73",
+   "code": "R4",
+   "question": "Who should rule, and how?",
+   "options": [
+    {
+     "label": "An elected Islamic government",
+     "result": "I123",
+     "resultName": "Islamism (Brotherhood)"
+    },
+    {
+     "label": "A supreme cleric, after revolution",
+     "result": "I124",
+     "resultName": "Velayat-e faqih"
+    },
+    {
+     "label": "A caliph, won without violence",
+     "result": "I128",
+     "resultName": "Hizb ut-Tahrir"
+    },
+    {
+     "label": "A caliphate by armed struggle",
+     "result": "I127",
+     "resultName": "Salafi-jihadism"
+    },
+    {
+     "label": "No party politics: the first generations",
+     "result": "I126",
+     "resultName": "Salafism"
+    }
+   ]
+  },
+  "Religious politics:R3:71": {
+   "id": "Religious politics:R3:71",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "next": "Religious politics:R3a:72"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I123",
+     "resultName": "Islamism (Brotherhood)"
+    },
+    {
+     "label": "Full religious law",
+     "next": "Religious politics:R4:73"
+    }
+   ]
+  },
+  "Religious politics:R2:70": {
+   "id": "Religious politics:R2:70",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I125",
+     "resultName": "Islamic socialism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:71"
+    }
+   ]
+  },
+  "Religious politics:R3:75": {
+   "id": "Religious politics:R3:75",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I130",
+     "resultName": "Haredi politics"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I129",
+     "resultName": "Religious Zionism"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I131",
+     "resultName": "Kahanism"
+    }
+   ]
+  },
+  "Religious politics:R2:74": {
+   "id": "Religious politics:R2:74",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I138",
+     "resultName": "Religious socialist Zionism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:75"
+    }
+   ]
+  },
+  "Religious politics:R3:77": {
+   "id": "Religious politics:R3:77",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I133",
+     "resultName": "Gandhian politics"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I132",
+     "resultName": "Hindutva"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I132",
+     "resultName": "Hindutva"
+    }
+   ]
+  },
+  "Religious politics:R2:76": {
+   "id": "Religious politics:R2:76",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I139",
+     "resultName": "Gandhian sarvodaya"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:77"
+    }
+   ]
+  },
+  "Religious politics:R3:79": {
+   "id": "Religious politics:R3:79",
+   "code": "R3",
+   "question": "How far should religious law bind the state?",
+   "options": [
+    {
+     "label": "Values only, in a democracy",
+     "result": "I136",
+     "resultName": "Engaged Buddhism"
+    },
+    {
+     "label": "An official religion and moral laws",
+     "result": "I135",
+     "resultName": "Buddhist nationalism"
+    },
+    {
+     "label": "Full religious law",
+     "result": "I135",
+     "resultName": "Buddhist nationalism"
+    }
+   ]
+  },
+  "Religious politics:R2:78": {
+   "id": "Religious politics:R2:78",
+   "code": "R2",
+   "question": "What economy does your faith call for?",
+   "options": [
+    {
+     "label": "Socialism",
+     "result": "I134",
+     "resultName": "Buddhist socialism"
+    },
+    {
+     "label": "No particular economy",
+     "next": "Religious politics:R3:79"
+    }
+   ]
+  },
+  "Religious politics:R1:62": {
+   "id": "Religious politics:R1:62",
+   "code": "R1",
+   "question": "Which religion?",
+   "options": [
+    {
+     "label": "Christian",
+     "next": "Religious politics:R1a:63"
+    },
+    {
+     "label": "Islamic",
+     "next": "Religious politics:R2:70"
+    },
+    {
+     "label": "Jewish",
+     "next": "Religious politics:R2:74"
+    },
+    {
+     "label": "Hindu",
+     "next": "Religious politics:R2:76"
+    },
+    {
+     "label": "Buddhist",
+     "next": "Religious politics:R2:78"
+    }
+   ]
+  }
+ },
+ "roots": {
+  "family": "family:Q1:1",
+  "Liberalism": "Liberalism:L2:21",
+  "Conservatism": "Conservatism:C1:28",
+  "Socialism": "Socialism:S1:34",
+  "Anarchism": "Anarchism:A1:47",
+  "Fascism": "Fascism:F1:53",
+  "Religious politics": "Religious politics:R1:62"
+ },
+ "entries": {
+  "Liberalism": {
+   "L1a": "Liberalism:L1a:20",
+   "L2": "Liberalism:L2:21"
+  }
+ },
+ "modifiers": {
+  "Liberalism": [
+   {
+    "question": "Shared national identity protected by the state?",
+    "modifier": "liberal nationalist"
+   },
+   {
+    "question": "Women's equality a central aim?",
+    "modifier": "liberal feminist"
+   },
+   {
+    "question": "Technology and markets solve the ecological crisis?",
+    "modifier": "ecomodernist"
+   },
+   {
+    "question": "Recognition for cultural groups?",
+    "modifier": "multiculturalist"
+   },
+   {
+    "question": "First loyalty to humanity, through global institutions?",
+    "modifier": "cosmopolitan"
+   },
+   {
+    "question": "Spread democracy and rights through international institutions?",
+    "modifier": "internationalist"
+   },
+   {
+    "question": "People against a corrupt elite?",
+    "modifier": "populist"
+   }
+  ],
+  "Conservatism": [
+   {
+    "question": "Conserve nature and landscape as inheritance?",
+    "modifier": "green conservative"
+   },
+   {
+    "question": "Small farmers and rural life as the basis?",
+    "modifier": "agrarian"
+   },
+   {
+    "question": "Grounded in religion, without religious law?",
+    "modifier": "religious conservative"
+   },
+   {
+    "question": "People against a corrupt elite?",
+    "modifier": "populist"
+   }
+  ],
+  "Socialism": [
+   {
+    "question": "Ecological crisis central?",
+    "modifier": "eco-socialist"
+   },
+   {
+    "question": "Women's liberation tied to the end of capitalism?",
+    "modifier": "socialist feminist"
+   },
+   {
+    "question": "Liberation from imperialism central?",
+    "modifier": "national liberation"
+   },
+   {
+    "question": "Broad people's movement against the elite?",
+    "modifier": "left populist"
+   },
+   {
+    "question": "Planning with computers and cybernetics?",
+    "modifier": "cybernetic"
+   },
+   {
+    "question": "State actively promotes atheism?",
+    "modifier": "state atheist"
+   },
+   {
+    "question": "LGBT liberation central?",
+    "modifier": "queer"
+   }
+  ],
+  "Anarchism": [
+   {
+    "question": "Reject all violence, even in revolution?",
+    "modifier": "anarcho-pacifist"
+   },
+   {
+    "question": "Queer liberation central?",
+    "modifier": "queer anarchist"
+   },
+   {
+    "question": "Indigenous sovereignty central?",
+    "modifier": "indigenous anarchist"
+   }
+  ],
+  "Fascism": [
+   {
+    "question": "Homeland's nature and soil sacred?",
+    "modifier": "eco-fascist"
+   },
+   {
+    "question": "Unite with related peoples into one bloc?",
+    "modifier": "pan-nationalist"
+   }
+  ],
+  "Religious politics": [
+   {
+    "question": "Women's rights argued from within your faith?",
+    "modifier": "religious feminist"
+   },
+   {
+    "question": "Care for creation a religious duty?",
+    "modifier": "eco-theological"
+   },
+   {
+    "question": "Your faith rejects all war?",
+    "modifier": "religious pacifist"
+   }
+  ]
+ }
+}

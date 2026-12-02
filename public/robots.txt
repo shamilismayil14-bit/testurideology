@@ -1,0 +1,3 @@
+# Beta: keep out of search engines until public launch
+User-agent: *
+Disallow: /
