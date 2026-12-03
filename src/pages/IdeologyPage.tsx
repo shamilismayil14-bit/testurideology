@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ATLAS_URL } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
-import { AxisBar, FamilyChip, IdeologyChip } from '../components/ui'
+import { AxisBar, Flag, FamilyChip, IdeologyChip } from '../components/ui'
 import { SORTER, pathTo } from '../lib/flow'
 
 export default function IdeologyPage() {
@@ -13,6 +13,7 @@ export default function IdeologyPage() {
     <div className="page result">
       <div className="result-hero" style={{ background: i.colour, color: i.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">{i.branch && i.branch !== i.family ? i.branch : 'Ideology'}</span>
+        <Flag id={i.id} h={84} className="hero-flag" />
         <h1>{i.name}</h1>
         <div className="result-meta"><FamilyChip family={i.family} />{p.regime && <span className="tag">Favours: {p.regime}</span>}</div>
       </div>

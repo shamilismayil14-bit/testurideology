@@ -3,7 +3,7 @@ import { FAMILIES } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
 import { shareCard } from '../lib/share'
-import { FamilyChip } from '../components/ui'
+import { Flag, FamilyChip } from '../components/ui'
 
 export default function IdeologyResult() {
   const [q] = useSearchParams()
@@ -19,6 +19,7 @@ export default function IdeologyResult() {
     <div className="page result">
       <div className="result-hero" style={{ background: colour, color: colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">Your result</span>
+        {ideology && <Flag id={ideology.id} h={84} className="hero-flag" />}
         <h1>{title}</h1>
         <div className="result-meta"><FamilyChip family={ideology?.family ?? family} />{prof?.regime && <span className="tag">Favours: {prof.regime}</span>}</div>
       </div>

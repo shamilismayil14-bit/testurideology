@@ -3,6 +3,16 @@ import { Link } from 'react-router-dom'
 import { FAMILIES, inkFor } from '../lib/content'
 import { AXIS_BY_ID, pctFirstPole } from '../lib/scoring'
 import type { AxisScore, Ideology } from '../lib/types'
+import flags from '../data/flags.json'
+
+const FLAGS = flags as Record<string, string>
+
+/** The ideology's flag (3:2). */
+export function Flag({ id, h = 20, className = '' }: { id: string; h?: number; className?: string }) {
+  const svg = FLAGS[id]
+  if (!svg) return null
+  return <span className={`flag ${className}`} style={{ height: h, width: (h * 3) / 2 }} dangerouslySetInnerHTML={{ __html: svg }} aria-hidden />
+}
 
 export function FamilyChip({ family }: { family: string }) {
   const f = FAMILIES[family]
@@ -16,6 +26,7 @@ export function FamilyChip({ family }: { family: string }) {
 export function IdeologyChip({ ideology, sim }: { ideology: Ideology; sim?: number }) {
   return (
     <Link to={`/library/${ideology.slug}`} className="ichip" style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
+      <Flag id={ideology.id} h={16} />
       <span>{ideology.name}</span>
       {sim !== undefined && <b>{sim}%</b>}
     </Link>
