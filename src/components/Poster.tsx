@@ -3,7 +3,7 @@ import { toPng } from 'html-to-image'
 import QRCode from 'qrcode'
 import type { Ideology, Profile } from '../lib/types'
 import { closestIdeologies, pctFirstPole } from '../lib/scoring'
-import { GROUPS, epithet, groupScore, groupWord } from '../lib/groups'
+import { GROUPS, epithet, groupScore } from '../lib/groups'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { ENTITY_BY_KEY } from '../lib/entities'
 import { FAMILIES } from '../lib/content'
@@ -70,7 +70,6 @@ export default function Poster({ p, top, title, kicker, code }: { p: Profile; to
           <ul className="poster-groups">
             {groups.map(({ g, s }) => {
               const pa = s == null ? null : pctFirstPole(s)
-              const w = groupWord(g, s)
               const left = pa != null && pa >= 50
               return (
                 <li key={g.id}>
@@ -80,12 +79,11 @@ export default function Poster({ p, top, title, kicker, code }: { p: Profile; to
                       <span className="pg-a" style={{ width: `${pa}%`, background: g.colours[0] }} />
                       <span className="pg-b" style={{ width: `${100 - pa}%`, background: g.colours[1] }} />
                       <span className="pg-mid" />
-                      <span className="pg-icon" style={{ left: `calc(${pa}% - 9px)` }}><AxisIcon id={g.icon} size={18} /></span>
+                      <span className="pg-icon" style={{ left: `calc(${pa}% - 9px)` }}>{(() => { const [ax, sd] = g.icons[left ? 0 : 1]; return <AxisIcon id={ax} side={sd} size={18} /> })()}</span>
                       <span className="pg-num l">{pa}%</span><span className="pg-num r">{100 - pa}%</span>
                     </>}
                   </span>
                   <span className={`pg-pole r ${pa != null && !left ? 'on' : ''}`}>{g.poles[1]}</span>
-                  <span className="pg-word">{w?.word ?? 'Centrist'}</span>
                 </li>
               )
             })}

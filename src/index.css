@@ -288,9 +288,10 @@ label.fbtn { cursor: pointer; display: inline-flex; align-items: center; gap: .3
 .poster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .poster-card { position: relative; background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 8px 11px; display: grid; gap: 4px; align-content: start; min-width: 0; backdrop-filter: blur(2px); }
 .poster-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.poster-groups li { display: grid; grid-template-columns: 78px 1fr 78px 108px; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; }
+.poster-groups li { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; }
 .pg-pole { opacity: .6; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pg-pole.r { text-align: left; }
-.pg-pole.on { opacity: 1; font-weight: 900; }
+.pg-pole.on { opacity: 1; font-weight: 900; font-size: 12.5px; }
+.pg-pole { opacity: .55; }
 .pg-bar { position: relative; height: 16px; border-radius: 8px; display: flex; overflow: visible; }
 .pg-a, .pg-b { height: 100%; } .pg-a { border-radius: 8px 0 0 8px; } .pg-b { border-radius: 0 8px 8px 0; }
 .pg-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: rgba(255,255,255,.55); }
@@ -310,7 +311,7 @@ label.fbtn { cursor: pointer; display: inline-flex; align-items: center; gap: .3
 .poster-foot > div { flex: 1; min-width: 0; }
 .poster-url { font-weight: 800; font-size: 12px; margin-top: 3px; word-break: break-all; }
 .poster-qr { width: 104px; height: 104px; flex: none; border-radius: 10px; background: #fff; padding: 4px; }
-@media (max-width: 560px) { .poster { padding: 16px; gap: 7px; } .poster-h { font-size: 24px; } .poster-groups li { grid-template-columns: 62px 1fr 62px 70px; font-size: 9px; gap: 4px; } .pg-word { font-size: 8.5px; } .poster-row { font-size: 10.5px; } .poster-qr { width: 72px; height: 72px; } }
+@media (max-width: 560px) { .poster { padding: 16px; gap: 7px; } .poster-h { font-size: 24px; } .poster-groups li { grid-template-columns: 74px 1fr 74px; font-size: 9.5px; gap: 5px; } .pg-word { font-size: 8.5px; } .poster-row { font-size: 10.5px; } .poster-qr { width: 72px; height: 72px; } }
 /* question explorer */
 .qx-trail { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .3rem; font-size: .88rem; }
 .qx-trail li { padding-left: .8rem; border-left: 3px solid var(--line); }
@@ -344,3 +345,15 @@ body { overflow-x: hidden; }
 
 .pg-icon .axis-icon { width: 18px !important; height: 18px !important; } .pg-icon { top: -1px; }
 .poster-label.on-poster{}
+.axis-word { font-style: normal; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; padding: 2px 7px; border-radius: 6px; margin-left: .3rem; }
+.tinted.strong::before { height: 100%; background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 38%, var(--bg)) 0, color-mix(in srgb, var(--tint) 14%, var(--bg)) 700px, color-mix(in srgb, var(--tint) 8%, var(--bg)) 100%); }
+.tinted.strong .match-card, .tinted.strong .axis, .tinted.strong .both-tests { border-color: color-mix(in srgb, var(--tint) 35%, var(--line)); }
+.tinted.strong .match-card { background: color-mix(in srgb, var(--tint) 6%, var(--surface)); }
+.tinted.strong h2 { color: color-mix(in srgb, var(--tint) 70%, var(--ink)); }
+.tinted.strong .btn { border-color: color-mix(in srgb, var(--tint) 45%, var(--line)); }
+.both-tests { border: 2px solid var(--tint, var(--line)); border-radius: var(--radius); padding: .2rem 1.1rem 1rem; background: var(--surface); margin-top: 1rem; }
+.bt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.bt-row > div { display: flex; flex-direction: column; gap: .2rem; }
+.bt-row b { display: inline-flex; gap: .4rem; align-items: center; font-size: 1.05rem; }
+.tinted .poster h2, .tinted.strong .poster h2 { color: #fff; border-left: 0; padding-left: 0; }
+.axis .fbar > div { background: var(--ac); } .axis .fbar { background: var(--ac2); }

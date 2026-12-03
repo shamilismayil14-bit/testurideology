@@ -1,8 +1,12 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { FAMILIES, tintFor } from '../lib/content'
+import { FAMILIES, tintColour } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
 import Poster from '../components/Poster'
+import { useEffect } from 'react'
+import { store } from '../lib/codec'
+import { decodeScores } from '../lib/scorecode'
+import { IDEOLOGIES, closestIdeologies, similarity } from '../lib/scoring'
 import { encodeScores } from '../lib/scorecode'
 import { Flag, FamilyChip } from '../components/ui'
 
@@ -15,9 +19,15 @@ export default function IdeologyResult() {
   const title = ideology ? withModifiers(ideology.name, mods) : withModifiers(family, mods)
   const colour = ideology?.colour ?? fam?.colour ?? '#444'
   const prof = ideology ? ideologyProfile(ideology.id) : null
+  useEffect(() => { if (ideology) store.set('tui.lastSorter', { id: ideology.id, mods }) }, [ideology?.id])
+  // if the axes test was taken before, show how it compares
+  const axesP = (() => { const c = store.get<string>('tui.lastAxes'); return c ? decodeScores(c) : null })()
+  const axesTop = axesP ? closestIdeologies(axesP, 1)[0] : null
+  const mySim = axesP && ideology ? similarity(axesP, prof!) ?? 0 : 0
+  const myRank = axesP && ideology ? 1 + IDEOLOGIES.filter((i) => (similarity(axesP, ideologyProfile(i.id)) ?? 0) > mySim).length : 0
 
   return (
-    <div className="page result tinted" style={tintFor(ideology?.family ?? family) as React.CSSProperties}>
+    <div className="page result tinted strong" style={tintColour(ideology?.colour, ideology?.family ?? family) as React.CSSProperties}>
       <div className="result-hero" style={{ background: colour, color: colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">Your result</span>
         {ideology && <Flag id={ideology.id} h={84} className="hero-flag" />}
@@ -25,6 +35,15 @@ export default function IdeologyResult() {
         <div className="result-meta"><FamilyChip family={ideology?.family ?? family} />{prof?.regime && <span className="tag">Favours: {prof.regime}</span>}</div>
       </div>
       {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ideology test`} code={encodeScores(prof)} />}
+      {ideology && axesTop && (
+        <section className="both-tests">
+          <h2>Your two tests</h2>
+          <p>
+            Your last axes test was closest to <b>{axesTop.ideology.name}</b> ({axesTop.sim}%). {ideology.name} is a {mySim}% match with those axes (#{myRank} of {IDEOLOGIES.length}).
+            {axesTop.ideology.id === ideology.id ? ' Both tests agree.' : mySim >= axesTop.sim - 5 ? ' That is close enough that both tests point the same way.' : ' The tests disagree; take the axes test again or compare the two.'}
+          </p>
+        </section>
+      )}
       {ideology ? (
         <section>
           <p>

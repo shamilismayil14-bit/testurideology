@@ -2,11 +2,14 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { decodeScores, encodeScores } from '../lib/scorecode'
 import { useMemo } from 'react'
 import { decodeAnswers } from '../lib/codec'
-import { AXES, closestIdeologies, profileOf } from '../lib/scoring'
+import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
+import { store } from '../lib/codec'
+import { Flag } from '../components/ui'
+import { useEffect } from 'react'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import Matches from '../components/Matches'
 import Poster from '../components/Poster'
-import { tintFor } from '../lib/content'
+import { tintColour } from '../lib/content'
 
 const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -28,11 +31,37 @@ export default function AxesResult() {
   const top = close[0]?.ideology
   const answered = AXES.filter((a) => (p.axes[a.id].n ?? 0) > 0).length
 
+  // Both tests: if the ideology test's result is close to the best axes match (within 5 points),
+  // the ideology test settles it and becomes the headline result.
+  const sorter = useMemo(() => store.get<{ id: string; mods?: string[] }>('tui.lastSorter'), [])
+  const sorterIdeo = sorter ? IDEOLOGY_BY_ID[sorter.id] : undefined
+  const sorterSim = sorterIdeo ? similarity(p, ideologyProfile(sorterIdeo.id)) ?? 0 : 0
+  const sorterRank = sorterIdeo ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sorterSim).length : 0
+  const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
+  const shown = agree ? sorterIdeo : top
+  useEffect(() => { store.set('tui.lastAxes', code) }, [code])
+
 
   return (
-    <div className="page result tinted" style={tintFor(top?.family) as React.CSSProperties}>
+    <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
 
-      <Poster p={p} top={top ?? null} title={top ? top.name : 'My axes'} kicker={top ? `${top.family} · closest ideology` : 'Axes test'} code={code} />
+      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={code} />
+
+      {sorterIdeo && top && (
+        <section className="both-tests">
+          <h2>Your two tests</h2>
+          <div className="bt-row">
+            <div><span className="small">Ideology test</span><b><Flag id={sorterIdeo.id} h={18} /> {sorterIdeo.name}</b><span className="small">{sorterSim}% match with your axes · #{sorterRank} of {IDEOLOGIES.length}</span></div>
+            <div><span className="small">Axes test, closest</span><b><Flag id={top.id} h={18} /> {top.name}</b><span className="small">{close[0].sim}% match</span></div>
+          </div>
+          <p className="small">
+            {sorterIdeo.id === top.id ? 'Both tests give the same result.'
+              : agree ? `Your axes are almost as close to ${sorterIdeo.name} as to ${top.name} (within 5 points), so the ideology test decides: your result is ${sorterIdeo.name}.`
+              : `The tests disagree. The ideology test follows a few key questions; the axes test weighs everything you answered equally. Look at the axes where you differ from ${sorterIdeo.name} below, or retake the ideology test.`}
+          </p>
+          {!agree && <div className="row"><Link className="btn" to="/test/ideology">Retake the ideology test</Link><Link className="btn" to={`/compare?ys=${code}&e=i:${sorterIdeo.slug},i:${top.slug}`}>Compare both with me</Link></div>}
+        </section>
+      )}
 
       <section>
         <h2>Closest ideologies</h2>

@@ -37,3 +37,9 @@ export function tintFor(family: string | undefined): { ['--tint']: string; ['--t
   const c = f.colour.toUpperCase() === '#FFFFFF' ? '#B9A46A' : f.colour
   return { '--tint': c, '--tint-ink': inkFor(c) }
 }
+
+/** Tint from any colour (used to theme result pages in the ideology's own colour). */
+export function tintColour(hex: string | undefined, family?: string) {
+  if (!hex || hex.toUpperCase() === '#FFFFFF') return tintFor(family)
+  return { '--tint': hex, '--tint-ink': inkFor(hex) }
+}

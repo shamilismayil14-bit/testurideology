@@ -6,15 +6,27 @@ import type { AxisScore, Ideology } from '../lib/types'
 import flags from '../data/flags.json'
 import axisStyle from '../data/axisStyle.json'
 
-export const AXIS_STYLE = axisStyle as Record<string, { colour: string; colour2: string; icon: string }>
+export const AXIS_STYLE = axisStyle as unknown as Record<string, { colour: string; colour2: string; icon: string; icon2: string; words?: [string[], string[]] }>
+
+/** One-word description of where a score sits on an axis (null near the middle). */
+export function axisWord(id: string, score: number | null | undefined): string | null {
+  const w = AXIS_STYLE[id]?.words
+  if (!w || score == null) return null
+  const pct = ((score + 2) / 4) * 100
+  const side = pct >= 50 ? 0 : 1
+  const lean = side === 0 ? pct : 100 - pct
+  if (lean < 60) return null
+  return w[side][lean >= 90 ? 2 : lean >= 75 ? 1 : 0]
+}
 
 /** Coloured round icon for an axis. */
-export function AxisIcon({ id, size = 26 }: { id: string; size?: number }) {
+export function AxisIcon({ id, size = 26, side = 0 }: { id: string; size?: number; side?: 0 | 1 }) {
   const st = AXIS_STYLE[id]
   if (!st) return null
+  const body = side === 1 ? st.icon2 ?? st.icon : st.icon
   return (
-    <span className="axis-icon" style={{ background: st.colour, width: size, height: size }}>
-      <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#fff" dangerouslySetInnerHTML={{ __html: st.icon.replace(/currentColor/g, '#fff') }} />
+    <span className="axis-icon" style={{ background: side === 1 ? st.colour2 : st.colour, width: size, height: size }}>
+      <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#fff" dangerouslySetInnerHTML={{ __html: body.replace(/currentColor/g, '#fff') }} />
     </span>
   )
 }
@@ -77,7 +89,7 @@ export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: 
   return (
     <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour, ['--ac2' as string]: AXIS_STYLE[axis.id]?.colour2 }}>
       <div className="axis-head">
-        <span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span>
+        <span className="axis-name"><AxisIcon id={axis.id} size={22} side={pa >= 50 ? 0 : 1} /> {axis.name}{axisWord(axis.id, score.score) && <em className="axis-word" style={{ background: pa >= 50 ? AXIS_STYLE[axis.id]?.colour : AXIS_STYLE[axis.id]?.colour2 }}>{axisWord(axis.id, score.score)}</em>}</span>
         <span className={`conf conf-${score.confidence}`}>{score.confidence === 'none' ? '' : `${score.confidence} confidence`}</span>
       </div>
       <div className="bar" role="img" aria-label={`${a} ${pa}%, ${b} ${100 - pa}%`}>
