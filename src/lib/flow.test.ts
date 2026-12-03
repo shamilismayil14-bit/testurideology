@@ -1,40 +1,63 @@
 import { describe, expect, it } from 'vitest'
-import { FLOWS, replay } from './flow'
-import { IDEOLOGY_BY_ID } from './scoring'
+import { SORTER, isResult, pathTo, replay, SKIP, extrasFor } from './flow'
+import { IDEOLOGIES, IDEOLOGY_BY_ID } from './scoring'
 
-describe('flows: build-time checks (plan section 4)', () => {
-  const reachable = new Set<string>()
-  const starts = [...Object.values(FLOWS.roots), ...Object.values(FLOWS.entries).flatMap((e) => Object.values(e))]
+describe('sorter: build checks', () => {
+  const seen = new Set<string>()
+  const results = new Set<string>()
   const walk = (id: string) => {
-    if (reachable.has(id)) return
-    reachable.add(id)
-    for (const o of FLOWS.nodes[id].options) if (o.next) walk(o.next)
+    if (seen.has(id)) return
+    seen.add(id)
+    for (const o of SORTER.nodes[id].options) (isResult(o.to) ? results.add(o.to) : walk(o.to))
   }
-  starts.forEach(walk)
+  walk(SORTER.root)
 
-  it('every option has exactly one target', () => {
-    for (const n of Object.values(FLOWS.nodes))
-      for (const o of n.options) expect([o.next, o.result, o.family].filter(Boolean).length, `${n.id} / ${o.label}`).toBe(1)
+  it('every target exists', () => {
+    for (const [id, n] of Object.entries(SORTER.nodes))
+      for (const o of n.options) expect(isResult(o.to) ? IDEOLOGY_BY_ID[o.to] : SORTER.nodes[o.to], `${id} → ${o.to}`).toBeTruthy()
   })
-  it('no node is unreachable', () => {
-    expect(Object.keys(FLOWS.nodes).filter((id) => !reachable.has(id))).toEqual([])
+  it('no question is unreachable', () => {
+    expect(Object.keys(SORTER.nodes).filter((id) => !seen.has(id))).toEqual([])
   })
-  it('every result is a known ideology', () => {
-    for (const n of Object.values(FLOWS.nodes)) for (const o of n.options) if ('result' in o) expect(IDEOLOGY_BY_ID[o.result!], o.resultName).toBeTruthy()
+  it('every ideology can be reached', () => {
+    expect(IDEOLOGIES.filter((i) => !results.has(i.id)).map((i) => i.name)).toEqual([])
   })
-  it('every family result leads to a family tree', () => {
-    for (const n of Object.values(FLOWS.nodes))
-      for (const o of n.options) if (o.family) expect(o.family.start ? FLOWS.entries[o.family.family][o.family.start] : FLOWS.roots[o.family.family]).toBeTruthy()
+  it('every question has an explanation', () => {
+    for (const [id, n] of Object.entries(SORTER.nodes)) expect(n.help.length, id).toBeGreaterThan(10)
   })
-  it('a Trotskyist path ends with modifiers', () => {
-    // Socialism; state exists; no nation/religion; laws of history; programme; vanguard yes; not in one country; degenerated; independent parties
-    let s = replay([1, 1, 0], 'medium')
-    expect(s.family).toBe('Socialism')
-    const path = [1, 1, 1, 0, 0, 0]
-    s = replay([1, 1, 0, ...path], 'medium')
-    expect(s.ideologyName).toBe('Orthodox Trotskyism')
-    s = replay([1, 1, 0, ...path, 0, 1, 1, 1, 1, 1, 1], 'medium')
+})
+
+describe('sorter: paths', () => {
+  const answers = (id: string) => pathTo(id)!.map((s) => s.choice)
+  it('a feudal monarchist whose politics rest on faith reaches feudal monarchy', () => {
+    // religion is the foundation → Christianity → king by God's grace → full power → feudal
+    const s = replay([0, 0, 0, 0, 0])
+    expect(s.ideologyId).toBe('I020')
+  })
+  it('a feudal monarchist without religion also reaches it', () => {
+    const s = replay(answers('I020'))
+    expect(s.ideologyId).toBe('I020')
+  })
+  it('a social democrat who rejects private ownership still lands on social democracy', () => {
+    // no religion → no private ownership → state yes → elections → capitalism not fully replaced
+    expect(replay([2, 2, 0, 0, 1]).ideologyId).toBe('I015')
+  })
+  it('a socialist feminist who is not a Marxist feminist gets "socialist feminist"', () => {
+    const base = answers('I042')
+    const xs = extrasFor('I042')
+    const women = xs.findIndex((x) => x.id === 'women')
+    const yes = xs[women].options.findIndex((o) => o.label === 'Yes')
+    const choices = [...base, ...xs.map((_, i) => (i === women ? yes : xs[i].options.length - 1))]
+    const s = replay(choices)
     expect(s.done).toBe(true)
-    expect(s.modifiers).toEqual(['eco-socialist'])
+    expect(s.modifiers).toEqual(['socialist feminist'])
+  })
+  it('extras can be skipped', () => {
+    const s = replay([...answers('I063'), SKIP])
+    expect(s.done).toBe(true)
+    expect(s.ideologyId).toBe('I063')
+  })
+  it('no path is longer than 10 questions', () => {
+    for (const i of IDEOLOGIES) expect(pathTo(i.id)!.length, i.name).toBeLessThanOrEqual(10)
   })
 })

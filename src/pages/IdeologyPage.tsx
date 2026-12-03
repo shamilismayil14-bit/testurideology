@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ATLAS_URL } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { AxisBar, FamilyChip, IdeologyChip } from '../components/ui'
+import { SORTER, pathTo } from '../lib/flow'
 
 export default function IdeologyPage() {
   const i = IDEOLOGY_BY_SLUG[useParams().slug ?? '']
@@ -27,6 +28,14 @@ export default function IdeologyPage() {
       <section>
         <h2>Axes</h2>
         {AXES.map((a) => <AxisBar key={a.id} score={p.axes[a.id]} />)}
+      </section>
+      <section>
+        <h2>How to get this result in the ideology test</h2>
+        <ol className="path">
+          {(pathTo(i.id) ?? []).map((s) => (
+            <li key={s.node}><span className="muted">{SORTER.nodes[s.node].q}</span> <b>{SORTER.nodes[s.node].options[s.choice].label}</b></li>
+          ))}
+        </ol>
       </section>
       <section className="row"><Link className="btn" to={`/compare?i=${i.slug}`}>Compare with others</Link></section>
     </div>

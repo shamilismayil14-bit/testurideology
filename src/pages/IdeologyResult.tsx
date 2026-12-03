@@ -7,10 +7,9 @@ import { FamilyChip } from '../components/ui'
 
 export default function IdeologyResult() {
   const [q] = useSearchParams()
-  const family = q.get('f') ?? ''
-  const fm = q.get('fm')
   const ideology = q.get('i') ? IDEOLOGY_BY_ID[q.get('i')!] : null
-  const mods = [...(fm ? [fm] : []), ...(q.get('mods')?.split('|').filter(Boolean) ?? [])]
+  const family = ideology?.family ?? q.get('f') ?? ''
+  const mods = q.get('mods')?.split('|').filter(Boolean) ?? []
   const fam = FAMILIES[family]
   const title = ideology ? withModifiers(ideology.name, mods) : withModifiers(family, mods)
   const colour = ideology?.colour ?? fam?.colour ?? '#444'
@@ -38,8 +37,8 @@ export default function IdeologyResult() {
         </section>
       ) : (
         <section>
-          <p>{fam?.core}. This short test stops at the family. The medium test goes on to the branch inside it.</p>
-          <div className="row"><Link className="btn primary" to="/test/ideology/medium">Take the medium test</Link></div>
+          <p>{fam?.core}</p>
+          <div className="row"><Link className="btn primary" to="/test/ideology">Take the ideology test</Link></div>
         </section>
       )}
       <section className="row">

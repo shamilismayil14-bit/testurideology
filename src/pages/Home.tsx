@@ -12,7 +12,7 @@ export default function Home() {
           stand on 26 axes, from who should rule to who owns the factories.
         </p>
         <div className="hero-cta">
-          <Link className="btn primary" to="/test/ideology/medium">Take the ideology test</Link>
+          <Link className="btn primary" to="/test/ideology">Take the ideology test</Link>
           <Link className="btn" to="/tests">See all tests</Link>
         </div>
         <div className="fam-strip" aria-hidden>

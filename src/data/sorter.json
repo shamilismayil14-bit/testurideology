@@ -1,0 +1,1708 @@
+{
+ "root": "T1",
+ "nodes": {
+  "T1": {
+   "q": "Should religion shape the laws and the government?",
+   "help": "This is not about whether you are religious. It asks whether your faith should be the basis of politics, or inspire your political goals.",
+   "options": [
+    {
+     "label": "Yes, religious teaching should be the foundation of the law",
+     "to": "R1"
+    },
+    {
+     "label": "My faith inspires my politics, but laws should be made by people",
+     "to": "R10"
+    },
+    {
+     "label": "No, religion should stay out of politics",
+     "to": "T2"
+    }
+   ]
+  },
+  "T2": {
+   "q": "Should people be allowed to privately own businesses, factories and land, and make a profit from them?",
+   "help": "This means things used to produce wealth: companies, factories, farmland, buildings rented out. It does not mean your own home, phone or clothes, which almost everyone agrees people can own.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "C1"
+    },
+    {
+     "label": "Only small ones, run by the people who work in them",
+     "to": "SM1"
+    },
+    {
+     "label": "No, they should belong to everyone or to the workers",
+     "to": "S1"
+    }
+   ]
+  },
+  "C1": {
+   "q": "Should there be a government at all?",
+   "help": "Some people think private companies and voluntary deals could replace the state completely, including police and courts.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "C2"
+    },
+    {
+     "label": "No, the free market can replace it",
+     "to": "AC1"
+    }
+   ]
+  },
+  "AC1": {
+   "q": "In a society without a state, should traditional values (family, faith, community) stay strong?",
+   "help": "Both answers want no state and a free market. The difference is whether old social customs should also be kept.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I009"
+    },
+    {
+     "label": "Not necessarily, people can live however they like",
+     "to": "I008"
+    }
+   ]
+  },
+  "C2": {
+   "q": "Which matters more to you: individual freedom, or tradition and order?",
+   "help": "Freedom here means people living as they choose. Tradition and order means keeping customs, authority and stability, even if that limits some choices.",
+   "options": [
+    {
+     "label": "Individual freedom",
+     "to": "L1"
+    },
+    {
+     "label": "Tradition and order",
+     "to": "K1"
+    },
+    {
+     "label": "Both about equally",
+     "to": "FU1"
+    }
+   ]
+  },
+  "FU1": {
+   "q": "Should the government actively protect traditional morals?",
+   "help": "For example by laws on family, drugs or public morality, while still keeping taxes low and the market free.",
+   "options": [
+    {
+     "label": "Yes, a free market and traditional morals go together",
+     "to": "I031"
+    },
+    {
+     "label": "No, morals are for society, not the state",
+     "to": "I005"
+    }
+   ]
+  },
+  "L1": {
+   "q": "How much should the government do?",
+   "help": "A \"night-watchman\" state only keeps order. A welfare state also pays for things like healthcare, pensions and schools.",
+   "options": [
+    {
+     "label": "As little as possible: police, courts and defence",
+     "to": "L2"
+    },
+    {
+     "label": "Set fair rules for a free market, but not much more",
+     "to": "L4"
+    },
+    {
+     "label": "Also provide welfare, healthcare and education for everyone",
+     "to": "L3"
+    }
+   ]
+  },
+  "L2": {
+   "q": "Who should own land and natural resources?",
+   "help": "Land is special because nobody made it. Some free-market thinkers say landowners should pay the community for using it.",
+   "options": [
+    {
+     "label": "Whoever buys it, like anything else",
+     "to": "L2b"
+    },
+    {
+     "label": "Everyone has a share: landowners should pay rent to the community",
+     "to": "L2c"
+    }
+   ]
+  },
+  "L2c": {
+   "q": "What should that land rent pay for?",
+   "help": "Georgists want a single tax on land instead of taxes on work. Left-libertarians want the value shared out to everyone.",
+   "options": [
+    {
+     "label": "It should replace other taxes",
+     "to": "I010"
+    },
+    {
+     "label": "It should be shared out to everyone equally",
+     "to": "I011"
+    }
+   ]
+  },
+  "L2b": {
+   "q": "Is acting in your own interest a virtue?",
+   "help": "Objectivism (Ayn Rand) says rational self-interest is morally right and helping others should never be forced.",
+   "options": [
+    {
+     "label": "Yes, selfishness rightly understood is good",
+     "to": "I007"
+    },
+    {
+     "label": "No, or not as a moral principle",
+     "to": "L2d"
+    }
+   ]
+  },
+  "L2d": {
+   "q": "Should new technology (the internet, cryptocurrency, private cities) be the way to escape government?",
+   "help": "Technolibertarians hope technology will make the state less and less needed.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I014"
+    },
+    {
+     "label": "No",
+     "to": "L2e"
+    }
+   ]
+  },
+  "L2e": {
+   "q": "Should the state still help the poorest a little, with a basic safety net?",
+   "help": "A small minimum (for example a guaranteed income), not a large welfare state.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I012"
+    },
+    {
+     "label": "No, charity and family should do that",
+     "to": "I006"
+    }
+   ]
+  },
+  "L4": {
+   "q": "What kind of rules should the market have?",
+   "help": "All three answers support a market economy; they differ on how the state should shape it.",
+   "options": [
+    {
+     "label": "Strict rules so companies compete fairly and money stays stable",
+     "to": "I004"
+    },
+    {
+     "label": "Fewer rules: privatise, cut regulation, open trade",
+     "to": "I003"
+    },
+    {
+     "label": "Basic rules only: rule of law, free trade, limited power",
+     "to": "L4b"
+    }
+   ]
+  },
+  "L4b": {
+   "q": "Should citizens take an active part in public life and serve the common good?",
+   "help": "Civic republicans stress duty and participation; classical liberals stress being left alone.",
+   "options": [
+    {
+     "label": "Yes, freedom means taking part",
+     "to": "I013"
+    },
+    {
+     "label": "No, freedom means not being interfered with",
+     "to": "I001"
+    }
+   ]
+  },
+  "L3": {
+   "q": "Why should the state provide welfare?",
+   "help": "Both answers support welfare. The first comes from liberal ideas about fair opportunity; the second from the workers' movement and trade unions.",
+   "options": [
+    {
+     "label": "Everyone needs a fair start to be truly free",
+     "to": "I002"
+    },
+    {
+     "label": "Workers deserve a fair share: capitalism should be tamed by unions and the state",
+     "to": "L3c"
+    }
+   ]
+  },
+  "L3c": {
+   "q": "Should the left make peace with markets and business, and modernise or cut some old state programmes?",
+   "help": "The \"Third Way\" (Blair, Schröder, Clinton) accepted much of the free market. Classic social democracy kept stronger unions and public services.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I016"
+    },
+    {
+     "label": "No",
+     "to": "I015"
+    }
+   ]
+  },
+  "K1": {
+   "q": "Should a king or queen be the head of state?",
+   "help": "A monarch inherits the position by birth.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "M1"
+    },
+    {
+     "label": "No",
+     "to": "K2"
+    }
+   ]
+  },
+  "M1": {
+   "q": "How much power should the monarch have?",
+   "help": "From a ruler with full power to a king or queen who is only a symbol.",
+   "options": [
+    {
+     "label": "Full power",
+     "to": "M2"
+    },
+    {
+     "label": "Power shared with nobles or a parliament",
+     "to": "M3"
+    },
+    {
+     "label": "Only a symbol: an elected parliament governs",
+     "to": "I026"
+    }
+   ]
+  },
+  "M2": {
+   "q": "Which kind of monarchy comes closest?",
+   "help": "Feudalism: the king grants land to lords, who owe him loyalty and soldiers; peasants work the land under the lords. Absolutism: the king rules everything directly.",
+   "options": [
+    {
+     "label": "Feudal: the king grants land to lords, who serve him; the order is given by God",
+     "to": "I020"
+    },
+    {
+     "label": "Absolute: one ruler commands everything",
+     "to": "I023"
+    },
+    {
+     "label": "Enlightened: a wise ruler who reforms the country by reason",
+     "to": "I024"
+    },
+    {
+     "label": "Restore the rightful royal family, whatever the form",
+     "to": "I027"
+    }
+   ]
+  },
+  "M3": {
+   "q": "Who should share power with the monarch?",
+   "help": "Estates are the old orders of society: clergy, nobles and towns, each with its own assembly.",
+   "options": [
+    {
+     "label": "The estates: clergy, nobles and towns",
+     "to": "I021"
+    },
+    {
+     "label": "The nobles, who elect the king",
+     "to": "I022"
+    },
+    {
+     "label": "An elected parliament, under a constitution, with the king still governing",
+     "to": "I025"
+    },
+    {
+     "label": "I just want the monarchy, the details matter less",
+     "to": "I019"
+    }
+   ]
+  },
+  "K2": {
+   "q": "How should society change?",
+   "help": "Conservatives prefer slow change; reactionaries want to go back to an older order; fascists want a radical rebirth of the nation.",
+   "options": [
+    {
+     "label": "Slowly and carefully, keeping what works",
+     "to": "K3"
+    },
+    {
+     "label": "It should go back to an older order",
+     "to": "K4"
+    },
+    {
+     "label": "It needs a total rebirth: a new national order built by a mass movement",
+     "to": "F1"
+    }
+   ]
+  },
+  "K4": {
+   "q": "What should the old order be based on?",
+   "help": "All three reject modern liberal democracy and want something older or more hierarchical instead.",
+   "options": [
+    {
+     "label": "An ancient spiritual tradition, above modern life",
+     "to": "I036"
+    },
+    {
+     "label": "A state run like a company, by one CEO-like ruler",
+     "to": "I037"
+    },
+    {
+     "label": "The old ways in general: hierarchy, faith, custom",
+     "to": "I018"
+    }
+   ]
+  },
+  "K3": {
+   "q": "What is your top priority?",
+   "help": "Choose the one closest to you.",
+   "options": [
+    {
+     "label": "Protecting the nation: its borders, culture and sovereignty",
+     "to": "K5"
+    },
+    {
+     "label": "A strong state and order, led by a strong leader",
+     "to": "K6"
+    },
+    {
+     "label": "Social peace: the better-off should look after the poor, as one nation",
+     "to": "I028"
+    },
+    {
+     "label": "A strong military that spreads democracy abroad",
+     "to": "I032"
+    },
+    {
+     "label": "Keeping institutions and customs that grew over time",
+     "to": "I017"
+    }
+   ]
+  },
+  "K5": {
+   "q": "Do you see politics as ordinary people against a corrupt elite?",
+   "help": "Populists say the elite (politicians, media, big business, experts) betrays the real people.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I111"
+    },
+    {
+     "label": "No",
+     "to": "K5b"
+    }
+   ]
+  },
+  "K5b": {
+   "q": "Should your country stay out of foreign wars and protect its industries from free trade?",
+   "help": "This is the \"old right\" view: no foreign adventures, protect national jobs.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I033"
+    },
+    {
+     "label": "No",
+     "to": "K5c"
+    }
+   ]
+  },
+  "K5c": {
+   "q": "Has liberalism itself failed, so the state should actively promote the common good and traditional values?",
+   "help": "Postliberals think liberal individualism caused today's problems; national conservatives mainly focus on the nation.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I035"
+    },
+    {
+     "label": "No, the nation is the main issue",
+     "to": "I034"
+    }
+   ]
+  },
+  "K6": {
+   "q": "Should that leader stand above parties, as the guide of the nation, within a republic?",
+   "help": "Like de Gaulle in France: a strong president with direct links to the people.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I030"
+    },
+    {
+     "label": "No, order matters more than elections",
+     "to": "I029"
+    }
+   ]
+  },
+  "F1": {
+   "q": "Is race the basis of the nation?",
+   "help": "Some fascists define the nation by race and blood; others by culture, history and the state.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "F2"
+    },
+    {
+     "label": "No, the nation is a shared culture and state",
+     "to": "F3"
+    }
+   ]
+  },
+  "F2": {
+   "q": "Should the state take over big business and banks?",
+   "help": "Strasserism was the anti-capitalist wing of Nazism, which Hitler crushed in 1934.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I099"
+    },
+    {
+     "label": "No",
+     "to": "F2b"
+    }
+   ]
+  },
+  "F2b": {
+   "q": "Which comes closest?",
+   "help": "These are the main forms of racial nationalism, past and present.",
+   "options": [
+    {
+     "label": "The original German movement of 1920–1945",
+     "to": "I098"
+    },
+    {
+     "label": "Bringing that movement back today",
+     "to": "I100"
+    },
+    {
+     "label": "A mystical, spiritual racial destiny",
+     "to": "I109"
+    },
+    {
+     "label": "Protecting European peoples and cultures from mixing, without open dictatorship",
+     "to": "I110"
+    },
+    {
+     "label": "An online movement against \"political correctness\"",
+     "to": "I112"
+    }
+   ]
+  },
+  "F3": {
+   "q": "Should religion and the church be part of the new state?",
+   "help": "Some fascist movements were strongly Catholic or Christian; others were secular.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "F4"
+    },
+    {
+     "label": "No",
+     "to": "F5"
+    }
+   ]
+  },
+  "F4": {
+   "q": "Which comes closest?",
+   "help": "All are national movements that joined fascism with Christianity.",
+   "options": [
+    {
+     "label": "Spain's Falange: national syndicalism and Catholicism",
+     "to": "I101"
+    },
+    {
+     "label": "Austria 1934–38: a Catholic one-party state of corporations",
+     "to": "I103"
+    },
+    {
+     "label": "Brazil's Integralism: \"God, Fatherland, Family\"",
+     "to": "I104"
+    },
+    {
+     "label": "In general: the clergy as part of a fascist state",
+     "to": "I102"
+    }
+   ]
+  },
+  "F5": {
+   "q": "Which comes closest?",
+   "help": "Corporatism means organising workers and bosses of each industry into one body under the state, instead of class struggle.",
+   "options": [
+    {
+     "label": "Italy under Mussolini: one party, corporations of workers and bosses",
+     "to": "I097"
+    },
+    {
+     "label": "Japan 1930s–45: emperor, army and state above all",
+     "to": "I105"
+    },
+    {
+     "label": "\"Third Position\": neither capitalism nor communism",
+     "to": "I107"
+    },
+    {
+     "label": "A modern fascism for today",
+     "to": "I106"
+    },
+    {
+     "label": "Nation first, joined with Bolshevism",
+     "to": "I108"
+    }
+   ]
+  },
+  "SM1": {
+   "q": "Should there be a state?",
+   "help": "Small-property ideas exist both with a state and without one.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "SM2"
+    },
+    {
+     "label": "No",
+     "to": "SM3"
+    }
+   ]
+  },
+  "SM2": {
+   "q": "Who should own the businesses?",
+   "help": "Both reject big capital; they differ on whether property belongs to families or to cooperatives.",
+   "options": [
+    {
+     "label": "Families and small owners, with property spread as widely as possible",
+     "to": "I118"
+    },
+    {
+     "label": "Cooperatives owned by their workers, trading in a market",
+     "to": "I046"
+    }
+   ]
+  },
+  "SM3": {
+   "q": "In a society without a state, should people trade freely in a market?",
+   "help": "Individualist anarchists accept markets between free individuals; most anarchists want goods shared instead.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "SM4"
+    },
+    {
+     "label": "No, goods should be shared",
+     "to": "A1"
+    }
+   ]
+  },
+  "SM4": {
+   "q": "Should individuals answer to no one but themselves, not even to \"society\" or \"morality\"?",
+   "help": "Egoism (Max Stirner) rejects every idea placed above the individual, including rights and morality.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I089"
+    },
+    {
+     "label": "No",
+     "to": "SM5"
+    }
+   ]
+  },
+  "SM5": {
+   "q": "Should banks be replaced by mutual banks that lend without interest?",
+   "help": "Mutualism (Proudhon): workers own what they use and borrow cheaply from banks they own together.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I081"
+    },
+    {
+     "label": "Not the key point",
+     "to": "I088"
+    }
+   ]
+  },
+  "S1": {
+   "q": "Should there be a government or state?",
+   "help": "Marxists want a workers' state for a time, until classes disappear. Anarchists want to abolish the state immediately.",
+   "options": [
+    {
+     "label": "Yes, at least for a while",
+     "to": "S2"
+    },
+    {
+     "label": "No, it should be abolished straight away",
+     "to": "A1"
+    }
+   ]
+  },
+  "S2": {
+   "q": "How should socialism come about?",
+   "help": "Through votes and reforms, through a revolution, or by building it now from below.",
+   "options": [
+    {
+     "label": "Through elections and reforms",
+     "to": "S3"
+    },
+    {
+     "label": "Through a revolution",
+     "to": "S6"
+    },
+    {
+     "label": "By building it ourselves: communities and cooperatives",
+     "to": "S4"
+    },
+    {
+     "label": "I care more about Marxist ideas than about a strategy",
+     "to": "W1"
+    }
+   ]
+  },
+  "S3": {
+   "q": "Should capitalism be fully replaced in the end?",
+   "help": "Social democrats want to tame capitalism; democratic socialists want to replace it, peacefully.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "S3a"
+    },
+    {
+     "label": "No, a fair mixed economy is enough",
+     "to": "I015"
+    }
+   ]
+  },
+  "S3a": {
+   "q": "How should the economy work after capitalism?",
+   "help": "Socialists disagree about markets and about who runs the firms.",
+   "options": [
+    {
+     "label": "Markets stay, but firms belong to workers or the public",
+     "to": "I043"
+    },
+    {
+     "label": "Workers and consumers plan together through councils",
+     "to": "I047"
+    },
+    {
+     "label": "Each industry is run by a self-governing guild of its workers",
+     "to": "I041"
+    },
+    {
+     "label": "Mostly public ownership and planning, reached step by step",
+     "to": "S3b"
+    }
+   ]
+  },
+  "S3b": {
+   "q": "Which comes closest?",
+   "help": "These are the main reformist traditions.",
+   "options": [
+    {
+     "label": "Slow, expert-led reform",
+     "to": "I040"
+    },
+    {
+     "label": "Democracy is the heart of socialism",
+     "to": "I042"
+    },
+    {
+     "label": "Socialism as a moral duty, from ethics or Christianity",
+     "to": "I044"
+    },
+    {
+     "label": "The state should help workers set up cooperatives",
+     "to": "I039"
+    },
+    {
+     "label": "A Marxist party should win a majority by vote",
+     "to": "S3c"
+    }
+   ]
+  },
+  "S3c": {
+   "q": "Should a communist party break with the Soviet model and accept competing parties?",
+   "help": "Eurocommunism (Italy, Spain, France in the 1970s) did this.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I061"
+    },
+    {
+     "label": "No",
+     "to": "S3d"
+    }
+   ]
+  },
+  "S3d": {
+   "q": "Which comes closest?",
+   "help": "Orthodox Marxism (Kautsky) waited for capitalism to mature; Austro-Marxism sought a middle way and respected national cultures.",
+   "options": [
+    {
+     "label": "Wait until capitalism is ripe; the party wins by votes",
+     "to": "I049"
+    },
+    {
+     "label": "A middle way between reform and revolution, respecting national cultures",
+     "to": "I050"
+    }
+   ]
+  },
+  "S4": {
+   "q": "How should we build it?",
+   "help": "Socialists who start by building new ways of living now, without waiting for the state.",
+   "options": [
+    {
+     "label": "Model communities that show the way",
+     "to": "I038"
+    },
+    {
+     "label": "Village and communal traditions, adapted to modern times",
+     "to": "I045"
+    },
+    {
+     "label": "Cooperatives that slowly take over the economy",
+     "to": "I046"
+    }
+   ]
+  },
+  "S6": {
+   "q": "After the revolution, who should hold power?",
+   "help": "Leninists want a party to lead a workers' state. Left communists want workers' councils to rule directly.",
+   "options": [
+    {
+     "label": "A revolutionary party leading a workers' state",
+     "to": "S7"
+    },
+    {
+     "label": "Workers' councils directly, with no party above them",
+     "to": "S12"
+    }
+   ]
+  },
+  "S7": {
+   "q": "Can socialism be built in one country while the world revolution is still coming?",
+   "help": "Stalin said yes (\"socialism in one country\"); Trotsky said socialism needs the revolution to spread to other countries.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "S8"
+    },
+    {
+     "label": "No, the revolution must spread worldwide",
+     "to": "S10"
+    }
+   ]
+  },
+  "S8": {
+   "q": "Which socialist country or movement comes closest?",
+   "help": "These are the main Marxist-Leninist traditions.",
+   "options": [
+    {
+     "label": "The Soviet Union under Lenin and Stalin",
+     "to": "S8b"
+    },
+    {
+     "label": "Mao's China and people's war",
+     "to": "S9"
+    },
+    {
+     "label": "Yugoslavia: workers' self-management, non-aligned",
+     "to": "I058"
+    },
+    {
+     "label": "North Korea: self-reliance",
+     "to": "I059"
+    },
+    {
+     "label": "Cuba and guerrilla struggle",
+     "to": "I060"
+    }
+   ]
+  },
+  "S8b": {
+   "q": "Can a socialist state use markets for a long time while building socialism (like China or Vietnam today)?",
+   "help": "Lenin's New Economic Policy used markets for a period. China and Vietnam call this a socialist market economy.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I051"
+    },
+    {
+     "label": "No",
+     "to": "S8c"
+    }
+   ]
+  },
+  "S8c": {
+   "q": "Did the Soviet Union abandon socialism after 1956 (\"revisionism\")?",
+   "help": "Anti-revisionists say Khrushchev's reforms after Stalin's death turned away from socialism.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "S8d"
+    },
+    {
+     "label": "No",
+     "to": "I051"
+    }
+   ]
+  },
+  "S8d": {
+   "q": "Did Mao's China also abandon socialism?",
+   "help": "Enver Hoxha's Albania broke with China in 1978 and called it revisionist too.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I053"
+    },
+    {
+     "label": "No",
+     "to": "I052"
+    }
+   ]
+  },
+  "S9": {
+   "q": "Is \"people's war\" (a long guerrilla war based in the countryside) the path to revolution everywhere?",
+   "help": "Mao used it in China. Some Maoists think it applies in every country, rich or poor.",
+   "options": [
+    {
+     "label": "Yes, everywhere",
+     "to": "S9b"
+    },
+    {
+     "label": "No, it fits some countries",
+     "to": "I054"
+    }
+   ]
+  },
+  "S9b": {
+   "q": "Are workers in rich countries mostly bought off by imperialism?",
+   "help": "Third-Worldists think the revolution will come from the poorer Global South, not from Western workers.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I057"
+    },
+    {
+     "label": "No",
+     "to": "S9c"
+    }
+   ]
+  },
+  "S9c": {
+   "q": "Should the leader's thought guide the party, as in Peru's Shining Path?",
+   "help": "Gonzaloism is the line of Abimael Guzmán (\"Chairman Gonzalo\").",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I056"
+    },
+    {
+     "label": "No",
+     "to": "I055"
+    }
+   ]
+  },
+  "S10": {
+   "q": "What was the Soviet Union under Stalin?",
+   "help": "Trotskyists disagree about how to describe it.",
+   "options": [
+    {
+     "label": "A workers' state that had degenerated under a bureaucracy",
+     "to": "S11"
+    },
+    {
+     "label": "State capitalism: a new class society",
+     "to": "I066"
+    },
+    {
+     "label": "A new bureaucratic class: \"neither Washington nor Moscow\"",
+     "to": "I065"
+    },
+    {
+     "label": "I agree with Trotsky; the details matter less",
+     "to": "I062"
+    }
+   ]
+  },
+  "S11": {
+   "q": "How should revolutionaries build?",
+   "help": "Trotskyist groups split over tactics.",
+   "options": [
+    {
+     "label": "Independent revolutionary parties",
+     "to": "I063"
+    },
+    {
+     "label": "Work inside the big workers' parties (like Labour)",
+     "to": "I067"
+    },
+    {
+     "label": "Join the new revolutionary movements of the day",
+     "to": "I064"
+    },
+    {
+     "label": "Build mass parties in the Latin American way",
+     "to": "I068"
+    },
+    {
+     "label": "Follow Posadas (nuclear war, socialist aliens)",
+     "to": "I069"
+    }
+   ]
+  },
+  "S12": {
+   "q": "How should workers organise?",
+   "help": "Left communists reject Leninist parties ruling the state, but disagree among themselves.",
+   "options": [
+    {
+     "label": "Mass action; the party guides but does not command",
+     "to": "I070"
+    },
+    {
+     "label": "Workers' councils only; parties are not needed",
+     "to": "I071"
+    },
+    {
+     "label": "A strict party; no elections, no alliances",
+     "to": "I072"
+    },
+    {
+     "label": "Abolish money and the state at once in the revolution",
+     "to": "I073"
+    },
+    {
+     "label": "Refusing work, outside parties and unions",
+     "to": "I079"
+    }
+   ]
+  },
+  "W1": {
+   "q": "Which interests you most?",
+   "help": "These are schools of Marxist thought rather than parties.",
+   "options": [
+    {
+     "label": "Marx's own ideas, as he wrote them",
+     "to": "I048"
+    },
+    {
+     "label": "How the ruling class wins people's consent through culture",
+     "to": "I075"
+    },
+    {
+     "label": "Criticism of mass culture, psychology and reason",
+     "to": "I076"
+    },
+    {
+     "label": "Class consciousness and Marxist philosophy",
+     "to": "I074"
+    },
+    {
+     "label": "Freedom from alienation: Marx's humanism",
+     "to": "I078"
+    },
+    {
+     "label": "Structures shape people more than people shape structures",
+     "to": "I077"
+    },
+    {
+     "label": "Testing Marxism with modern analytic tools",
+     "to": "I080"
+    }
+   ]
+  },
+  "A1": {
+   "q": "How should things be shared in a free society?",
+   "help": "All anarchists reject the state and capitalism. They disagree about how goods are shared and how to get there.",
+   "options": [
+    {
+     "label": "To each according to need, without money",
+     "to": "A2"
+    },
+    {
+     "label": "To each according to their work, through workers' collectives",
+     "to": "I082"
+    },
+    {
+     "label": "End every hierarchy, starting with men over women",
+     "to": "I090"
+    },
+    {
+     "label": "Back to nature: industry is the problem",
+     "to": "A5"
+    },
+    {
+     "label": "Let people choose; no single model",
+     "to": "I096"
+    }
+   ]
+  },
+  "A2": {
+   "q": "How do we get there?",
+   "help": "Anarcho-communists agree on the goal but not on the road.",
+   "options": [
+    {
+     "label": "Free communes and mutual aid",
+     "to": "I083"
+    },
+    {
+     "label": "Revolutionary unions and general strikes",
+     "to": "I084"
+    },
+    {
+     "label": "Organised anarchist groups with a shared line",
+     "to": "I085"
+    },
+    {
+     "label": "Uprisings now, without formal organisation",
+     "to": "I087"
+    },
+    {
+     "label": "Free towns run by citizens' assemblies",
+     "to": "I092"
+    },
+    {
+     "label": "One federation for every kind of anarchist",
+     "to": "I086"
+    },
+    {
+     "label": "Not through \"the left\": reject leftist organisation and work itself",
+     "to": "I095"
+    }
+   ]
+  },
+  "A5": {
+   "q": "Should we abandon farming and civilisation itself?",
+   "help": "Anarcho-primitivists want to return to hunting and gathering; green anarchists want ecological communities.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I094"
+    },
+    {
+     "label": "No",
+     "to": "I093"
+    }
+   ]
+  },
+  "R1": {
+   "q": "Which religion?",
+   "help": "Choose the faith that should guide the law.",
+   "options": [
+    {
+     "label": "Christianity",
+     "to": "R2"
+    },
+    {
+     "label": "Islam",
+     "to": "R3"
+    },
+    {
+     "label": "Judaism",
+     "to": "R4"
+    },
+    {
+     "label": "Hinduism",
+     "to": "R5"
+    },
+    {
+     "label": "Buddhism",
+     "to": "R6"
+    }
+   ]
+  },
+  "R2": {
+   "q": "What should a Christian state look like?",
+   "help": "These are the main forms of Christian rule.",
+   "options": [
+    {
+     "label": "A king ruling by the grace of God",
+     "to": "M1"
+    },
+    {
+     "label": "Church and state in harmony, as in Orthodox Byzantium",
+     "to": "I120"
+    },
+    {
+     "label": "The state under the Catholic Church",
+     "to": "I114"
+    },
+    {
+     "label": "God's law from the Bible as the law of the land",
+     "to": "I116"
+    },
+    {
+     "label": "A Christian nation: faith is the heart of national identity",
+     "to": "I115"
+    },
+    {
+     "label": "No ruler but God: no state at all",
+     "to": "I091"
+    }
+   ]
+  },
+  "R3": {
+   "q": "What kind of Islamic state?",
+   "help": "These are the main forms of Islamic politics that want Islamic law.",
+   "options": [
+    {
+     "label": "Rule by Islamic scholars, as in Iran",
+     "to": "I124"
+    },
+    {
+     "label": "One caliphate for all Muslims",
+     "to": "R3b"
+    },
+    {
+     "label": "Islamic law through elections and a mass movement",
+     "to": "I123"
+    },
+    {
+     "label": "Follow the first generations of Muslims strictly; stay out of party politics",
+     "to": "I126"
+    }
+   ]
+  },
+  "R3b": {
+   "q": "Should armed struggle be used to create it?",
+   "help": "Hizb ut-Tahrir rejects armed struggle; Salafi-jihadists use it.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I127"
+    },
+    {
+     "label": "No",
+     "to": "I128"
+    }
+   ]
+  },
+  "R4": {
+   "q": "Which comes closest?",
+   "help": "The main Jewish religious currents in politics.",
+   "options": [
+    {
+     "label": "Settling the whole Land of Israel is a religious duty",
+     "to": "R4b"
+    },
+    {
+     "label": "Living by the Torah in our communities comes first; the state is secondary",
+     "to": "I130"
+    }
+   ]
+  },
+  "R4b": {
+   "q": "Should non-Jews be removed from the land?",
+   "help": "Kahanism says yes; mainstream religious Zionism does not.",
+   "options": [
+    {
+     "label": "Yes",
+     "to": "I131"
+    },
+    {
+     "label": "No",
+     "to": "I129"
+    }
+   ]
+  },
+  "R5": {
+   "q": "Which comes closest?",
+   "help": "The two main Hindu political traditions.",
+   "options": [
+    {
+     "label": "India as a Hindu nation",
+     "to": "I132"
+    },
+    {
+     "label": "Non-violence, truth and self-ruling villages",
+     "to": "I133"
+    }
+   ]
+  },
+  "R6": {
+   "q": "Which comes closest?",
+   "help": "Buddhist politics can be national or reforming.",
+   "options": [
+    {
+     "label": "Protect the Buddhist nation and its majority",
+     "to": "I135"
+    },
+    {
+     "label": "Use Buddhist ethics to change society",
+     "to": "I136"
+    }
+   ]
+  },
+  "R10": {
+   "q": "What does your faith lead you to in politics?",
+   "help": "Choose the closest.",
+   "options": [
+    {
+     "label": "Fighting poverty, and capitalism itself",
+     "to": "R11"
+    },
+    {
+     "label": "Defending family and community in a democracy",
+     "to": "R12"
+    },
+    {
+     "label": "Changing society through non-violence and moral example",
+     "to": "R13"
+    },
+    {
+     "label": "Defending my nation and my faith together",
+     "to": "R14"
+    }
+   ]
+  },
+  "R11": {
+   "q": "Which faith?",
+   "help": "Each faith has its own socialist tradition.",
+   "options": [
+    {
+     "label": "Christianity",
+     "to": "R11c"
+    },
+    {
+     "label": "Islam",
+     "to": "I125"
+    },
+    {
+     "label": "Judaism",
+     "to": "I138"
+    },
+    {
+     "label": "Hinduism",
+     "to": "I139"
+    },
+    {
+     "label": "Buddhism",
+     "to": "I134"
+    }
+   ]
+  },
+  "R11c": {
+   "q": "Which comes closest?",
+   "help": "The main Christian traditions on the left.",
+   "options": [
+    {
+     "label": "The Church on the side of the poor, using Marxist analysis",
+     "to": "I117"
+    },
+    {
+     "label": "Socialism as the Christian way",
+     "to": "I137"
+    },
+    {
+     "label": "Reform society by Christian ethics",
+     "to": "I119"
+    },
+    {
+     "label": "Spread property as widely as possible, against big capital",
+     "to": "I118"
+    }
+   ]
+  },
+  "R12": {
+   "q": "Which comes closest?",
+   "help": "Religious democratic traditions.",
+   "options": [
+    {
+     "label": "A Christian-inspired party in a democracy",
+     "to": "I113"
+    },
+    {
+     "label": "A Muslim-inspired conservative party in a democracy",
+     "to": "I122"
+    },
+    {
+     "label": "Bringing Islam together with modern science and democracy",
+     "to": "I121"
+    }
+   ]
+  },
+  "R13": {
+   "q": "Which comes closest?",
+   "help": "Faith-based movements for non-violent change.",
+   "options": [
+    {
+     "label": "Gandhi: non-violence, truth, self-rule",
+     "to": "I133"
+    },
+    {
+     "label": "Buddhist ethics in social action",
+     "to": "I136"
+    },
+    {
+     "label": "Christian: love and non-violence; no state",
+     "to": "I091"
+    },
+    {
+     "label": "Christian: reform society through the Gospel",
+     "to": "I119"
+    }
+   ]
+  },
+  "R14": {
+   "q": "Which faith?",
+   "help": "Religious nationalism exists in several faiths.",
+   "options": [
+    {
+     "label": "Christianity",
+     "to": "R14c"
+    },
+    {
+     "label": "Hinduism",
+     "to": "I132"
+    },
+    {
+     "label": "Buddhism",
+     "to": "I135"
+    },
+    {
+     "label": "Judaism",
+     "to": "I129"
+    }
+   ]
+  },
+  "R14c": {
+   "q": "Which comes closest?",
+   "help": "Christian national traditions.",
+   "options": [
+    {
+     "label": "A Christian nation",
+     "to": "I115"
+    },
+    {
+     "label": "Orthodox Church and state together",
+     "to": "I120"
+    },
+    {
+     "label": "A monarch by the grace of God",
+     "to": "M1"
+    }
+   ]
+  }
+ },
+ "extras": [
+  {
+   "id": "green",
+   "q": "Is protecting the environment one of your top priorities?",
+   "help": "Climate, nature, pollution, animals.",
+   "options": [
+    {
+     "label": "Yes",
+     "mod": {
+      "Liberalism": "green",
+      "Conservatism": "green",
+      "Socialism": "eco-socialist",
+      "Anarchism": "green",
+      "Fascism": "eco-fascist",
+      "Religious politics": "eco-theological"
+     }
+    },
+    {
+     "label": "Yes, and new technology will solve it",
+     "families": [
+      "Liberalism",
+      "Conservatism"
+     ],
+     "mod": "ecomodernist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "women",
+   "q": "Is equality for women one of your top priorities?",
+   "help": "Equal pay, rights, safety and an end to discrimination against women.",
+   "families": [
+    "Liberalism",
+    "Conservatism",
+    "Socialism",
+    "Anarchism",
+    "Religious politics"
+   ],
+   "options": [
+    {
+     "label": "Yes, and women's oppression is rooted in class society",
+     "families": [
+      "Socialism"
+     ],
+     "mod": "Marxist feminist"
+    },
+    {
+     "label": "Yes",
+     "mod": {
+      "Liberalism": "liberal feminist",
+      "Conservatism": "conservative feminist",
+      "Socialism": "socialist feminist",
+      "Anarchism": "anarcha-feminist",
+      "Religious politics": "religious feminist"
+     }
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "lgbt",
+   "q": "Is equality for LGBT people one of your top priorities?",
+   "help": "Gay, lesbian, bisexual and trans people.",
+   "families": [
+    "Liberalism",
+    "Socialism",
+    "Anarchism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "queer"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "populist",
+   "q": "Do you see politics as ordinary people against a corrupt elite?",
+   "help": "Populists say the elite (politicians, media, big business) betrays the real people.",
+   "families": [
+    "Liberalism",
+    "Conservatism",
+    "Socialism"
+   ],
+   "skip": [
+    "I111"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": {
+      "Liberalism": "populist",
+      "Conservatism": "populist",
+      "Socialism": "left-populist"
+     }
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "nation",
+   "q": "Is your national identity central to your politics?",
+   "help": "Your nation, its language, history and culture.",
+   "families": [
+    "Liberalism",
+    "Conservatism"
+   ],
+   "skip": [
+    "I034",
+    "I111",
+    "I033"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "nationalist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "antiimp",
+   "q": "Is freeing nations from imperialism central to your politics?",
+   "help": "Imperialism: rich powers dominating poorer countries, by war, debt or control of their resources.",
+   "families": [
+    "Socialism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "anti-imperialist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "q": "Should countries work together through global institutions?",
+   "help": "For example the UN, international courts, or a world federation.",
+   "families": [
+    "Liberalism"
+   ],
+   "options": [
+    {
+     "label": "Yes, to spread democracy and human rights",
+     "mod": "internationalist"
+    },
+    {
+     "label": "Yes, I am first a citizen of the world",
+     "mod": "cosmopolitan"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "q": "Should the state protect the traditions of the country's different cultural groups?",
+   "help": "For example language rights or recognition for minorities and immigrant communities.",
+   "families": [
+    "Liberalism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "multiculturalist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "rural",
+   "q": "Should small farmers and rural life be the backbone of the country?",
+   "help": "Agrarians put the countryside and farming families at the centre.",
+   "families": [
+    "Conservatism",
+    "Socialism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "agrarian"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "faith",
+   "q": "Is your faith an important part of your politics (without wanting religious law)?",
+   "help": "For example Christian values guiding your vote.",
+   "families": [
+    "Conservatism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "religious"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "q": "Should the economy be planned with computers and modern data?",
+   "help": "Cybernetic socialism: computer planning instead of markets (e.g. Chile's Cybersyn, 1971–73).",
+   "families": [
+    "Socialism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "cybernetic"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "atheist",
+   "q": "Should the state actively promote atheism?",
+   "help": "Not just separating church and state, but teaching against religion.",
+   "families": [
+    "Socialism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "state-atheist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "peace",
+   "q": "Do you reject all violence, even in a revolution or a war of defence?",
+   "help": "Pacifism: no violence under any circumstances.",
+   "families": [
+    "Liberalism",
+    "Socialism",
+    "Anarchism",
+    "Religious politics"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": {
+      "Liberalism": "pacifist",
+      "Socialism": "pacifist",
+      "Anarchism": "anarcho-pacifist",
+      "Religious politics": "pacifist"
+     }
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "indig",
+   "q": "Is indigenous self-government central to your politics?",
+   "help": "Indigenous peoples governing their own lands.",
+   "families": [
+    "Anarchism",
+    "Socialism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "indigenist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "id": "pan",
+   "q": "Should your nation unite with related peoples into one bloc?",
+   "help": "For example pan-European or pan-Slavic unity.",
+   "families": [
+    "Fascism"
+   ],
+   "options": [
+    {
+     "label": "Yes",
+     "mod": "pan-nationalist"
+    },
+    {
+     "label": "No"
+    }
+   ]
+  }
+ ]
+}

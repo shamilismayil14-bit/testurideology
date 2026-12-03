@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link } from 'react-router-dom'
 import { FAMILIES, inkFor } from '../lib/content'
 import { AXIS_BY_ID, pctFirstPole } from '../lib/scoring'
@@ -100,5 +101,19 @@ export function Spider({ series, axes }: { series: { name: string; colour: strin
         <polygon key={s.name} points={s.values.map((v, i) => pt(i, v ?? 0).join(',')).join(' ')} style={{ fill: s.colour, stroke: s.colour }} className="series" />
       ))}
     </svg>
+  )
+}
+
+/** "What does this mean?" — a plain-language explanation under a question. */
+export function Help({ text }: { text?: string }) {
+  const [open, setOpen] = useState(false)
+  if (!text) return null
+  return (
+    <div className="help">
+      <button className="help-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span aria-hidden>?</span> {open ? 'Hide explanation' : 'What does this mean?'}
+      </button>
+      {open && <p className="help-text">{text}</p>}
+    </div>
   )
 }

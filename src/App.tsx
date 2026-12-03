@@ -42,6 +42,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/tests" element={<Tests />} />
+          <Route path="/test/ideology" element={<IdeologyTest />} />
           <Route path="/test/ideology/:mode" element={<IdeologyTest />} />
           <Route path="/test/axes/:mode" element={<AxesTest />} />
           <Route path="/result/ideology" element={<IdeologyResult />} />
