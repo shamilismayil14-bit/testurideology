@@ -5,7 +5,7 @@ import { AXES, IDEOLOGY_BY_ID, closestIdeologies } from '../lib/scoring'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { AxisBar, FamilyChip, IdeologyChip } from '../components/ui'
 import EntityImage from '../components/EntityImage'
-import { FAMILY_ORDER } from '../lib/content'
+import { FAMILY_ORDER, tintFor } from '../lib/content'
 
 export function LibraryTabs() {
   return (
@@ -80,7 +80,7 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const near = closest(p, sameKind.filter((x) => x.id !== id), 6)
   const base = IDEOLOGY_BY_ID[e.ideologyId ?? '']
   return (
-    <div className="page result">
+    <div className="page result tinted" style={tintFor(e.family) as React.CSSProperties}>
       <LibraryTabs />
       <div className="result-hero" style={{ background: e.colour, color: e.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">{KIND_ONE[kind]}</span>

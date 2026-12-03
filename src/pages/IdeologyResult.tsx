@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { FAMILIES } from '../lib/content'
+import { FAMILIES, tintFor } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
 import Poster from '../components/Poster'
@@ -16,7 +16,7 @@ export default function IdeologyResult() {
   const prof = ideology ? ideologyProfile(ideology.id) : null
 
   return (
-    <div className="page result">
+    <div className="page result tinted" style={tintFor(ideology?.family ?? family) as React.CSSProperties}>
       <div className="result-hero" style={{ background: colour, color: colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">Your result</span>
         {ideology && <Flag id={ideology.id} h={84} className="hero-flag" />}

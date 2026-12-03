@@ -1,5 +1,7 @@
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Logo from './components/Logo'
+import { store } from './lib/codec'
 import { SITE_NAME } from './lib/content'
 import Home from './pages/Home'
 import Tests from './pages/Tests'
@@ -23,13 +25,29 @@ function ScrollTop() {
   return null
 }
 
+function initialTheme(): 'light' | 'dark' {
+  const saved = store.get<string>('tui.theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function ThemeButton() {
+  const [t, setT] = useState(initialTheme)
+  useEffect(() => { document.documentElement.dataset.theme = t; store.set('tui.theme', t) }, [t])
+  return (
+    <button className="theme-btn" onClick={() => setT(t === 'dark' ? 'light' : 'dark')} aria-label={t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={t === 'dark' ? 'Light mode' : 'Dark mode'}>
+      {t === 'dark' ? '☀' : '☾'}
+    </button>
+  )
+}
+
 export default function App() {
   return (
     <HashRouter>
       <ScrollTop />
       <header className="top">
-        <Link to="/" className="brand">
-          {SITE_NAME} <span className="beta">Beta</span>
+        <Link to="/" className="brand" aria-label={SITE_NAME}>
+          <Logo /> <span className="beta">Beta</span>
         </Link>
         <nav>
           <NavLink to="/tests">Tests</NavLink>
@@ -39,6 +57,7 @@ export default function App() {
           <NavLink to="/compare">Compare</NavLink>
           <NavLink to="/map">Map</NavLink>
           <NavLink to="/methodology">Method</NavLink>
+          <ThemeButton />
         </nav>
       </header>
       <main>

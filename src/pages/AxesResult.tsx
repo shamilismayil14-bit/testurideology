@@ -5,6 +5,7 @@ import { AXES, closestIdeologies, profileOf } from '../lib/scoring'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import Matches from '../components/Matches'
 import Poster from '../components/Poster'
+import { tintFor } from '../lib/content'
 
 const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -26,7 +27,7 @@ export default function AxesResult() {
 
 
   return (
-    <div className="page result">
+    <div className="page result tinted" style={tintFor(top?.family) as React.CSSProperties}>
 
       <Poster p={p} top={top ?? null} title={top ? top.name : 'My axes'} kicker={top ? `${top.family} · closest ideology` : 'Axes test'} link={window.location.href} />
 

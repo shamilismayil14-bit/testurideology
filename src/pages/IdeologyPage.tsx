@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ATLAS_URL } from '../lib/content'
+import { ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { AxisBar, Flag, FamilyChip, IdeologyChip } from '../components/ui'
 import { SORTER, pathTo } from '../lib/flow'
@@ -10,7 +10,7 @@ export default function IdeologyPage() {
   const p = ideologyProfile(i.id)
   const near = closestIdeologies(p, 6, i.id)
   return (
-    <div className="page result">
+    <div className="page result tinted" style={tintFor(i.family) as React.CSSProperties}>
       <div className="result-hero" style={{ background: i.colour, color: i.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
         <span className="result-kicker">{i.branch && i.branch !== i.family ? i.branch : 'Ideology'}</span>
         <Flag id={i.id} h={84} className="hero-flag" />

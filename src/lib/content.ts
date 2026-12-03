@@ -29,3 +29,11 @@ export const ANSWERS = [
 ]
 
 export const ATLAS_URL = 'https://claude.ai/artifact/BRD1of2XbzrnuWqYpaXRqM'
+
+/** Colour used to tint a family's pages (white religious family gets a warm gold so the tint is visible). */
+export function tintFor(family: string | undefined): { ['--tint']: string; ['--tint-ink']: string } | undefined {
+  const f = family ? FAMILIES[family] : undefined
+  if (!f) return undefined
+  const c = f.colour.toUpperCase() === '#FFFFFF' ? '#B9A46A' : f.colour
+  return { '--tint': c, '--tint-ink': inkFor(c) }
+}

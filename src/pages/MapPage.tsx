@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { decodeAnswers } from '../lib/codec'
 import { AXIS_BY_ID, TWO_POLE_AXES, profileOf } from '../lib/scoring'
@@ -49,7 +49,42 @@ export default function MapPage() {
   const match = find.length > 1 ? pts.filter((d) => d.e.name.toLowerCase().includes(find.toLowerCase())) : []
   const youPt = youP && youP.axes[x]?.score != null && youP.axes[y]?.score != null ? { vx: youP.axes[x].score!, vy: youP.axes[y].score! } : null
   const shown = sel ?? hover
-  const jitter = (k: string) => { let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 1000) / 1000) * 6 - 3 }
+
+  // spread points that share (almost) the same spot on a small sunflower spiral, so each stays visible
+  const placed = useMemo(() => {
+    const cells = new Map<string, number>()
+    return pts.map((d) => {
+      const key = `${Math.round(d.vx * 8)}:${Math.round(d.vy * 8)}`
+      const k = cells.get(key) ?? 0
+      cells.set(key, k + 1)
+      const r = 6.5 * Math.sqrt(k), a = k * 2.399963
+      return { ...d, px: sx(d.vx) + r * Math.cos(a), py: sy(d.vy) + r * Math.sin(a) }
+    })
+  }, [pts])
+
+  // zoom and pan
+  const [vb, setVb] = useState({ x: 0, y: 0, w: W, h: H })
+  const zoom = W / vb.w
+  const svgRef = useRef<SVGSVGElement>(null)
+  const drag = useRef<{ x: number; y: number; vb: typeof vb } | null>(null)
+  const toSvg = (cx: number, cy: number) => {
+    const r = svgRef.current!.getBoundingClientRect()
+    return { x: vb.x + ((cx - r.left) / r.width) * vb.w, y: vb.y + ((cy - r.top) / r.height) * vb.h }
+  }
+  const zoomAt = (f: number, cx?: number, cy?: number) => setVb((v) => {
+    const w = Math.max(W / 12, Math.min(W, v.w / f)), h = w * (H / W)
+    const c = cx != null && cy != null ? toSvg(cx, cy) : { x: v.x + v.w / 2, y: v.y + v.h / 2 }
+    const nx = c.x - ((c.x - v.x) / v.w) * w, ny = c.y - ((c.y - v.y) / v.h) * h
+    return { x: Math.max(0, Math.min(W - w, nx)), y: Math.max(0, Math.min(H - h, ny)), w, h }
+  })
+  const fs = 12 / zoom
+  useEffect(() => {
+    const el = svgRef.current
+    if (!el) return
+    const h = (e: WheelEvent) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY) }
+    el.addEventListener('wheel', h, { passive: false })
+    return () => { el.removeEventListener('wheel', h) }
+  })
 
   return (
     <div className="page map-page">
@@ -81,7 +116,21 @@ export default function MapPage() {
       </div>
 
       <div className="map-wrap">
-        <svg viewBox={`0 0 ${W} ${H}`} className="map-svg" onClick={() => setSel(null)}>
+        <div className="map-zoom">
+          <button className="btn" onClick={() => zoomAt(1.6)} aria-label="Zoom in">＋</button>
+          <button className="btn" onClick={() => zoomAt(1 / 1.6)} aria-label="Zoom out">－</button>
+          <button className="btn" onClick={() => setVb({ x: 0, y: 0, w: W, h: H })}>Reset</button>
+          <span className="small">Scroll or use the buttons to zoom, drag to move. Names appear when you zoom in.</span>
+        </div>
+        <svg ref={svgRef} viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} className="map-svg" onClick={() => setSel(null)}
+          onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY, vb } }}
+          onPointerMove={(e) => {
+            if (!drag.current || !svgRef.current) return
+            const r = svgRef.current.getBoundingClientRect(), d = drag.current
+            const nx = d.vb.x - ((e.clientX - d.x) / r.width) * d.vb.w, ny = d.vb.y - ((e.clientY - d.y) / r.height) * d.vb.h
+            setVb({ ...d.vb, x: Math.max(0, Math.min(W - d.vb.w, nx)), y: Math.max(0, Math.min(H - d.vb.h, ny)) })
+          }}
+          onPointerUp={() => { drag.current = null }} onPointerLeave={() => { drag.current = null }}>
           {/* quadrants */}
           <rect x={PAD} y={PAD} width={(W - 2 * PAD) / 2} height={(H - 2 * PAD) / 2} className="q q1" />
           <rect x={W / 2} y={PAD} width={(W - 2 * PAD) / 2} height={(H - 2 * PAD) / 2} className="q q2" />
@@ -91,29 +140,30 @@ export default function MapPage() {
           {[-1, 1].map((v) => <line key={'gy' + v} y1={sy(v)} y2={sy(v)} x1={PAD} x2={W - PAD} className="gridline" />)}
           <line x1={W / 2} x2={W / 2} y1={PAD} y2={H - PAD} className="axisline" />
           <line y1={H / 2} y2={H / 2} x1={PAD} x2={W - PAD} className="axisline" />
-          <text x={W - PAD} y={H / 2 - 8} textAnchor="end" className="pole">{ax.poles![0]} →</text>
-          <text x={PAD} y={H / 2 - 8} className="pole">← {ax.poles![1]}</text>
-          <text x={W / 2 + 8} y={PAD + 16} className="pole">↑ {ay.poles![0]}</text>
-          <text x={W / 2 + 8} y={H - PAD - 8} className="pole">↓ {ay.poles![1]}</text>
-          {pts.map(({ e, vx, vy }) => {
+          <text x={W - PAD} y={H / 2 - 8} textAnchor="end" className="pole" style={{ fontSize: fs * 1.08 }}>{ax.poles![0]} →</text>
+          <text x={PAD} y={H / 2 - 8} className="pole" style={{ fontSize: fs * 1.08 }}>← {ax.poles![1]}</text>
+          <text x={W / 2 + 8} y={PAD + 16} className="pole" style={{ fontSize: fs * 1.08 }}>↑ {ay.poles![0]}</text>
+          <text x={W / 2 + 8} y={H - PAD - 8} className="pole" style={{ fontSize: fs * 1.08 }}>↓ {ay.poles![1]}</text>
+          {placed.map(({ e, px, py }) => {
             const hl = match.length ? match.some((m) => m.e.key === e.key) : true
             return (
               <g key={e.key} className="pt" opacity={hl ? 1 : 0.15}
                 onMouseEnter={() => setHover(e)} onMouseLeave={() => setHover(null)}
                 onClick={(ev) => { ev.stopPropagation(); setSel(e) }}>
-                <Mark kind={e.kind} x={sx(vx) + jitter(e.key)} y={sy(vy) + jitter(e.key + 'y')} r={e.kind === 'ideology' ? 5 : 4.2}
+                <Mark kind={e.kind} x={px} y={py} r={(e.kind === 'ideology' ? 3.4 : 2.9) / Math.sqrt(zoom) + 1.2}
                   fill={e.colour.toUpperCase() === '#FFFFFF' ? '#f4f4f4' : e.colour} stroke={e.colour.toUpperCase() === '#FFFFFF' ? '#777' : 'rgba(0,0,0,.45)'} />
+                {zoom >= 2.5 && <text x={px + 5 / zoom + 3} y={py + fs * 0.35} className="ptlabel small" style={{ fontSize: fs }}>{e.name}</text>}
               </g>
             )
           })}
-          {match.slice(0, 12).map(({ e, vx, vy }) => <text key={'l' + e.key} x={sx(vx) + 8} y={sy(vy) - 6} className="ptlabel">{e.name}</text>)}
+          {zoom < 2.5 && placed.filter((d) => match.some((m) => m.e.key === d.e.key)).slice(0, 12).map(({ e, px, py }) => <text key={'l' + e.key} x={px + 6} y={py - 5} className="ptlabel" style={{ fontSize: fs }}>{e.name}</text>)}
           {shown && (() => {
-            const d = pts.find((p) => p.e.key === shown.key)
-            return d ? <text x={sx(d.vx) + 8} y={sy(d.vy) - 8} className="ptlabel strong">{shown.name}</text> : null
+            const d = placed.find((p) => p.e.key === shown.key)
+            return d ? <text x={d.px + 6} y={d.py - 7} className="ptlabel strong" style={{ fontSize: fs * 1.1 }}>{shown.name}</text> : null
           })()}
           {youPt && (
             <g>
-              <circle cx={sx(youPt.vx)} cy={sy(youPt.vy)} r={11} className="you" />
+              <circle cx={sx(youPt.vx)} cy={sy(youPt.vy)} r={11 / Math.sqrt(zoom)} className="you" />
               <text x={sx(youPt.vx) + 14} y={sy(youPt.vy) + 5} className="ptlabel strong">You</text>
             </g>
           )}

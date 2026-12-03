@@ -3,13 +3,15 @@ import { toPng } from 'html-to-image'
 import QRCode from 'qrcode'
 import type { Profile } from '../lib/types'
 import type { Ideology } from '../lib/types'
-import { AXES, pctFirstPole } from '../lib/scoring'
+import { pctFirstPole } from '../lib/scoring'
+import { GROUPS, groupScore } from '../lib/groups'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { ENTITY_BY_KEY } from '../lib/entities'
 import EntityImage from './EntityImage'
 import { AxisIcon, AXIS_STYLE, Flag } from './ui'
 
 const SITE = 'shamilismayil14-bit.github.io/testurideology'
+const HOME = 'https://shamilismayil14-bit.github.io/testurideology/'
 
 function shade(hex: string, k: number) {
   const n = parseInt(hex.slice(1), 16)
@@ -22,15 +24,12 @@ export default function Poster({ p, top, title, kicker, link }: { p: Profile; to
   const ref = useRef<HTMLDivElement>(null)
   const [qr, setQr] = useState('')
   const [busy, setBusy] = useState(false)
-  useEffect(() => { QRCode.toDataURL(link, { margin: 0, width: 220, color: { dark: '#ffffff', light: '#00000000' } }).then(setQr).catch(() => setQr('')) }, [link])
+  useEffect(() => { QRCode.toDataURL(HOME, { margin: 1, width: 300, errorCorrectionLevel: 'M', color: { dark: '#111111', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [link])
 
   const base = top?.colour && top.colour.toUpperCase() !== '#FFFFFF' ? top.colour : '#4a4f5a'
   const bg = `linear-gradient(160deg, ${shade(base, 0.62)} 0%, ${shade(base, 0.38)} 100%)`
-  const axes = AXES.filter((a) => a.kind === 'two-pole' && p.axes[a.id].score != null)
-    .map((a) => ({ a, s: p.axes[a.id].score! }))
-    .sort((x, y) => Math.abs(y.s) - Math.abs(x.s))
-    .slice(0, 12)
-  const figs = closest(p, FIGURES, 4)
+  const groups = GROUPS.map((g) => ({ g, s: groupScore(p, g) }))
+  const figs = closest(p, FIGURES, 3)
   const ctry = closest(p, COUNTRIES, 3)
   const party = closest(p, PARTIES.filter((x) => !x.historical), 3)
 
@@ -51,65 +50,56 @@ export default function Poster({ p, top, title, kicker, link }: { p: Profile; to
   return (
     <div className="poster-wrap">
       <div className="poster" ref={ref} style={{ background: bg }}>
-        <div className="poster-circle" style={{ background: shade(base, 0.9) }} />
-        <header className="poster-head"><b>testurideology</b><span className="poster-line" /><span className="poster-tag">MY RESULT</span></header>
+        <div className="poster-stripe">{top && <Flag id={top.id} h={150} />}</div>
+        <header className="poster-head"><b>testur<i>ideology</i></b><span className="poster-tag">MY RESULT</span></header>
         <div className="poster-kicker">{kicker}</div>
-        <div className="poster-title">
-          {top && <Flag id={top.id} h={44} />}
-          <h2>{title}</h2>
+        <h2 className="poster-h">{title}</h2>
+        {p.regime && <div className="poster-regime">Favours: <b>{p.regime}</b></div>}
+        <div className="poster-card">
+          <div className="poster-label">MY 11 AXES</div>
+          <ul className="poster-groups">
+            {groups.map(({ g, s }) => {
+              const pa = s == null ? null : pctFirstPole(s)
+              const col = AXIS_STYLE[g.icon]?.colour ?? '#fff'
+              return (
+                <li key={g.id}>
+                  <span className={`pg-pole ${pa != null && pa >= 50 ? 'on' : ''}`}>{g.poles[0]}</span>
+                  <span className="pg-bar" style={{ ['--c' as string]: col }}>
+                    <AxisIcon id={g.icon} size={18} />
+                    {pa != null && <><span className="pg-fill" style={{ width: `${pa}%` }} /><span className="pg-num">{pa >= 50 ? pa : 100 - pa}%</span></>}
+                  </span>
+                  <span className={`pg-pole r ${pa != null && pa < 50 ? 'on' : ''}`}>{g.poles[1]}</span>
+                </li>
+              )
+            })}
+          </ul>
         </div>
-        {p.regime && <div className="poster-regime">Favours: {p.regime}</div>}
         <div className="poster-grid">
           <div className="poster-card poster-hero">
-            {f0 && <EntityImage e={f0} size={110} />}
-            <div className="poster-big">{figs[0]?.sim ?? 0}%</div>
-            <div className="poster-label">MOST COMPATIBLE</div>
-            <div className="poster-name">{figs[0]?.ref.name}</div>
-            <div className="poster-sub">{figs[0]?.ref.role}</div>
-          </div>
-          <div className="poster-card">
-            <div className="poster-label">YOUR STRONGEST AXES</div>
-            <ul className="poster-axes">
-              {axes.map(({ a, s }) => {
-                const pa = pctFirstPole(s)
-                const first = pa >= 50
-                const pct = first ? pa : 100 - pa
-                const col = AXIS_STYLE[a.id]?.colour ?? '#fff'
-                return (
-                  <li key={a.id}>
-                    <AxisIcon id={a.id} size={22} />
-                    <span className="pa-name">{first ? a.poles![0] : a.poles![1]}</span>
-                    <span className="pa-bar"><span style={{ width: `${pct}%`, background: col }} /></span>
-                    <span className="pa-pct" style={{ color: col }}>{pct}%</span>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </div>
-        <div className="poster-grid">
-          <div className="poster-card">
-            <div className="poster-label">OTHER PERSONALITIES</div>
+            <div className="poster-label">MOST LIKE</div>
+            <div className="poster-herorow">
+              {f0 && <EntityImage e={f0} size={64} />}
+              <div><div className="poster-name">{figs[0]?.ref.name}</div><div className="poster-sub">{figs[0]?.ref.years}</div></div>
+              <div className="poster-big">{figs[0]?.sim ?? 0}%</div>
+            </div>
             {figs.slice(1).map(({ ref: f, sim }) => (
-              <div className="poster-row" key={f.id}><EntityImage e={ENTITY_BY_KEY[`f:${f.id}`]} size={34} /><span>{f.name}</span><b>{sim}%</b></div>
+              <div className="poster-row" key={f.id}><EntityImage e={ENTITY_BY_KEY[`f:${f.id}`]} size={30} /><span>{f.name}</span><b>{sim}%</b></div>
             ))}
           </div>
           <div className="poster-card">
-            <div className="poster-label">NEARBY COUNTRIES</div>
+            <div className="poster-label">COUNTRIES</div>
             {ctry.map(({ ref: c, sim }) => (
-              <div className="poster-row" key={c.id}><EntityImage e={ENTITY_BY_KEY[`c:${c.id}`]} size={34} /><span>{c.name}</span><b>{sim}%</b></div>
+              <div className="poster-row" key={c.id}><EntityImage e={ENTITY_BY_KEY[`c:${c.id}`]} size={30} /><span>{c.name}</span><b>{sim}%</b></div>
+            ))}
+            <div className="poster-label" style={{ marginTop: 6 }}>PARTIES</div>
+            {party.map(({ ref: x, sim }) => (
+              <div className="poster-row" key={x.id}><EntityImage e={ENTITY_BY_KEY[`p:${x.id}`]} size={30} /><span>{x.name}</span><b>{sim}%</b></div>
             ))}
           </div>
-        </div>
-        <div className="poster-card poster-parties">
-          <div className="poster-label">CLOSEST PARTIES</div>
-          {party.map(({ ref: x, sim }) => (
-            <div className="poster-row" key={x.id}><EntityImage e={ENTITY_BY_KEY[`p:${x.id}`]} size={34} /><span>{x.name} <small>{x.country}</small></span><b>{sim}%</b></div>
-          ))}
         </div>
         <footer className="poster-foot">
-          <div><div className="poster-label">DISCOVER YOUR PROFILE</div><div className="poster-url">{SITE.toUpperCase()} ↗</div></div>
-          {qr && <img src={qr} alt="" className="poster-qr" />}
+          <div><div className="poster-label">FIND YOUR IDEOLOGY</div><div className="poster-url">{SITE}</div></div>
+          {qr && <img src={qr} alt="QR code to the site" className="poster-qr" />}
         </footer>
       </div>
       <div className="row">
