@@ -38,7 +38,7 @@ export default function IdeologyPage() {
           ))}
         </ol>
       </section>
-      <section className="row"><Link className="btn" to={`/compare?i=${i.slug}`}>Compare with others</Link></section>
+      <section className="row"><Link className="btn" to={`/compare?e=i:${i.slug}`}>Compare with others</Link></section>
     </div>
   )
 }

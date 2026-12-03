@@ -98,4 +98,21 @@ def law_only():
     return out
 
 
+# Where the constitution and actual rule are far apart, the country is scored on practice instead,
+# read from a Marxist-Leninist perspective (user decision): these are capitalist states run by a
+# narrow ruling group that holds power whatever the constitution says, so the state is scored as
+# serving that group and its owners of capital.
+PRACTICE_ML = set('RU BY AZ KZ UZ TM TJ KG TR EG TN SV RW BI CG CM CF TD GQ UG ZW DJ TG SS KH SG'.split())
+
+
+def practice_ml(iso):
+    name, base, facts, ov, note = PRACTICE[iso]
+    ov = dict(ov)
+    ov.update({'2b.R3': 1, '19.3': -1, '18.1': 1, '18.6': 2, '18.7': -2})
+    return (name, base, facts + ' cen=2', ov, 'Scored on practice: constitution and actual rule diverge')
+
+
 C = law_only()
+for _iso in PRACTICE_ML:
+    C[_iso] = practice_ml(_iso)
+

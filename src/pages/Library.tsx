@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FAMILY_ORDER } from '../lib/content'
 import { IDEOLOGIES } from '../lib/scoring'
 import { FamilyChip, IdeologyChip } from '../components/ui'
+import { LibraryTabs } from './Refs'
 
 export default function Library() {
   const [f, setF] = useState('')
@@ -9,6 +10,7 @@ export default function Library() {
   const list = IDEOLOGIES.filter((i) => (!f || i.family === f) && i.name.toLowerCase().includes(q.toLowerCase()))
   return (
     <div className="page">
+      <LibraryTabs />
       <h1>Ideologies</h1>
       <p className="lede">{IDEOLOGIES.length} ideologies in six families. Each page shows how it answers the axes, the regime it favours, and who represents it today.</p>
       <div className="filters">

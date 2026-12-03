@@ -4,6 +4,20 @@ import { FAMILIES, inkFor } from '../lib/content'
 import { AXIS_BY_ID, pctFirstPole } from '../lib/scoring'
 import type { AxisScore, Ideology } from '../lib/types'
 import flags from '../data/flags.json'
+import axisStyle from '../data/axisStyle.json'
+
+export const AXIS_STYLE = axisStyle as Record<string, { colour: string; icon: string }>
+
+/** Coloured round icon for an axis. */
+export function AxisIcon({ id, size = 26 }: { id: string; size?: number }) {
+  const st = AXIS_STYLE[id]
+  if (!st) return null
+  return (
+    <span className="axis-icon" style={{ background: st.colour, width: size, height: size }}>
+      <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#fff" dangerouslySetInnerHTML={{ __html: st.icon.replace(/currentColor/g, '#fff') }} />
+    </span>
+  )
+}
 
 const FLAGS = flags as Record<string, string>
 
@@ -38,9 +52,9 @@ export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: 
   const axis = AXIS_BY_ID[score.axisId]
   if (axis.kind === 'position') {
     return (
-      <div className="axis">
+      <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour }}>
         <div className="axis-head">
-          <span className="axis-name">{axis.id}. {axis.name}</span>
+          <span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span>
           <span className="axis-pos">{score.position ?? 'not enough answers'}</span>
         </div>
         <div className="positions">
@@ -55,15 +69,15 @@ export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: 
   if (score.score == null) {
     return (
       <div className="axis muted">
-        <div className="axis-head"><span className="axis-name">{axis.id}. {axis.name}</span><span>not answered</span></div>
+        <div className="axis-head"><span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span><span>not answered</span></div>
       </div>
     )
   }
   const pa = pctFirstPole(score.score)
   return (
-    <div className="axis">
+    <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour }}>
       <div className="axis-head">
-        <span className="axis-name">{axis.id}. {axis.name}</span>
+        <span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span>
         <span className={`conf conf-${score.confidence}`}>{score.confidence === 'none' ? '' : `${score.confidence} confidence`}</span>
       </div>
       <div className="bar" role="img" aria-label={`${a} ${pa}%, ${b} ${100 - pa}%`}>

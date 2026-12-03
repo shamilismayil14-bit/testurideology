@@ -1,56 +1,109 @@
-import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { decodeAnswers } from '../lib/codec'
-import { AXIS_BY_ID, IDEOLOGIES, IDEOLOGY_BY_SLUG, TWO_POLE_AXES, ideologyProfile, profileOf, similarity } from '../lib/scoring'
+import { AXES, AXIS_BY_ID, TWO_POLE_AXES, pctFirstPole, profileOf, similarity } from '../lib/scoring'
 import { Spider } from '../components/ui'
+import EntityImage from '../components/EntityImage'
+import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, type Kind } from '../lib/entities'
 import type { Profile } from '../lib/types'
 
 const SPIDER_AXES = ['3', '4', '5', '6', '8', '9', '13', '14', '15', '17', '18', '19', '23', '26']
+const MAX = 12
+// distinct colours for many series (order matters: first ones most distinct)
+const SERIES = ['#14b8a6', '#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', '#f032e6', '#9a6324', '#000075', '#808000', '#469990', '#e6a700', '#800000']
 
 export default function Compare() {
   const [q, setQ] = useSearchParams()
   const you = q.get('you')
-  const slugs = (q.get('i') ?? '').split(',').filter((s) => IDEOLOGY_BY_SLUG[s]).slice(0, 3)
+  const keys = useMemo(() => {
+    const raw = (q.get('e') ?? '').split(',').filter(Boolean)
+    // old links: ?i=slug,slug
+    const old = (q.get('i') ?? '').split(',').filter(Boolean).map((s) => `i:${s}`)
+    return [...raw, ...old].filter((k) => ENTITY_BY_KEY[k]).slice(0, MAX)
+  }, [q])
   const youP = useMemo(() => (you ? profileOf(decodeAnswers(you)) : null), [you])
-  const series: { name: string; colour: string; p: Profile }[] = [
-    ...(youP ? [{ name: 'You', colour: '#14b8a6', p: youP }] : []),
-    ...slugs.map((s) => ({ name: IDEOLOGY_BY_SLUG[s].name, colour: IDEOLOGY_BY_SLUG[s].colour, p: ideologyProfile(IDEOLOGY_BY_SLUG[s].id) })),
+  const series: { key: string; name: string; colour: string; p: Profile }[] = [
+    ...(youP ? [{ key: 'you', name: 'You', colour: SERIES[0], p: youP }] : []),
+    ...keys.map((k, i) => ({ key: k, name: ENTITY_BY_KEY[k].name, colour: SERIES[(i + 1) % SERIES.length], p: ENTITY_BY_KEY[k].profile() })),
   ]
-  const setSlugs = (list: string[]) => {
+  const setKeys = (list: string[]) => {
     const n = new URLSearchParams(q)
-    n.set('i', list.join(','))
+    n.delete('i')
+    n.set('e', list.join(','))
     setQ(n, { replace: true })
   }
-  const stroke = (c: string) => (c.toUpperCase() === '#FFFFFF' ? '#8a8f99' : c)
+
+  const [text, setText] = useState('')
+  const [kind, setKind] = useState<Kind | 'all'>('all')
+  const hits = text.length < 1 ? [] : ENTITIES.filter((e) => (kind === 'all' || e.kind === kind) && !keys.includes(e.key) && (e.name + ' ' + (e.short ?? '')).toLowerCase().includes(text.toLowerCase())).slice(0, 12)
+  const add = (k: string) => { if (keys.length < MAX) setKeys([...keys, k]); setText('') }
+
   return (
     <div className="page">
       <h1>Compare</h1>
-      <p className="lede">Pick up to three ideologies{youP ? ' to set beside your result' : ''}. Outer edge = the first pole of each axis.</p>
-      <div className="filters">
-        {[0, 1, 2].map((k) => (
-          <select key={k} value={slugs[k] ?? ''} onChange={(e) => { const l = [...slugs]; l[k] = e.target.value; setSlugs(l.filter(Boolean)) }} aria-label={`Ideology ${k + 1}`}>
-            <option value="">— choose —</option>
-            {IDEOLOGIES.map((i) => <option key={i.slug} value={i.slug}>{i.name}</option>)}
-          </select>
-        ))}
+      <p className="lede">Put up to {MAX} side by side: ideologies, historical figures, countries and parties{youP ? ', next to your result' : ''}.</p>
+
+      <div className="picker">
+        <div className="filters">
+          {(['all', 'ideology', 'figure', 'country', 'party'] as const).map((k) => (
+            <button key={k} className={kind === k ? 'fbtn on' : 'fbtn'} onClick={() => setKind(k)}>{k === 'all' ? 'All' : KIND_LABEL[k]}</button>
+          ))}
+        </div>
+        <input placeholder={keys.length >= MAX ? `Maximum ${MAX}` : 'Type a name: Lenin, Sweden, Labour, anarcho-communism…'} value={text} disabled={keys.length >= MAX}
+          onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && hits[0]) add(hits[0].key) }} aria-label="Add to comparison" />
+        {hits.length > 0 && (
+          <ul className="suggest">
+            {hits.map((e) => (
+              <li key={e.key}><button onClick={() => add(e.key)}><EntityImage e={e} size={28} /><span><b>{e.name}</b><small>{KIND_LABEL[e.kind]} · {e.sub}</small></span></button></li>
+            ))}
+          </ul>
+        )}
       </div>
+
+      <div className="chosen">
+        {youP && <span className="chosen-item" style={{ borderColor: SERIES[0] }}><i style={{ background: SERIES[0] }} /> You</span>}
+        {keys.map((k, i) => {
+          const e = ENTITY_BY_KEY[k]
+          return (
+            <span key={k} className="chosen-item" style={{ borderColor: SERIES[(i + 1) % SERIES.length] }}>
+              <i style={{ background: SERIES[(i + 1) % SERIES.length] }} />
+              <EntityImage e={e} size={24} /> <Link to={e.url}>{e.name}</Link>
+              <button aria-label={`Remove ${e.name}`} onClick={() => setKeys(keys.filter((x) => x !== k))}>×</button>
+            </span>
+          )
+        })}
+        {keys.length > 0 && <button className="link" onClick={() => setKeys([])}>Clear all</button>}
+      </div>
+
       {series.length > 0 && (
         <>
-          <Spider axes={SPIDER_AXES.map((a) => AXIS_BY_ID[a].name)} series={series.map((s) => ({ name: s.name, colour: stroke(s.colour), values: SPIDER_AXES.map((a) => s.p.axes[a].score) }))} />
-          <div className="legend">{series.map((s) => <span key={s.name}><i style={{ background: stroke(s.colour) }} />{s.name}</span>)}</div>
-          <table className="cmp">
-            <thead><tr><th>Axis</th>{series.map((s) => <th key={s.name}>{s.name}</th>)}</tr></thead>
-            <tbody>
-              {TWO_POLE_AXES.map((id) => (
-                <tr key={id}>
-                  <td>{AXIS_BY_ID[id].name} <span className="muted">({AXIS_BY_ID[id].poles![0]} +2 / {AXIS_BY_ID[id].poles![1]} −2)</span></td>
-                  {series.map((s) => <td key={s.name}>{s.p.axes[id].score ?? '—'}</td>)}
-                </tr>
-              ))}
-              <tr><td>Regime</td>{series.map((s) => <td key={s.name}>{s.p.regime || '—'}</td>)}</tr>
-              {series.length > 1 && <tr><td>Match with {series[0].name}</td>{series.map((s, k) => <td key={s.name}>{k === 0 ? '—' : `${similarity(series[0].p, s.p) ?? '—'}%`}</td>)}</tr>}
-            </tbody>
-          </table>
+          <Spider axes={SPIDER_AXES.map((a) => AXIS_BY_ID[a].name)} series={series.map((s) => ({ name: s.name, colour: s.colour, values: SPIDER_AXES.map((a) => s.p.axes[a].score) }))} />
+          <p className="small">Outer edge = the first pole of each axis (e.g. Free market, Progressive, Secularism).</p>
+          <div className="cmp-wrap">
+            <table className="cmp">
+              <thead><tr><th>Axis</th>{series.map((s) => <th key={s.key}><i className="dot" style={{ background: s.colour }} />{s.name}</th>)}</tr></thead>
+              <tbody>
+                {series.length > 1 && (
+                  <tr className="cmp-match"><td>Match with {series[0].name}</td>{series.map((s, k) => <td key={s.key}>{k === 0 ? '—' : `${similarity(series[0].p, s.p) ?? '—'}%`}</td>)}</tr>
+                )}
+                <tr><td>Regime</td>{series.map((s) => <td key={s.key}>{s.p.regime || '—'}</td>)}</tr>
+                {TWO_POLE_AXES.map((id) => (
+                  <tr key={id}>
+                    <td>{AXIS_BY_ID[id].name}<span className="muted"> {AXIS_BY_ID[id].poles![0]} ↔ {AXIS_BY_ID[id].poles![1]}</span></td>
+                    {series.map((s) => {
+                      const v = s.p.axes[id].score
+                      if (v == null) return <td key={s.key}>—</td>
+                      const pa = pctFirstPole(v)
+                      return <td key={s.key}><span className="cmp-bar"><span style={{ width: `${pa}%`, background: s.colour }} /></span>{pa >= 50 ? `${pa}% ${AXIS_BY_ID[id].poles![0]}` : `${100 - pa}% ${AXIS_BY_ID[id].poles![1]}`}</td>
+                    })}
+                  </tr>
+                ))}
+                {AXES.filter((a) => a.kind === 'position').map((a) => (
+                  <tr key={a.id}><td>{a.name}</td>{series.map((s) => <td key={s.key}>{s.p.axes[a.id].position ?? '—'}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </div>

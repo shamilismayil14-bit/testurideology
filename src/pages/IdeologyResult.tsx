@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { FAMILIES } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
-import { shareCard } from '../lib/share'
+import Poster from '../components/Poster'
 import { Flag, FamilyChip } from '../components/ui'
 
 export default function IdeologyResult() {
@@ -23,6 +23,7 @@ export default function IdeologyResult() {
         <h1>{title}</h1>
         <div className="result-meta"><FamilyChip family={ideology?.family ?? family} />{prof?.regime && <span className="tag">Favours: {prof.regime}</span>}</div>
       </div>
+      {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ideology test`} link={window.location.href} />}
       {ideology ? (
         <section>
           <p>
@@ -43,14 +44,6 @@ export default function IdeologyResult() {
         </section>
       )}
       <section className="row">
-        <button
-          className="btn"
-          onClick={() =>
-            shareCard({ title, subtitle: `My ideology · ${ideology?.family ?? family}`, colour, lines: prof ? [`Regime: ${prof.regime}`] : [], footer: 'testurideology · beta' })
-          }
-        >
-          Share card
-        </button>
         <Link className="btn" to="/tests">Another test</Link>
       </section>
     </div>

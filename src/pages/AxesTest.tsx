@@ -19,8 +19,13 @@ function itemsFor(mode: Mode, a: AnswerSet): Item[] {
   const out: Item[] = []
   for (const ax of AXES) {
     if (mode === 'short') {
-      out.push({ type: 'ladder', axisId: ax.id })
-      if (ax.id === '2b' && typeof a.ladder['2b'] === 'number' && (a.ladder['2b'] as number) < 0.5) out.push({ type: 'basis' })
+      // one plain statement per axis (the most definitive one); position axes keep their single choice question
+      if (ax.kind === 'position') out.push({ type: 'ladder', axisId: ax.id })
+      else for (const id of ax.short ?? []) out.push({ type: 'statement', axisId: ax.id, s: ax.statements.find((s) => s.id === id)! })
+      if (ax.id === '2b') {
+        const sel = scoreAxis(ax, a).score
+        if (sel != null && sel < 0.5) out.push({ type: 'basis' })
+      }
       if (ax.id === '2c') out.push({ type: 'party' })
       continue
     }

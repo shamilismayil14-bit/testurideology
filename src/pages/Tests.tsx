@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export const TESTS = [
   { kind: 'Ideology', title: 'Ideology test', desc: 'Simple questions, one at a time, lead you to your ideology. Then optional extras like "green" or "feminist".', meta: '5–10 questions · 2 min', to: '/test/ideology' },
-  { kind: 'Axes', title: 'Short', desc: 'One question per axis. Your scores, your regime, your closest ideologies.', meta: '~30 questions · 5 min', to: '/test/axes/short' },
+  { kind: 'Axes', title: 'Short', desc: 'One plain agree/disagree statement per axis. Your scores, regime and matches.', meta: '~30 statements · 4 min', to: '/test/axes/short' },
   { kind: 'Axes', title: 'Medium', desc: 'Two or three statements per axis, with confidence for each score.', meta: '~80 statements · 12 min', to: '/test/axes/medium' },
   { kind: 'Axes', title: 'Long', desc: 'Every statement, with a breakdown inside each axis.', meta: '~220 statements · 35 min', to: '/test/axes/long' },
 ]

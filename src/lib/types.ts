@@ -9,6 +9,7 @@ export interface Statement {
 }
 export interface LadderOption { label: string; value: number | string }
 export interface Axis {
+  short?: string[]
   id: string
   sheet: string
   name: string

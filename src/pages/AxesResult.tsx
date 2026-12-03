@@ -1,10 +1,10 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { useMemo } from 'react'
 import { decodeAnswers } from '../lib/codec'
-import { AXES, closestIdeologies, pctFirstPole, profileOf } from '../lib/scoring'
-import { shareCard } from '../lib/share'
+import { AXES, closestIdeologies, profileOf } from '../lib/scoring'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import Matches from '../components/Matches'
+import Poster from '../components/Poster'
 
 const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -24,22 +24,11 @@ export default function AxesResult() {
   const top = close[0]?.ideology
   const answered = AXES.filter((a) => (p.axes[a.id].n ?? 0) > 0).length
 
-  const headline = AXES.filter((a) => a.kind === 'two-pole' && p.axes[a.id].score != null)
-    .map((a) => ({ a, s: p.axes[a.id].score! }))
-    .sort((x, y) => Math.abs(y.s) - Math.abs(x.s))
-    .slice(0, 7)
 
   return (
     <div className="page result">
-      <div className="result-hero" style={{ background: top?.colour ?? '#333', color: top?.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
-        <span className="result-kicker">Closest ideology</span>
-        <h1>{top ? top.name : 'Not enough answers'}</h1>
-        <div className="result-meta">
-          {p.regime && <span className="tag">Regime: {p.regime}</span>}
-          {p.basis && p.basis !== 'None' && <span className="tag">Basis of rule: {p.basis}</span>}
-          {p.party && <span className="tag">{p.party}</span>}
-        </div>
-      </div>
+
+      <Poster p={p} top={top ?? null} title={top ? top.name : 'My axes'} kicker={top ? `${top.family} · closest ideology` : 'Axes test'} link={window.location.href} />
 
       <section>
         <h2>Closest ideologies</h2>
@@ -58,24 +47,7 @@ export default function AxesResult() {
       {mode === 'medium' && <p className="callout">Take the long test to see the breakdown of each axis.</p>}
 
       <section className="row">
-        <button
-          className="btn primary"
-          onClick={() =>
-            shareCard({
-              title: top?.name ?? 'My axes',
-              subtitle: `My closest ideology · ${p.regime || 'axes test'}`,
-              colour: top?.colour ?? '#333',
-              lines: headline.map(({ a, s }) => {
-                const pa = pctFirstPole(s)
-                return pa >= 50 ? `${a.name}: ${pa}% ${a.poles![0]}` : `${a.name}: ${100 - pa}% ${a.poles![1]}`
-              }),
-              footer: 'testurideology · beta',
-            })
-          }
-        >
-          Share card
-        </button>
-        <Link className="btn" to={`/compare?you=${enc}&i=${close.slice(0, 2).map((c) => c.ideology.slug).join(',')}`}>Compare yourself</Link>
+        <Link className="btn" to={`/compare?you=${enc}&e=${close.slice(0, 3).map((c) => `i:${c.ideology.slug}`).join(',')}`}>Compare yourself</Link>
         <Link className="btn" to={`/map?you=${enc}`}>See yourself on the map</Link>
         {mode !== 'long' && <Link className="btn" to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link>}
       </section>

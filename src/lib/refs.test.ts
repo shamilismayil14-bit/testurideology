@@ -26,7 +26,7 @@ describe('reference profiles', () => {
     expect(top('IR')).toContain('Velayat-e faqih (Iran)')
     expect(top('KP')).toContain('Juche')
     expect(top('SA')).toContain('Absolute monarchy')
-    expect(refProfile(country('RU')).regime).toBe('Illiberal democracy')
+    expect(refProfile(country('RU')).regime).toBe('Caesarism (elected strongman)')
     expect(refProfile(country('US')).regime).toBe('Representative democracy')
   })
   it('each figure lands near its own ideology', () => {

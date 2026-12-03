@@ -236,13 +236,11 @@ REAL = {
     'I063': svg(rect('#B22234') + place('mdi:hammer-sickle', 135, 100, 120, WH) + text('4', 205, 150, 90, WH, 900)),
     'I064': svg(rect(R) + place('mdi:hammer-sickle', 135, 100, 110, WH) + text('4', 205, 150, 80, '#FFD700', 900)),
     'I069': svg(rect(NV) + place('mdi:hammer-sickle', 150, 100, 110, R) + text('4', 215, 150, 70, R, 900)),
-    'I070': svg(rect('#C8102E') + text('SPARTAKUS', 150, 115, 40, WH, 900)),           # Spartacus League
     'I071': svg(rect('#B22222')),                                                          # plain red flag of the councils
     'I072': svg(rect(R) + place('mdi:hammer-sickle', 150, 95, 100, BK) + text('PCInt', 150, 185, 24, BK)),
     'I015': svg(rect('#E0313B') + place('gi:rose', 150, 100, 120, WH)),                  # fist-and-rose
     'I042': svg(rect('#C8102E') + place('gi:rose', 150, 100, 120, WH)),
     'I040': svg(rect('#C8102E') + place('gi:turtle', 150, 100, 120, WH)),                # Fabian tortoise
-    'I046': svg(hstripes(['#E40303', '#FF8C00', '#FFED00', '#008026', '#24408E', '#732982', '#5BCEFA'])),  # 1925 co-operative rainbow flag
     'I045': svg(hstripes(['#1EB53A', '#000000', '#00A3DD'])),                            # TANU colours
     # anarchism
     'I096': svg(rect(BK)),
@@ -277,6 +275,26 @@ REAL = {
     'I120': svg(rect('#FFD200') + place('gi:eagle-emblem', 150, 100, 150, BK)),        # Byzantine double-headed eagle
     'I027': svg(rect(WH) + ''.join(place('gi:fleur-de-lys', x, y, 40, '#C9A227') for x, y in [(75, 60), (150, 60), (225, 60), (112, 140), (188, 140)])),
     'I105': None,  # rising sun kept
+
+    # user corrections (Dec 2026)
+    'I046': svg(rect(WH) + '<circle cx="150" cy="100" r="78" fill="#0B6E3A"/>' + place('mdi:pine-tree', 125, 100, 110, WH) + place('mdi:pine-tree', 175, 100, 110, WH)),  # co-op twin pines
+    'I070': svg(rect('#FF4040') + '<circle cx="150" cy="100" r="74" fill="none" stroke="#fff" stroke-width="20"/>' + text('Λ', 150, 132, 96, WH, 400, family='Georgia, "Times New Roman", serif')),
+    'I073': svg(rect('#B80000') + '<g fill="none" stroke="#000"><circle cx="150" cy="100" r="88" stroke-width="5" stroke-dasharray="3 4"/><circle cx="150" cy="100" r="80" stroke-width="3"/><circle cx="150" cy="100" r="40" stroke-width="6"/></g>'
+               + ''.join(f'<line x1="{150 + 46 * __import__("math").cos(a * 0.1745):.1f}" y1="{100 + 46 * __import__("math").sin(a * 0.1745):.1f}" x2="{150 + 74 * __import__("math").cos(a * 0.1745):.1f}" y2="{100 + 74 * __import__("math").sin(a * 0.1745):.1f}" stroke="#000" stroke-width="4"/>' for a in range(36))
+               + place('mdi:hammer-sickle', 145, 104, 52, BK) + place('gi:ak47', 160, 92, 50, BK)),
+    # anarchist colours (standard: colour top-left, black bottom-right, no emblem)
+    'I081': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#FF6F17"/>'),
+    'I082': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#D40000"/>'),
+    'I085': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#D40000"/>'),
+    'I086': svg(rect(BK)),
+    'I087': svg(rect(BK)),
+    'I088': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#74ACFF"/>'),
+    'I089': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#046A64"/>'),
+    'I090': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#640078"/>'),
+    'I091': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#FFFFFF"/>' + '<g fill="#000"><rect x="62" y="30" width="14" height="80"/><rect x="40" y="52" width="58" height="14"/></g>'),
+    'I093': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#009A00"/>'),
+    'I094': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#009A00"/>'),
+    'I095': svg(rect(BK) + '<path d="M0 0 H300 L0 200 Z" fill="#808080"/>'),
 }
 
 ideos = json.load(open(root / 'src/data/ideologies.json'))
