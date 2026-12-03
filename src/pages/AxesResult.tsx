@@ -4,6 +4,7 @@ import { decodeAnswers } from '../lib/codec'
 import { AXES, closestIdeologies, pctFirstPole, profileOf } from '../lib/scoring'
 import { shareCard } from '../lib/share'
 import { AxisBar, IdeologyChip } from '../components/ui'
+import Matches from '../components/Matches'
 
 const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -45,6 +46,8 @@ export default function AxesResult() {
         <div className="chips">{close.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
         <p className="small">Match = how close your axis scores are to each ideology's, weighted by how confident each of your scores is. {answered} of {AXES.length} axes answered.</p>
       </section>
+
+      <Matches p={p} mode={mode} />
 
       {GROUPS.map(([g, ids]) => (
         <section key={g}>

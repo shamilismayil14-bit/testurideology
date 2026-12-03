@@ -11,7 +11,7 @@ export default function About() {
       <h2>Feedback</h2>
       <p>This is a beta. If a question is unclear or a result looks wrong, tell the author.</p>
       <h2>Credits</h2>
-      <p>Flag symbols use icons from <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0) and <a href="https://game-icons.net">game-icons.net</a> by Lorc, Delapouite and contributors (CC BY 3.0). The ideology test's question-tree format was inspired by <a href="https://github.com/Ideosorter/ideosorter.github.io">IdeoSorter</a>.</p>
+      <p>Flag symbols use icons from <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0) and <a href="https://game-icons.net">game-icons.net</a> by Lorc, Delapouite and contributors (CC BY 3.0). The ideology test's question-tree format was inspired by <a href="https://github.com/Ideosorter/ideosorter.github.io">IdeoSorter</a>. Country flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT).</p>
     </div>
   )
 }

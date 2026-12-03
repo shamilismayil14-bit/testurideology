@@ -1,0 +1,107 @@
+"""Build reference profiles -> src/data/refs.json (+ review workbook).
+
+Run from the repo root:  python3 scripts/refs/build_refs.py [workbook.xlsx]
+Answers are stored as one character per statement, in axes.json order:
+'0'..'4' = -2..+2, '_' = don't know.
+"""
+import json, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from common import ROOT, STATEMENTS, TEXT, IDEOS, build, parse_facts
+from countries import C
+from figures import F
+from parties import P, HIST_COUNTRY
+
+
+def enc(ans):
+    return ''.join('_' if ans.get(s) is None else str(ans[s] + 2) for s in STATEMENTS)
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+countries = []
+for iso, (name, base, facts, ov, note) in C.items():
+    ans = build(base, facts, ov)
+    countries.append(dict(id=iso.lower(), iso=iso, name=name, base=base, note=note, a=enc(ans), _ans=ans, _facts=facts))
+
+figures = []
+seen_ideos = set()
+for fid, name, years, country, role, base, until, ov, src in F:
+    ans = build(base, '', ov, active_until=until)
+    figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=base.split(':')[0], src=src, a=enc(ans), _ans=ans))
+    seen_ideos.add(base.split(':')[0].split(',')[0])
+missing = [i['name'] for i in IDEOS.values() if i['id'] not in seen_ideos]
+assert not missing, f'ideologies without a figure: {missing}'
+
+cname = {iso: v[0] for iso, v in C.items()} | HIST_COUNTRY
+parties = []
+ids = set()
+for iso, name, short, base, facts, ov, note in P:
+    hist = bool(re.fullmatch(r'\d{4}', note))
+    ans = build(base, facts, ov, active_until=int(note) if hist else None)
+    pid = f'{iso.lower()}-{slug(short)}'
+    assert pid not in ids, pid
+    ids.add(pid)
+    parties.append(dict(id=pid, iso=iso, country=cname[iso], name=name, short=short, base=base, historical=hist,
+                        note='' if hist else note, a=enc(ans), _ans=ans))
+
+out = dict(statements=STATEMENTS,
+           countries=[{k: v for k, v in c.items() if not k.startswith('_')} for c in countries],
+           parties=[{k: v for k, v in p.items() if not k.startswith('_')} for p in parties],
+           figures=[{k: v for k, v in f.items() if not k.startswith('_')} for f in figures])
+(ROOT / 'src/data/refs.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+print(f'{len(countries)} countries, {len(parties)} parties ({sum(p["historical"] for p in parties)} historical), {len(figures)} figures')
+
+# ---------------- review workbook
+if len(sys.argv) > 1:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, Alignment, PatternFill
+    from openpyxl.utils import get_column_letter
+    wb = Workbook()
+    rm = wb.active; rm.title = 'Read me'
+    for line in [
+        'Reference profiles: scoring workbook v1 (countries, parties, historical figures)',
+        'Same 221 statements and the same −2…+2 scale as the ideology workbook (v9). Blank = don\'t know (not counted).',
+        'How the answers were set:',
+        '1. Each row starts from the ideology (or weighted mix of ideologies) that best describes it, column "Base".',
+        '2. Countries: answers that can be read from law and practice are then set from the Facts column (regime type, monarchy, same-sex marriage, abortion, death penalty, state religion, conscription, censorship, migration, trade…). The government is scored as it acts now (December 2026), not its people.',
+        '3. Parties: the same, from the party\'s current programme (rule 5b: programme first, then votes and actions in government where they differ).',
+        '4. Figures: their ideology\'s row, then their own writings and actions in power; statements on issues that did not exist in their lifetime are blank.',
+        '5. Hand-written overrides are applied last.',
+        'Facts codes: see the "Facts key" tab. Edit the Python sources in scripts/refs/ and rebuild to change a row; this workbook is for reviewing.',
+    ]:
+        rm.append([line])
+    rm.column_dimensions['A'].width = 140
+    for c in rm['A']: c.font = Font(name='Arial', bold=c.row == 1); c.alignment = Alignment(wrap_text=True)
+
+    fills = {-2: 'F4B6B6', -1: 'FADCDC', 0: 'F2F2F2', 1: 'D9EAD3', 2: 'B6D7A8'}
+
+    def sheet(title, rows, head):
+        ws = wb.create_sheet(title)
+        ws.append(head + STATEMENTS)
+        ws.append([''] * len(head) + [TEXT[s] for s in STATEMENTS])
+        for meta, ans in rows:
+            ws.append(meta + [ans.get(s) for s in STATEMENTS])
+        for r in ws.iter_rows():
+            for c in r:
+                c.font = Font(name='Arial', bold=c.row <= 1, size=9 if c.row == 2 else 10)
+                if c.row == 2: c.alignment = Alignment(wrap_text=True, vertical='top')
+                if c.row > 2 and c.column > len(head) and isinstance(c.value, int):
+                    c.fill = PatternFill('solid', fgColor=fills[c.value]); c.alignment = Alignment(horizontal='center')
+        ws.row_dimensions[2].height = 90
+        for i in range(1, len(head) + 1): ws.column_dimensions[get_column_letter(i)].width = 22
+        for i in range(len(head) + 1, len(head) + len(STATEMENTS) + 1): ws.column_dimensions[get_column_letter(i)].width = 6
+        ws.freeze_panes = ws.cell(3, len(head) + 1)
+
+    sheet('Countries', [([c['iso'], c['name'], c['base'], c['note'], c['_facts']], c['_ans']) for c in countries],
+          ['ISO', 'Country', 'Base', 'Government (Dec 2026)', 'Facts'])
+    sheet('Parties', [([p['country'], p['name'], p['short'], p['base'], 'historical' if p['historical'] else p['note']], p['_ans']) for p in parties],
+          ['Country', 'Party', 'Short', 'Base', 'Note'])
+    sheet('Figures', [([f['name'], f['years'], f['country'], f['role'], IDEOS[f['base']]['name'], f['src']], f['_ans']) for f in figures],
+          ['Figure', 'Years', 'Country', 'Role', 'Base ideology', 'Sources'])
+    fk = wb.create_sheet('Facts key')
+    for line in open(pathlib.Path(__file__).parent / 'countries.py').read().split('"""')[1].strip().splitlines():
+        fk.append([line])
+    fk.column_dimensions['A'].width = 140
+    wb.save(sys.argv[1]); print('saved', sys.argv[1])
