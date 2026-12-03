@@ -10,6 +10,7 @@ import AxesResult from './pages/AxesResult'
 import Library from './pages/Library'
 import IdeologyPage from './pages/IdeologyPage'
 import Tree from './pages/Tree'
+import QuestionTree from './pages/QuestionTree'
 import Compare from './pages/Compare'
 import MapPage from './pages/MapPage'
 import Methodology from './pages/Methodology'
@@ -33,6 +34,7 @@ export default function App() {
           <NavLink to="/tests">Tests</NavLink>
           <NavLink to="/library">Ideologies</NavLink>
           <NavLink to="/tree">Family tree</NavLink>
+          <NavLink to="/questions">Question tree</NavLink>
           <NavLink to="/compare">Compare</NavLink>
           <NavLink to="/map">Map</NavLink>
           <NavLink to="/methodology">Method</NavLink>
@@ -50,6 +52,7 @@ export default function App() {
           <Route path="/library" element={<Library />} />
           <Route path="/library/:slug" element={<IdeologyPage />} />
           <Route path="/tree" element={<Tree />} />
+          <Route path="/questions" element={<QuestionTree />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/methodology" element={<Methodology />} />

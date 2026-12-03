@@ -47,7 +47,7 @@ export default function Matches({ p, mode }: { p: Profile; mode: string }) {
           <ul>
             {ctry.map(({ ref, sim }) => <Row key={ref.id} sim={sim} title={ref.name} sub={ref.note || undefined} img={<CountryFlag iso={ref.iso} />} />)}
           </ul>
-          <p className="small">Each country's government as it acts now, not its people.</p>
+          <p className="small">Scored on each country's constitution and laws, not on how its government behaves or on its people.</p>
         </div>
         <div className="match-card">
           <h3>

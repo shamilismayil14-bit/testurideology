@@ -7,7 +7,7 @@ Answers are stored as one character per statement, in axes.json order:
 import json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import ROOT, STATEMENTS, TEXT, IDEOS, build, parse_facts
-from countries import C
+from countries_law import C
 from figures import F
 from parties import P, HIST_COUNTRY
 
@@ -65,7 +65,7 @@ if len(sys.argv) > 1:
         'Same 221 statements and the same −2…+2 scale as the ideology workbook (v9). Blank = don\'t know (not counted).',
         'How the answers were set:',
         '1. Each row starts from the ideology (or weighted mix of ideologies) that best describes it, column "Base".',
-        '2. Countries: answers that can be read from law and practice are then set from the Facts column (regime type, monarchy, same-sex marriage, abortion, death penalty, state religion, conscription, censorship, migration, trade…). The government is scored as it acts now (December 2026), not its people.',
+        '2. Countries are scored on LAW ONLY: the base is the principles the constitution itself declares, and the Facts column sets answers from the constitution and laws in force in December 2026 (system of government, monarchy, same-sex marriage, abortion, death penalty in law, state religion, conscription, media and extremism laws, migration, trade…). How governments behave in practice is not scored.',
         '3. Parties: the same, from the party\'s current programme (rule 5b: programme first, then votes and actions in government where they differ).',
         '4. Figures: their ideology\'s row, then their own writings and actions in power; statements on issues that did not exist in their lifetime are blank.',
         '5. Hand-written overrides are applied last.',
@@ -95,7 +95,7 @@ if len(sys.argv) > 1:
         ws.freeze_panes = ws.cell(3, len(head) + 1)
 
     sheet('Countries', [([c['iso'], c['name'], c['base'], c['note'], c['_facts']], c['_ans']) for c in countries],
-          ['ISO', 'Country', 'Base', 'Government (Dec 2026)', 'Facts'])
+          ['ISO', 'Country', 'Base', 'Legal form (constitution)', 'Facts'])
     sheet('Parties', [([p['country'], p['name'], p['short'], p['base'], 'historical' if p['historical'] else p['note']], p['_ans']) for p in parties],
           ['Country', 'Party', 'Short', 'Base', 'Note'])
     sheet('Figures', [([f['name'], f['years'], f['country'], f['role'], IDEOS[f['base']]['name'], f['src']], f['_ans']) for f in figures],
