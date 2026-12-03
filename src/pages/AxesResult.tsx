@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { decodeScores, encodeScores } from '../lib/scorecode'
 import { useMemo } from 'react'
 import { decodeAnswers } from '../lib/codec'
 import { AXES, closestIdeologies, profileOf } from '../lib/scoring'
@@ -19,8 +20,10 @@ export default function AxesResult() {
   const [q] = useSearchParams()
   const mode = q.get('m') ?? 'short'
   const enc = q.get('a') ?? ''
-  const answers = useMemo(() => decodeAnswers(enc), [enc])
-  const p = useMemo(() => profileOf(answers), [answers])
+  const codeParam = useParams().code
+  const p = useMemo(() => (codeParam && decodeScores(codeParam)) || profileOf(decodeAnswers(enc)), [enc, codeParam])
+  const code = useMemo(() => encodeScores(p), [p])
+  // links to compare and map carry the short score code
   const close = useMemo(() => closestIdeologies(p, 5), [p])
   const top = close[0]?.ideology
   const answered = AXES.filter((a) => (p.axes[a.id].n ?? 0) > 0).length
@@ -29,7 +32,7 @@ export default function AxesResult() {
   return (
     <div className="page result tinted" style={tintFor(top?.family) as React.CSSProperties}>
 
-      <Poster p={p} top={top ?? null} title={top ? top.name : 'My axes'} kicker={top ? `${top.family} · closest ideology` : 'Axes test'} link={window.location.href} />
+      <Poster p={p} top={top ?? null} title={top ? top.name : 'My axes'} kicker={top ? `${top.family} · closest ideology` : 'Axes test'} code={code} />
 
       <section>
         <h2>Closest ideologies</h2>
@@ -48,8 +51,8 @@ export default function AxesResult() {
       {mode === 'medium' && <p className="callout">Take the long test to see the breakdown of each axis.</p>}
 
       <section className="row">
-        <Link className="btn" to={`/compare?you=${enc}&e=${close.slice(0, 3).map((c) => `i:${c.ideology.slug}`).join(',')}`}>Compare yourself</Link>
-        <Link className="btn" to={`/map?you=${enc}`}>See yourself on the map</Link>
+        <Link className="btn" to={`/compare?ys=${code}&e=${close.slice(0, 3).map((c) => `i:${c.ideology.slug}`).join(',')}`}>Compare yourself</Link>
+        <Link className="btn" to={`/map?ys=${code}`}>See yourself on the map</Link>
         {mode !== 'long' && <Link className="btn" to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link>}
       </section>
     </div>

@@ -69,6 +69,7 @@ export default function App() {
           <Route path="/test/axes/:mode" element={<AxesTest />} />
           <Route path="/result/ideology" element={<IdeologyResult />} />
           <Route path="/result/axes" element={<AxesResult />} />
+          <Route path="/s/:code" element={<AxesResult />} />
           <Route path="/library" element={<Library />} />
           <Route path="/library/:slug" element={<IdeologyPage />} />
           <Route path="/figures" element={<EntityList kind="figure" />} />

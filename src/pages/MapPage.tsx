@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { decodeAnswers } from '../lib/codec'
+import { decodeScores } from '../lib/scorecode'
 import { AXIS_BY_ID, TWO_POLE_AXES, profileOf } from '../lib/scoring'
 import { ENTITIES, KIND_LABEL, type Entity, type Kind } from '../lib/entities'
 import { FAMILIES, FAMILY_ORDER } from '../lib/content'
@@ -28,7 +29,8 @@ function Mark({ kind, x, y, r, fill, stroke }: { kind: Kind; x: number; y: numbe
 export default function MapPage() {
   const [q] = useSearchParams()
   const you = q.get('you')
-  const youP = useMemo(() => (you ? profileOf(decodeAnswers(you)) : null), [you])
+  const ys = q.get('ys')
+  const youP = useMemo(() => (ys ? decodeScores(ys) : you ? profileOf(decodeAnswers(you)) : null), [you, ys])
   const [x, setX] = useState('3')
   const [y, setY] = useState('14')
   const [kinds, setKinds] = useState<Record<Kind, boolean>>({ ideology: true, figure: true, country: false, party: false })

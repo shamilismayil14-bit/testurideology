@@ -6,7 +6,7 @@ import type { AxisScore, Ideology } from '../lib/types'
 import flags from '../data/flags.json'
 import axisStyle from '../data/axisStyle.json'
 
-export const AXIS_STYLE = axisStyle as Record<string, { colour: string; icon: string }>
+export const AXIS_STYLE = axisStyle as Record<string, { colour: string; colour2: string; icon: string }>
 
 /** Coloured round icon for an axis. */
 export function AxisIcon({ id, size = 26 }: { id: string; size?: number }) {
@@ -75,7 +75,7 @@ export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: 
   }
   const pa = pctFirstPole(score.score)
   return (
-    <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour }}>
+    <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour, ['--ac2' as string]: AXIS_STYLE[axis.id]?.colour2 }}>
       <div className="axis-head">
         <span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span>
         <span className={`conf conf-${score.confidence}`}>{score.confidence === 'none' ? '' : `${score.confidence} confidence`}</span>

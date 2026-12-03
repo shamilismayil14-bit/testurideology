@@ -3,6 +3,7 @@ import { FAMILIES, tintFor } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
 import Poster from '../components/Poster'
+import { encodeScores } from '../lib/scorecode'
 import { Flag, FamilyChip } from '../components/ui'
 
 export default function IdeologyResult() {
@@ -23,7 +24,7 @@ export default function IdeologyResult() {
         <h1>{title}</h1>
         <div className="result-meta"><FamilyChip family={ideology?.family ?? family} />{prof?.regime && <span className="tag">Favours: {prof.regime}</span>}</div>
       </div>
-      {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ideology test`} link={window.location.href} />}
+      {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ideology test`} code={encodeScores(prof)} />}
       {ideology ? (
         <section>
           <p>

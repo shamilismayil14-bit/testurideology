@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { decodeAnswers } from '../lib/codec'
+import { decodeScores } from '../lib/scorecode'
 import { AXES, AXIS_BY_ID, TWO_POLE_AXES, pctFirstPole, profileOf, similarity } from '../lib/scoring'
 import { Spider } from '../components/ui'
 import EntityImage from '../components/EntityImage'
@@ -21,7 +22,8 @@ export default function Compare() {
     const old = (q.get('i') ?? '').split(',').filter(Boolean).map((s) => `i:${s}`)
     return [...raw, ...old].filter((k) => ENTITY_BY_KEY[k]).slice(0, MAX)
   }, [q])
-  const youP = useMemo(() => (you ? profileOf(decodeAnswers(you)) : null), [you])
+  const ys = q.get('ys')
+  const youP = useMemo(() => (ys ? decodeScores(ys) : you ? profileOf(decodeAnswers(you)) : null), [you, ys])
   const series: { key: string; name: string; colour: string; p: Profile }[] = [
     ...(youP ? [{ key: 'you', name: 'You', colour: SERIES[0], p: youP }] : []),
     ...keys.map((k, i) => ({ key: k, name: ENTITY_BY_KEY[k].name, colour: SERIES[(i + 1) % SERIES.length], p: ENTITY_BY_KEY[k].profile() })),

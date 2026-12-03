@@ -2,19 +2,37 @@ import type { Profile } from './types'
 
 /** The 11 summary axes for the one-page result (user's grouping). Each part: axis id and sign
  * (+1 = the axis's first pole counts toward the group's first pole). Position axes use a fixed scale. */
-export interface Group { id: string; poles: [string, string]; icon: string; parts: [string, 1 | -1][] }
+export interface Group {
+  id: string; poles: [string, string]; icon: string; parts: [string, 1 | -1][]
+  colours: [string, string]
+  /** one-word labels for each side at 60-75 %, 75-90 % and 90-100 % */
+  words: [[string, string, string], [string, string, string]]
+}
 export const GROUPS: Group[] = [
-  { id: 'federal', poles: ['Federal', 'Unitary'], icon: '1', parts: [['1', 1]] },
-  { id: 'democracy', poles: ['Democracy', 'Autocracy'], icon: '2b', parts: [['2a', 1], ['2b', 1], ['2c', 1], ['22', -1]] },
-  { id: 'security', poles: ['Security', 'Liberty'], icon: '14', parts: [['14', -1], ['26', -1], ['25', 1], ['5', 1]] },
-  { id: 'militaristic', poles: ['Militaristic', 'Pacifist'], icon: '13', parts: [['13', 1]] },
-  { id: 'nationalist', poles: ['Nationalist', 'Globalist'], icon: '8', parts: [['8', -1], ['9', 1], ['16', -1], ['23', -1]] },
-  { id: 'economy', poles: ['Planning', 'Free market'], icon: '3', parts: [['3', -1], ['10', 1], ['18', -1], ['21', -1]] },
-  { id: 'morality', poles: ['Progressive', 'Traditional'], icon: '4', parts: [['4', 1], ['11', 1], ['20', 1]] },
-  { id: 'religion', poles: ['Secular', 'Religious'], icon: '6', parts: [['6', 1]] },
-  { id: 'egalitarian', poles: ['Egalitarian', 'Hierarchical'], icon: '19', parts: [['19', 1], ['17', -1]] },
-  { id: 'technology', poles: ['Technological', 'Natural'], icon: '12', parts: [['12', 1]] },
-  { id: 'ecology', poles: ['Ecological', 'Growth'], icon: '7', parts: [['7', 1]] },
+  { id: 'federal', poles: ['Federal', 'Unitary'], icon: '1', parts: [['1', 1]], colours: ['#E8590C', '#5F3DC4'],
+    words: [['Decentralist', 'Federalist', 'Confederalist'], ['Centralist', 'Unitarist', 'Hypercentralist']] },
+  { id: 'democracy', poles: ['Democracy', 'Autocracy'], icon: '2b', parts: [['2a', 1], ['2b', 1], ['2c', 1], ['22', -1]], colours: ['#0CA678', '#862E9C'],
+    words: [['Democratic', 'Participatory', 'Radical democrat'], ['Elitist', 'Authoritarian', 'Autocratic']] },
+  { id: 'security', poles: ['Security', 'Liberty'], icon: '14', parts: [['14', -1], ['26', -1], ['25', 1], ['5', 1]], colours: ['#343A40', '#FAB005'],
+    words: [['Orderly', 'Authoritarian', 'Totalitarian'], ['Liberal', 'Libertarian', 'Anarchist']] },
+  { id: 'militaristic', poles: ['Militaristic', 'Pacifist'], icon: '13', parts: [['13', 1]], colours: ['#5C940D', '#74C0FC'],
+    words: [['Hawkish', 'Militarist', 'Warlike'], ['Dovish', 'Antimilitarist', 'Pacifist']] },
+  { id: 'nationalist', poles: ['Nationalist', 'Globalist'], icon: '8', parts: [['8', -1], ['9', 1], ['16', -1], ['23', -1]], colours: ['#C92A2A', '#1C7ED6'],
+    words: [['Patriotic', 'Nationalist', 'Ultranationalist'], ['Internationalist', 'Globalist', 'Cosmopolitan']] },
+  { id: 'economy', poles: ['Planning', 'Free market'], icon: '3', parts: [['3', -1], ['10', 1], ['18', -1], ['21', -1]], colours: ['#E03131', '#F59F00'],
+    words: [['Interventionist', 'Socialist', 'Communist'], ['Market-friendly', 'Capitalist', 'Laissez-faire']] },
+  { id: 'morality', poles: ['Progressive', 'Traditional'], icon: '4', parts: [['4', 1], ['11', 1], ['20', 1]], colours: ['#D6336C', '#8B5E34'],
+    words: [['Reformist', 'Progressive', 'Radical'], ['Conservative', 'Traditionalist', 'Reactionary']] },
+  { id: 'religion', poles: ['Secular', 'Religious'], icon: '6', parts: [['6', 1]], colours: ['#15AABF', '#7048E8'],
+    words: [['Secular', 'Secularist', 'Antitheist'], ['Religious', 'Devout', 'Theocratic']] },
+  { id: 'egalitarian', poles: ['Egalitarian', 'Hierarchical'], icon: '19', parts: [['19', 1], ['17', -1]], colours: ['#2F9E44', '#5C3D2E'],
+    words: [['Solidaristic', 'Egalitarian', 'Levelling'], ['Meritocratic', 'Hierarchical', 'Aristocratic']] },
+  { id: 'revolution', poles: ['Revolutionary', 'Reformist'], icon: '15', parts: [['15', -1]], colours: ['#F03E3E', '#339AF0'],
+    words: [['Radical', 'Revolutionary', 'Insurrectionary'], ['Gradualist', 'Reformist', 'Institutionalist']] },
+  { id: 'technology', poles: ['Technological', 'Natural'], icon: '12', parts: [['12', 1]], colours: ['#0B7285', '#82C91E'],
+    words: [['Tech-friendly', 'Technophile', 'Transhumanist'], ['Cautious', 'Naturalist', 'Primitivist']] },
+  { id: 'ecology', poles: ['Ecological', 'Growth'], icon: '7', parts: [['7', 1]], colours: ['#2B8A3E', '#F76707'],
+    words: [['Green', 'Environmentalist', 'Deep ecologist'], ['Pro-growth', 'Productivist', 'Extractivist']] },
 ]
 
 const POSITION: Record<string, Record<string, number>> = {
@@ -32,4 +50,24 @@ export function groupScore(p: Profile, g: Group): number | null {
     else if (a.score != null) xs.push(a.score * sign)
   }
   return xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null
+}
+
+/** One word for a group at a given score, or null in the middle (40-60 %). */
+export function groupWord(g: Group, s: number | null): { word: string; strength: number } | null {
+  if (s == null) return null
+  const pct = ((s + 2) / 4) * 100
+  const side = pct >= 50 ? 0 : 1
+  const lean = side === 0 ? pct : 100 - pct
+  if (lean < 60) return null
+  const level = lean >= 90 ? 2 : lean >= 75 ? 1 : 0
+  return { word: g.words[side][level], strength: lean }
+}
+
+/** The three strongest one-word descriptions, e.g. "Totalitarian · Theocratic · Communist". */
+export function epithet(p: Profile, n = 3): string[] {
+  return GROUPS.map((g) => groupWord(g, groupScore(p, g)))
+    .filter((x): x is { word: string; strength: number } => !!x)
+    .sort((a, b) => b.strength - a.strength)
+    .slice(0, n)
+    .map((x) => x.word)
 }
