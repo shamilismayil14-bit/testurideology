@@ -23,7 +23,7 @@ function mix(hex: string, k: number, to = 0) {
 export default function Poster({ p, top, title, kicker, code }: { p: Profile; top: Ideology | null; title: string; kicker: string; code: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [qr, setQr] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState('')
   const [copied, setCopied] = useState(false)
   const link = `${HOME}#/s/${code}`
   useEffect(() => { QRCode.toDataURL(link, { margin: 1, width: 360, errorCorrectionLevel: 'L', color: { dark: '#111111', light: '#ffffff' } }).then(setQr).catch(() => setQr('')) }, [link])
@@ -40,17 +40,36 @@ export default function Poster({ p, top, title, kicker, code }: { p: Profile; to
   const ctry = closest(p, COUNTRIES, 3)
   const party = closest(p, PARTIES.filter((x) => !x.historical), 3)
 
-  const save = async () => {
+  const makeImage = async () => {
+    const url = await toPng(ref.current!, { pixelRatio: 2, cacheBust: true })
+    const blob = await (await fetch(url)).blob()
+    return { url, file: new File([blob], 'testurideology-result.png', { type: 'image/png' }) }
+  }
+  // Download always saves the file to the device
+  const download = async () => {
     if (!ref.current) return
-    setBusy(true)
+    setBusy('download')
     try {
-      const url = await toPng(ref.current, { pixelRatio: 2, cacheBust: true })
-      const blob = await (await fetch(url)).blob()
-      const file = new File([blob], 'testurideology-result.png', { type: 'image/png' })
+      const { file } = await makeImage()
+      const obj = URL.createObjectURL(file)
+      const a = document.createElement('a')
+      a.href = obj; a.download = file.name
+      document.body.appendChild(a); a.click(); a.remove()
+      setTimeout(() => URL.revokeObjectURL(obj), 4000)
+    } catch { /* ignore */ }
+    setBusy('')
+  }
+  // Share opens the phone's share menu (WhatsApp, Instagram…) where available
+  const canShare = typeof navigator !== 'undefined' && !!navigator.share
+  const share = async () => {
+    if (!ref.current) return
+    setBusy('share')
+    try {
+      const { file } = await makeImage()
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: 'My testurideology result' })
-      else { const a = document.createElement('a'); a.href = url; a.download = file.name; a.click() }
+      else await navigator.share({ title: 'My testurideology result', url: link })
     } catch { /* cancelled */ }
-    setBusy(false)
+    setBusy('')
   }
   const copy = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* ignore */ } }
 
@@ -129,7 +148,8 @@ export default function Poster({ p, top, title, kicker, code }: { p: Profile; to
         </footer>
       </div>
       <div className="row">
-        <button className="btn primary" onClick={save} disabled={busy}>{busy ? 'Making image…' : 'Save or share this image'}</button>
+        <button className="btn primary" onClick={download} disabled={!!busy}>{busy === 'download' ? 'Making image…' : '⬇ Download image'}</button>
+        {canShare && <button className="btn" onClick={share} disabled={!!busy}>{busy === 'share' ? 'Making image…' : 'Share'}</button>}
         <button className="btn" onClick={copy}>{copied ? 'Copied ✓' : 'Copy link to my result'}</button>
       </div>
     </div>
