@@ -14,6 +14,7 @@ import IdeologyPage from './pages/IdeologyPage'
 import Tree from './pages/Tree'
 import QuestionTree from './pages/QuestionTree'
 import { EntityList, EntityPage } from './pages/Refs'
+import PhotoHelper from './pages/PhotoHelper'
 import Compare from './pages/Compare'
 import MapPage from './pages/MapPage'
 import Methodology from './pages/Methodology'
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/parties/:id" element={<EntityPage kind="party" />} />
           <Route path="/tree" element={<Tree />} />
           <Route path="/questions" element={<QuestionTree />} />
+          <Route path="/photo-helper" element={<PhotoHelper />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/methodology" element={<Methodology />} />

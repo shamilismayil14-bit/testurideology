@@ -357,3 +357,10 @@ body { overflow-x: hidden; }
 .bt-row b { display: inline-flex; gap: .4rem; align-items: center; font-size: 1.05rem; }
 .tinted .poster h2, .tinted.strong .poster h2 { color: #fff; border-left: 0; padding-left: 0; }
 .axis .fbar > div { background: var(--ac); } .axis .fbar { background: var(--ac2); }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem; margin: 1rem 0; }
+.ph-card { border: 2px solid var(--line); border-radius: 12px; padding: .5rem; display: grid; gap: .35rem; background: var(--surface); }
+.ph-card.ok { border-color: #2f9e44; } .ph-card.dup { border-color: #e03131; }
+.ph-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #eee; }
+.ph-card small { color: var(--muted); font-size: .72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-card select { font: inherit; font-size: .82rem; padding: .3rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.warn { color: #e03131; }
