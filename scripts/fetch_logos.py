@@ -30,6 +30,8 @@ UA = 'testurideology-logo-fetcher/1.0 (https://shamilismayil14-bit.github.io/tes
 WIKI = 'https://en.wikipedia.org/w/api.php'
 WD = 'https://www.wikidata.org/w/api.php'
 FILEPATH = 'https://en.wikipedia.org/wiki/Special:FilePath/'  # finds Commons files and English Wikipedia's own
+# files that are not logos even when Wikidata lists them (election maps, photos of results)
+NOT_LOGO = re.compile(r'election|results|council|map|tropenmuseum|parliament|\bseats?\b', re.I)
 LOGO_WORDS = re.compile(r'logo|emblem|symbol|flag|insignia|seal|badge|wordmark|banner', re.I)
 
 args = None
@@ -177,7 +179,7 @@ def wikidata_logo(qid):
     claims.sort(key=lambda c: c.get('rank') != 'preferred')
     for c in claims:
         v = c['mainsnak'].get('datavalue', {}).get('value')
-        if v: return v
+        if v and not NOT_LOGO.search(v): return v
     return None
 
 
@@ -190,7 +192,13 @@ def infobox_logo(title):
     text = pages[0]['revisions'][0]['slots']['main']['content']
     for field in ('logo', 'party_logo', 'symbol', 'flag'):
         m = re.search(r'\|\s*' + field + r'\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n}<]+\.(?:svg|png|jpe?g|gif|webp))', text, re.I)
-        if m: return m.group(1).strip()
+        if m and not NOT_LOGO.search(m.group(1)): return m.group(1).strip()
+    # last try: a file on the page with "logo" in its name
+    r = get(WIKI, {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'images', 'imlimit': 100, 'redirects': 1})
+    page = next(iter(r['query']['pages'].values()))
+    for im in page.get('images', []):
+        name = im['title'].split(':', 1)[-1]
+        if re.search(r'logo', name, re.I) and not NOT_LOGO.search(name): return name
     return None
 
 
@@ -240,6 +248,7 @@ def main():
         have = logos.get(key)
         if have and not args.force and (OUT / have['file']).exists():
             wrong = args.recheck and (p['id'] in TITLES and TITLES[p['id']] != urllib.parse.unquote(have['page'].rsplit('/', 1)[-1]).replace('_', ' ')
+                                      or NOT_LOGO.search(have.get('commons_file', ''))
                                       or have.get('wikidata') and not right_country(p, have['wikidata']))
             if not wrong:
                 print(f'[{n}/{len(parties)}] {key}: already have it')
