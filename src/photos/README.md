@@ -14,3 +14,10 @@ Square images work best (at least 200 x 200). Only add pictures you are allowed 
 Zip your folder of portraits and name the zip `figures.zip` (logos: `parties.zip`).
 Upload that ONE file into `src/photos/` on GitHub. The site unzips it when it rebuilds and makes big images smaller.
 A file on GitHub's website can be at most 25 MB; if your zip is bigger, split it into `figures1.zip`, `figures2.zip`, …
+
+## Party logos, automatically
+
+`python3 scripts/fetch_logos.py` (run on your own computer, from the project folder) downloads every party's
+logo from Wikidata (P154 "logo image"), falling back to the Wikipedia article's main image when it looks like a logo.
+It saves them in `src/photos/parties/images/` with `src/photos/parties/logos.json`, which the site reads.
+Commit and push both. A logo you upload yourself as `src/photos/parties/<id>.png` takes priority.
