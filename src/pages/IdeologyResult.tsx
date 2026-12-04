@@ -1,10 +1,10 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { FAMILIES, tintColour } from '../lib/content'
 import { withModifiers } from '../lib/flow'
 import { IDEOLOGY_BY_ID, ideologyProfile } from '../lib/scoring'
 import Poster from '../components/Poster'
 import { useEffect } from 'react'
-import { store } from '../lib/codec'
+import { linked } from '../lib/codec'
 import { decodeScores } from '../lib/scorecode'
 import { IDEOLOGIES, closestIdeologies, similarity } from '../lib/scoring'
 import { encodeScores } from '../lib/scorecode'
@@ -19,9 +19,10 @@ export default function IdeologyResult() {
   const title = ideology ? withModifiers(ideology.name, mods) : withModifiers(family, mods)
   const colour = ideology?.colour ?? fam?.colour ?? '#444'
   const prof = ideology ? ideologyProfile(ideology.id) : null
-  useEffect(() => { if (ideology) store.set('tui.lastSorter', { id: ideology.id, mods }) }, [ideology?.id])
+  const fromTest = !!(useLocation().state as { fromTest?: boolean } | null)?.fromTest
+  useEffect(() => { if (ideology && fromTest) linked.set('tui.lastSorter', { id: ideology.id, mods }) }, [ideology?.id, fromTest])
   // if the axes test was taken before, show how it compares
-  const axesP = (() => { const c = store.get<string>('tui.lastAxes'); return c ? decodeScores(c) : null })()
+  const axesP = (() => { const c = fromTest ? linked.get<string>('tui.lastAxes') : null; return c ? decodeScores(c) : null })()
   const axesTop = axesP ? closestIdeologies(axesP, 1)[0] : null
   const mySim = axesP && ideology ? similarity(axesP, prof!) ?? 0 : 0
   const myRank = axesP && ideology ? 1 + IDEOLOGIES.filter((i) => (similarity(axesP, ideologyProfile(i.id)) ?? 0) > mySim).length : 0

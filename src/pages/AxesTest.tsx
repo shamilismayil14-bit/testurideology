@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AXES, AXIS_BY_ID, scoreAxis } from '../lib/scoring'
-import { encodeAnswers, store } from '../lib/codec'
+import { encodeAnswers, linked, store } from '../lib/codec'
+import { ResumePrompt } from '../components/ui'
 import { ANSWERS } from '../lib/content'
 import type { AnswerSet, Statement } from '../lib/types'
 
@@ -14,8 +15,19 @@ type Item =
 
 const BASIS_IDS = ['2b.R1', '2b.R2', '2b.R3', '2b.R4', '2b.R5', '2b.R6', '2b.R7']
 
-/** The questions for a mode. The basis question is only asked when rulers are not chosen by the people. */
-function itemsFor(mode: Mode, a: AnswerSet): Item[] {
+const CARRY = 'tui.axes.carry'
+const ORDER: Mode[] = ['short', 'medium', 'long']
+
+/** The questions for a mode. The basis question is only asked when rulers are not chosen by the people.
+ *  `skip` holds statements already answered in a shorter test, which are not asked again. */
+function itemsFor(mode: Mode, a: AnswerSet, skip: string[] = []): Item[] {
+  const out = itemsAll(mode, a)
+  if (!skip.length) return out
+  const sk = new Set(skip)
+  return out.filter((it) => !(it.type === 'statement' && sk.has(it.s.id)) && !(it.type === 'basis' && BASIS_IDS.some((b) => sk.has(b))))
+}
+
+function itemsAll(mode: Mode, a: AnswerSet): Item[] {
   const out: Item[] = []
   for (const ax of AXES) {
     if (mode === 'short') {
@@ -42,27 +54,41 @@ function itemsFor(mode: Mode, a: AnswerSet): Item[] {
   return out
 }
 
-interface Saved { answers: AnswerSet; idx: number; skipped: string[] }
+interface Saved { answers: AnswerSet; idx: number; skipped: string[]; carried?: string[] }
+interface Carry { mode: Mode; statements: Record<string, number> }
+const EMPTY: Saved = { answers: { statements: {}, ladder: {} }, idx: 0, skipped: [] }
 
 export default function AxesTest() {
   const param = useParams().mode ?? 'short'
   const mode = (['short', 'medium', 'long'].includes(param) ? param : 'short') as Mode
   const key = `tui.axes.${mode}`
-  const [st, setSt] = useState<Saved>(() => store.get<Saved>(key) ?? { answers: { statements: {}, ladder: {} }, idx: 0, skipped: [] })
-  const items = useMemo(() => itemsFor(mode, st.answers), [mode, st.answers])
+  const saved = useMemo(() => store.get<Saved>(key), [key])
+  const [st, setSt] = useState<Saved>(() => saved ?? EMPTY)
+  // answers from a finished shorter test that this test also asks
+  const carry = useMemo(() => {
+    const c = store.get<Carry>(CARRY)
+    if (!c || ORDER.indexOf(c.mode) >= ORDER.indexOf(mode)) return null
+    const asked = new Set(itemsAll(mode, { statements: {}, ladder: {} }).flatMap((it) => (it.type === 'statement' ? [it.s.id] : [])))
+    const ids = Object.keys(c.statements).filter((id) => asked.has(id) || BASIS_IDS.includes(id))
+    const n = ids.filter((id) => asked.has(id)).length
+    return n ? { mode: c.mode, n, statements: Object.fromEntries(ids.map((id) => [id, c.statements[id]])) } : null
+  }, [mode])
+  const [asking, setAsking] = useState<'resume' | 'carry' | null>(() => (saved && saved.idx > 0 ? 'resume' : carry ? 'carry' : null))
+  const items = useMemo(() => itemsFor(mode, st.answers, st.carried), [mode, st.answers, st.carried])
   const nav = useNavigate()
   useEffect(() => { store.set(key, st) }, [key, st])
 
   const finish = (answers: AnswerSet) => {
     store.del(key)
-    nav(`/result/axes?m=${mode}&a=${encodeAnswers(answers)}`)
+    store.set(CARRY, { mode, statements: answers.statements } satisfies Carry)
+    nav(`/result/axes?m=${mode}&a=${encodeAnswers(answers)}`, { state: { fromTest: true } })
   }
   const advance = (answers: AnswerSet, skippedId?: string) => {
-    const next = itemsFor(mode, answers)
+    const next = itemsFor(mode, answers, st.carried)
     const idx = st.idx + 1
     const skipped = skippedId ? [...new Set([...st.skipped, skippedId])] : st.skipped
     if (idx >= next.length) return finish(answers)
-    setSt({ answers, idx, skipped })
+    setSt({ ...st, answers, idx, skipped })
   }
   const item = items[Math.min(st.idx, items.length - 1)]
 
@@ -83,7 +109,7 @@ export default function AxesTest() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (!item) return
+      if (asking || !item) return
       if (e.key === 'Backspace') return back()
       const n = Number(e.key)
       if (Number.isNaN(n)) return
@@ -93,12 +119,32 @@ export default function AxesTest() {
       } else if (item.type === 'ladder') {
         const o = AXIS_BY_ID[item.axisId].ladder.options[n - 1]
         if (o) answerLadder(item.axisId, o.value)
+      } else if (item.type === 'basis') {
+        const o = AXIS_BY_ID['2b'].basisQuestion!.options[n - 1]
+        if (o) answerBasis(o.statement)
+      } else if (item.type === 'party') {
+        const o = AXIS_BY_ID['2c'].partyQuestion!.options[n - 1]
+        if (o) answerParty(o.answers)
       }
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   })
 
+  const NAMES: Record<Mode, string> = { short: 'short', medium: 'medium', long: 'long' }
+  if (asking === 'resume') return (
+    <ResumePrompt title="Carry on where you left off?"
+      detail={`You have an unfinished ${NAMES[mode]} axes test (question ${st.idx + 1} of ${items.length}). Resume it, or start a clean new test. A new test also forgets your earlier results, so nothing from before affects it.`}
+      onResume={() => setAsking(null)}
+      onFresh={() => { setSt(EMPTY); store.del(CARRY); linked.clearAll(); setAsking(null) }} />
+  )
+  if (asking === 'carry' && carry) return (
+    <ResumePrompt title="Skip what you've already answered?"
+      detail={`You finished the ${NAMES[carry.mode]} test, and ${carry.n} of its answers are also in this one. Keep them and only answer the new statements, or answer everything again.`}
+      resumeLabel={`Keep my ${carry.n} answers`} freshLabel="Answer everything"
+      onResume={() => { setSt({ ...EMPTY, answers: { statements: { ...carry.statements }, ladder: {} }, carried: Object.keys(carry.statements) }); setAsking(null) }}
+      onFresh={() => { setSt(EMPTY); setAsking(null) }} />
+  )
   if (!item) return null
   const ax = 'axisId' in item ? AXIS_BY_ID[item.axisId] : AXIS_BY_ID['2b']
   const pct = Math.round((st.idx / items.length) * 100)
@@ -157,7 +203,7 @@ export default function AxesTest() {
       )}
       <div className="runner-foot">
         <button className="link" disabled={st.idx === 0} onClick={back}>← Back</button>
-        {st.idx > 0 && <button className="link" onClick={() => setSt({ answers: { statements: {}, ladder: {} }, idx: 0, skipped: [] })}>Start over</button>}
+        {st.idx > 0 && <button className="link" onClick={() => setSt(EMPTY)}>Start over</button>}
         {st.idx > 5 && <button className="link" onClick={() => finish(st.answers)}>See results now</button>}
       </div>
       <p className="hint">Keys: 1–5 to answer{item.type === 'statement' ? ', 0 for don’t know' : ''}, Backspace to go back. Your progress is saved in this browser.</p>

@@ -1,9 +1,9 @@
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { decodeScores, encodeScores } from '../lib/scorecode'
 import { useMemo } from 'react'
 import { decodeAnswers } from '../lib/codec'
 import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
-import { store } from '../lib/codec'
+import { linked } from '../lib/codec'
 import { Flag } from '../components/ui'
 import { useEffect } from 'react'
 import { AxisBar, IdeologyChip } from '../components/ui'
@@ -33,13 +33,15 @@ export default function AxesResult() {
 
   // Both tests: if the ideology test's result is close to the best axes match (within 5 points),
   // the ideology test settles it and becomes the headline result.
-  const sorter = useMemo(() => store.get<{ id: string; mods?: string[] }>('tui.lastSorter'), [])
+  // only your own finished test is compared and remembered, not a result someone shared with you
+  const fromTest = !!(useLocation().state as { fromTest?: boolean } | null)?.fromTest
+  const sorter = useMemo(() => fromTest ? linked.get<{ id: string; mods?: string[] }>('tui.lastSorter') : null, [fromTest])
   const sorterIdeo = sorter ? IDEOLOGY_BY_ID[sorter.id] : undefined
   const sorterSim = sorterIdeo ? similarity(p, ideologyProfile(sorterIdeo.id)) ?? 0 : 0
   const sorterRank = sorterIdeo ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sorterSim).length : 0
   const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
   const shown = agree ? sorterIdeo : top
-  useEffect(() => { store.set('tui.lastAxes', code) }, [code])
+  useEffect(() => { if (fromTest) linked.set('tui.lastAxes', code) }, [code, fromTest])
 
 
   return (

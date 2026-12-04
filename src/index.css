@@ -365,3 +365,6 @@ body { overflow-x: hidden; }
 .ph-card select { font: inherit; font-size: .82rem; padding: .3rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
 .warn { color: #e03131; }
 .ph-who { font-size: .8rem; line-height: 1.2; }
+.resume-card { margin: 2rem auto; max-width: 34rem; padding: 1.5rem; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.resume-card h2 { margin: 0 0 .5rem; }
+.resume-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }

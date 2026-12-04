@@ -154,3 +154,21 @@ export function Help({ text }: { text?: string }) {
     </div>
   )
 }
+
+/** Shown when a test is opened with unfinished progress: carry on, or start clean. */
+export function ResumePrompt({ title, detail, resumeLabel = 'Resume', freshLabel = 'Start a new test', onResume, onFresh }: {
+  title: string; detail: string; resumeLabel?: string; freshLabel?: string; onResume: () => void; onFresh: () => void
+}) {
+  return (
+    <div className="page runner">
+      <div className="resume-card">
+        <h2>{title}</h2>
+        <p>{detail}</p>
+        <div className="resume-actions">
+          <button className="btn primary" onClick={onResume}>{resumeLabel}</button>
+          <button className="btn" onClick={onFresh}>{freshLabel}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
