@@ -45,6 +45,40 @@ TITLES = {
     'ph-lakas': 'Lakas–CMD',
     'ph-lp': 'Liberal Party (Philippines)',
     'it-pci': 'Italian Communist Party',
+    'us-gop': 'Republican Party (United States)',
+    'ca-lpc': 'Liberal Party of Canada',
+    'br-uni-o': 'União Brasil',
+    'br-psd': 'Social Democratic Party (Brazil, 2011)',
+    've-psuv': 'United Socialist Party of Venezuela',
+    'it-fi': 'Forza Italia (2013)',
+    'at-vp': "Austrian People's Party",
+    'pl-kon': 'Confederation Liberty and Independence',
+    'gr-kke': 'Communist Party of Greece',
+    'ru-kprf': 'Communist Party of the Russian Federation',
+    'ru-ldpr': 'Liberal Democratic Party of Russia',
+    'rs-sps': 'Socialist Party of Serbia',
+    'in-bjp': 'Bharatiya Janata Party',
+    'in-aitc': 'All India Trinamool Congress',
+    'in-dmk': 'Dravida Munnetra Kazhagam',
+    'in-cpi-m': 'Communist Party of India (Marxist)',
+    'pk-pml-n': 'Pakistan Muslim League (N)',
+    'pk-pti': 'Pakistan Tehreek-e-Insaf',
+    'bd-bnp': 'Bangladesh Nationalist Party',
+    'kr-dpk': 'Democratic Party of Korea',
+    'kr-rkp': 'Rebuilding Korea Party',
+    'vn-cpv': 'Communist Party of Vietnam',
+    'cn-cpc': 'Chinese Communist Party',
+    'au-alp': 'Australian Labor Party',
+    'au-lpa': 'Liberal Party of Australia',
+    'nz-act': 'ACT New Zealand',
+    'nz-nzf': 'New Zealand First',
+    'za-da': 'Democratic Alliance (South Africa)',
+    'su-cpsu': 'Communist Party of the Soviet Union',
+    'de-nsdap': 'Nazi Party',
+    'dd-sed': 'Socialist Unity Party of Germany',
+    'ir-tudeh': 'Tudeh Party of Iran',
+    'ar-pp-1946': 'Peronist Party',
+    'id-pki': 'Communist Party of Indonesia',
 }
 
 
@@ -107,7 +141,9 @@ def find_article(party):
     queries = [f'{party["name"]} {country} party', f'{party["name"]} {country}', party['name']]
     for q in queries:
         r = get(WIKI, {'action': 'query', 'format': 'json', 'list': 'search', 'srsearch': q, 'srlimit': 5})
-        for hit in r.get('query', {}).get('search', []):
+        name = re.sub(r'\s*\(.*?\)', '', party['name']).lower()
+        hits = sorted(r.get('query', {}).get('search', []), key=lambda h: name not in h['title'].lower())
+        for hit in hits:
             title = hit['title']
             t, qid = article(title)
             if qid and is_party(qid) and right_country(party, qid):
