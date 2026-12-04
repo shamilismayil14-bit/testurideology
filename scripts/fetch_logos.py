@@ -79,6 +79,7 @@ TITLES = {
     'ir-tudeh': 'Tudeh Party of Iran',
     'ar-pp-1946': 'Peronist Party',
     'id-pki': 'Communist Party of Indonesia',
+    'cn-kmt-1928': 'Kuomintang',
 }
 
 
