@@ -27,8 +27,8 @@ jobs:
       - name: Unpack uploaded picture zips (src/photos/figures*.zip, parties*.zip) and shrink big images
         run: |
           shopt -s nullglob nocaseglob
-          for z in src/photos/figures*.zip; do mkdir -p src/photos/figures; unzip -o -j -q "$z" -d src/photos/figures; done
-          for z in src/photos/parties*.zip; do mkdir -p src/photos/parties; unzip -o -j -q "$z" -d src/photos/parties; done
+          for z in src/photos/figures*.zip figures*.zip src/figures*.zip; do mkdir -p src/photos/figures; unzip -o -j -q "$z" -d src/photos/figures; done
+          for z in src/photos/parties*.zip parties*.zip src/parties*.zip; do mkdir -p src/photos/parties; unzip -o -j -q "$z" -d src/photos/parties; done
           rm -f src/photos/*/_LIST* src/photos/*/.DS_Store
           # lower-case extensions so .JPG/.PNG are picked up
           for f in src/photos/*/*; do n="${f%.*}.$(echo "${f##*.}" | tr 'A-Z' 'a-z')"; [ "$f" != "$n" ] && mv "$f" "$n"; done
