@@ -2,9 +2,11 @@
 """Download an official logo for every party on the site.
 
 For each party in src/data/refs.json:
-  1. find its English Wikipedia article (search "<party name> <country>") and the article's Wikidata item;
+  1. find its English Wikipedia article (a fixed title from TITLES, else search "<party name> <country>")
+     and the article's Wikidata item, which must be a party from the right country;
   2. take the Wikidata 'logo image' (P154) if there is one;
-  3. otherwise fall back to the Wikipedia article's main image (only if it looks like a logo or emblem,
+  3. otherwise the 'logo' in the article's infobox;
+  4. otherwise the article's main image (only if it looks like a logo or emblem,
      so a photo of a party leader is not used by mistake).
 
 Writes:
@@ -15,6 +17,8 @@ and prints every party it could not find a logo for.
 Run from the project folder:   python3 scripts/fetch_logos.py
 Options:  --only AZ,TR   only these countries      --force   download again even if the file exists
           --delay 1.0    seconds between requests  --include-photos   also accept non-logo main images
+          --recheck      check every logo already downloaded came from a party of the right country,
+                         and fetch it again if not
 Needs only Python 3.8+ (no extra packages).
 """
 import argparse, json, pathlib, re, sys, time, urllib.parse, urllib.request, urllib.error
@@ -25,10 +29,23 @@ IMG = OUT / 'images'
 UA = 'testurideology-logo-fetcher/1.0 (https://shamilismayil14-bit.github.io/testurideology/; https://github.com/shamilismayil14-bit/testurideology) python-urllib'
 WIKI = 'https://en.wikipedia.org/w/api.php'
 WD = 'https://www.wikidata.org/w/api.php'
-FILEPATH = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
+FILEPATH = 'https://en.wikipedia.org/wiki/Special:FilePath/'  # finds Commons files and English Wikipedia's own
 LOGO_WORDS = re.compile(r'logo|emblem|symbol|flag|insignia|seal|badge|wordmark|banner', re.I)
 
 args = None
+
+# Parties the search gets wrong: party id -> exact English Wikipedia title
+TITLES = {
+    'gb-con': 'Conservative Party (UK)',
+    'gb-ld': 'Liberal Democrats (UK)',
+    'gb-grn': 'Green Party of England and Wales',
+    'ie-sf': 'Sinn Féin',
+    'be-mr': 'Mouvement Réformateur',
+    'pl-pis': 'Law and Justice',
+    'ph-lakas': 'Lakas–CMD',
+    'ph-lp': 'Liberal Party (Philippines)',
+    'it-pci': 'Italian Communist Party',
+}
 
 
 def get(url, params=None, binary=False, tries=4):
@@ -53,19 +70,48 @@ def get(url, params=None, binary=False, tries=4):
             raise
 
 
+def article(title):
+    p = get(WIKI, {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'pageprops', 'ppprop': 'wikibase_item', 'redirects': 1})
+    page = next(iter(p['query']['pages'].values()))
+    return page.get('title'), page.get('pageprops', {}).get('wikibase_item')
+
+
+_iso = {}
+def countries_of(qid):
+    """ISO codes of the item's countries (P17), e.g. {'GB'}; empty if Wikidata gives none."""
+    r = get(WD, {'action': 'wbgetclaims', 'format': 'json', 'entity': qid, 'property': 'P17'})
+    out = set()
+    for c in r.get('claims', {}).get('P17', []):
+        cq = c['mainsnak'].get('datavalue', {}).get('value', {}).get('id')
+        if not cq: continue
+        if cq not in _iso:
+            rr = get(WD, {'action': 'wbgetclaims', 'format': 'json', 'entity': cq, 'property': 'P297'})
+            vals = [x['mainsnak'].get('datavalue', {}).get('value') for x in rr.get('claims', {}).get('P297', [])]
+            _iso[cq] = vals[0] if vals else None
+        if _iso[cq]: out.add(_iso[cq].upper())
+    return out
+
+
+def right_country(party, qid):
+    iso = (party.get('iso') or '').upper()
+    if len(iso) != 2: return True           # historical state without a modern code: cannot check
+    got = countries_of(qid)
+    return not got or iso in got or (iso == 'GB' and 'UK' in got)
+
+
 def find_article(party):
     """Best English Wikipedia article for the party -> (title, wikidata id) or (None, None)."""
+    if party['id'] in TITLES:
+        return article(TITLES[party['id']])
     country = party['country']
     queries = [f'{party["name"]} {country} party', f'{party["name"]} {country}', party['name']]
     for q in queries:
         r = get(WIKI, {'action': 'query', 'format': 'json', 'list': 'search', 'srsearch': q, 'srlimit': 5})
         for hit in r.get('query', {}).get('search', []):
             title = hit['title']
-            p = get(WIKI, {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'pageprops', 'ppprop': 'wikibase_item', 'redirects': 1})
-            page = next(iter(p['query']['pages'].values()))
-            qid = page.get('pageprops', {}).get('wikibase_item')
-            if qid and is_party(qid):
-                return page['title'], qid
+            t, qid = article(title)
+            if qid and is_party(qid) and right_country(party, qid):
+                return t, qid
     return None, None
 
 
@@ -98,6 +144,19 @@ def wikidata_logo(qid):
     return None
 
 
+def infobox_logo(title):
+    """The 'logo' (or 'flag'/'symbol') file named in the article's infobox."""
+    r = get(WIKI, {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'revisions', 'rvprop': 'content',
+                   'rvslots': 'main', 'rvsection': 0, 'redirects': 1, 'formatversion': 2})
+    pages = r.get('query', {}).get('pages', [])
+    if not pages or 'revisions' not in pages[0]: return None
+    text = pages[0]['revisions'][0]['slots']['main']['content']
+    for field in ('logo', 'party_logo', 'symbol', 'flag'):
+        m = re.search(r'\|\s*' + field + r'\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n}<]+\.(?:svg|png|jpe?g|gif|webp))', text, re.I)
+        if m: return m.group(1).strip()
+    return None
+
+
 def wikipedia_main_image(title):
     r = get(WIKI, {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'pageimages', 'piprop': 'name|original'})
     page = next(iter(r['query']['pages'].values()))
@@ -127,6 +186,7 @@ def main():
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--delay', type=float, default=1.0)
     ap.add_argument('--include-photos', action='store_true')
+    ap.add_argument('--recheck', action='store_true')
     args = ap.parse_args()
 
     parties = json.load(open(ROOT / 'src/data/refs.json', encoding='utf-8'))['parties']
@@ -142,13 +202,19 @@ def main():
         key = f'{p["name"]} ({p["country"]})'
         have = logos.get(key)
         if have and not args.force and (OUT / have['file']).exists():
-            print(f'[{n}/{len(parties)}] {key}: already have it')
-            continue
+            wrong = args.recheck and (p['id'] in TITLES and TITLES[p['id']] != urllib.parse.unquote(have['page'].rsplit('/', 1)[-1]).replace('_', ' ')
+                                      or have.get('wikidata') and not right_country(p, have['wikidata']))
+            if not wrong:
+                print(f'[{n}/{len(parties)}] {key}: already have it')
+                continue
+            print(f'[{n}/{len(parties)}] {key}: came from the wrong page ({have["page"]}), fetching again')
         try:
             title, qid = find_article(p)
             if not qid:
                 missing.append((key, 'no Wikipedia/Wikidata article found')); print(f'[{n}/{len(parties)}] {key}: NOT FOUND'); continue
             file, source = wikidata_logo(qid), 'wikidata P154'
+            if not file:
+                file, source = infobox_logo(title), 'wikipedia infobox logo'
             if not file:
                 file, source = wikipedia_main_image(title), 'wikipedia main image'
             if not file:
