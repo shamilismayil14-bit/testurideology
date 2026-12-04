@@ -1,0 +1,1834 @@
+{
+ "Democratic Party (United States)": {
+  "file": "images/us-dem.png",
+  "id": "us-dem",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28United_States%29",
+  "wikidata": "Q29552",
+  "commons_file": "Democratic Party (United States) logo (traditional).svg"
+ },
+ "Republican Party (United States)": {
+  "file": "images/us-gop.png",
+  "id": "us-gop",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28United_States%29",
+  "wikidata": "Q29552",
+  "commons_file": "Democratic Party (United States) logo (traditional).svg"
+ },
+ "Liberal Party (Canada)": {
+  "file": "images/ca-lpc.png",
+  "id": "ca-lpc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia",
+  "wikidata": "Q241149",
+  "commons_file": "Liberal Party of Australia Logo 2015.png"
+ },
+ "Conservative Party (Canada)": {
+  "file": "images/ca-cpc.png",
+  "id": "ca-cpc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Conservative_Party_of_Canada",
+  "wikidata": "Q488523",
+  "commons_file": "Logo of the Conservative Party of Canada (2023–present).svg"
+ },
+ "Bloc Québécois (Canada)": {
+  "file": "images/ca-bq.png",
+  "id": "ca-bq",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Bloc_Qu%C3%A9b%C3%A9cois",
+  "wikidata": "Q735105",
+  "commons_file": "Bloc Québécois-logo.svg"
+ },
+ "New Democratic Party (Canada)": {
+  "file": "images/ca-ndp.png",
+  "id": "ca-ndp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Democratic_Party",
+  "wikidata": "Q130765",
+  "commons_file": "NDP-NPD Canada.svg"
+ },
+ "Morena (Mexico)": {
+  "file": "images/mx-morena.png",
+  "id": "mx-morena",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Morena_%28political_party%29",
+  "wikidata": "Q15717618",
+  "commons_file": "Morena logo (Mexico).svg"
+ },
+ "National Action Party (Mexico)": {
+  "file": "images/mx-pan.png",
+  "id": "mx-pan",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Action_Party_%28Mexico%29",
+  "wikidata": "Q851087",
+  "commons_file": "PAN logo (Mexico) 2025.svg"
+ },
+ "Institutional Revolutionary Party (Mexico)": {
+  "file": "images/mx-pri.png",
+  "id": "mx-pri",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party",
+  "wikidata": "Q682969",
+  "commons_file": "PRI logo (Mexico).svg"
+ },
+ "Citizens' Movement (Mexico)": {
+  "file": "images/mx-mc.png",
+  "id": "mx-mc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Citizens%27_Movement_%28Mexico%29",
+  "wikidata": "Q10920094",
+  "commons_file": "Logo Partido Movimiento Ciudadano (México).svg"
+ },
+ "Workers' Party (Brazil)": {
+  "file": "images/br-pt.png",
+  "id": "br-pt",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Workers%27_Party_%28Brazil%29",
+  "wikidata": "Q657089",
+  "commons_file": "PT (Brazil) logo 2021.svg"
+ },
+ "Liberal Party (Brazil)": {
+  "file": "images/br-pl.png",
+  "id": "br-pl",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Party_%28Brazil%29",
+  "wikidata": "Q2731720",
+  "commons_file": "Partido Liberal (Brazil) logo.svg"
+ },
+ "Brazil Union (Brazil)": {
+  "file": "images/br-uni-o.png",
+  "id": "br-uni-o",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Brazil",
+  "wikidata": "Q504000",
+  "commons_file": "PCdoB logo.svg"
+ },
+ "Social Democratic Party (Brazil)": {
+  "file": "images/br-psd.png",
+  "id": "br-psd",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Labour_Party_%28Brazil%29",
+  "wikidata": "Q1414708",
+  "commons_file": "Logo_of_the_Democratic_Labour_Party_(Brazil).svg"
+ },
+ "Socialism and Liberty Party (Brazil)": {
+  "file": "images/br-psol.png",
+  "id": "br-psol",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Socialism_and_Liberty_Party",
+  "wikidata": "Q1754827",
+  "commons_file": "Logo_PSOL_roxo.svg"
+ },
+ "La Libertad Avanza (Argentina)": {
+  "file": "images/ar-lla.png",
+  "id": "ar-lla",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/La_Libertad_Avanza",
+  "wikidata": "Q108454548",
+  "commons_file": "Logo La Libertad Avanza (sin águila).svg"
+ },
+ "Justicialist Party (Peronism) (Argentina)": {
+  "file": "images/ar-pj.png",
+  "id": "ar-pj",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Justicialist_Party",
+  "wikidata": "Q1053668",
+  "commons_file": "PJ-logo.png"
+ },
+ "PRO (Argentina)": {
+  "file": "images/ar-pro.png",
+  "id": "ar-pro",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Republican_Proposal",
+  "wikidata": "Q1507720",
+  "commons_file": "Propuesta Republicana.png"
+ },
+ "Left and Workers' Front – Unity (Argentina)": {
+  "file": "images/ar-fit-u.png",
+  "id": "ar-fit-u",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Workers%27_Left_Front",
+  "wikidata": "Q598744",
+  "commons_file": "Logo Frente de Izquierda y de Trabajadores-Unidad.svg"
+ },
+ "Republican Party (Chile)": {
+  "file": "images/cl-prch.png",
+  "id": "cl-prch",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Republican_Party_of_Chile",
+  "wikidata": "Q64539214",
+  "commons_file": "Partido Republicano (Chile, 2019).svg"
+ },
+ "Socialist Party (Chile)": {
+  "file": "images/cl-ps.png",
+  "id": "cl-ps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Socialist_Party_of_Chile",
+  "wikidata": "Q823648",
+  "commons_file": "Emblem of the Socialist Party of Chile.svg"
+ },
+ "Communist Party (Chile)": {
+  "file": "images/cl-pcch.png",
+  "id": "cl-pcch",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Chile",
+  "wikidata": "Q317952",
+  "commons_file": "Partido Comunista de Chile.svg"
+ },
+ "National Renewal (Chile)": {
+  "file": "images/cl-rn.png",
+  "id": "cl-rn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Renewal_%28Chile%29",
+  "wikidata": "Q1422826",
+  "commons_file": "Logo del Partido político Renovación Nacional (RN), Chile.svg"
+ },
+ "Independent Democratic Union (Chile)": {
+  "file": "images/cl-udi.png",
+  "id": "cl-udi",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Independent_Democratic_Union",
+  "wikidata": "Q602131",
+  "commons_file": "UDI 2017.svg"
+ },
+ "Historic Pact (Colombia)": {
+  "file": "images/co-ph.png",
+  "id": "co-ph",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Historic_Pact",
+  "wikidata": "Q135581316",
+  "commons_file": "Logo primary.png"
+ },
+ "Liberal Party (Colombia)": {
+  "file": "images/co-plc.png",
+  "id": "co-plc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Colombian_Liberal_Party",
+  "wikidata": "Q939021",
+  "commons_file": "Bandera del Partido Liberal Colombiano.svg"
+ },
+ "Conservative Party (Colombia)": {
+  "file": "images/co-pcc.png",
+  "id": "co-pcc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Colombian_Conservative_Party",
+  "wikidata": "Q747333",
+  "commons_file": "Bandera del Partido Conservador Colombiano.svg"
+ },
+ "Popular Force (Peru)": {
+  "file": "images/pe-fp.png",
+  "id": "pe-fp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Popular_Force",
+  "wikidata": "Q1472820",
+  "commons_file": "Fuerza popular.svg"
+ },
+ "Popular Renewal (Peru)": {
+  "file": "images/pe-rp.png",
+  "id": "pe-rp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Popular_Renewal",
+  "wikidata": "Q101116021",
+  "commons_file": "Logo de Renovación Popular (Perú).png"
+ },
+ "Together for Peru (Peru)": {
+  "file": "images/pe-jp.png",
+  "id": "pe-jp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Together_for_Peru",
+  "wikidata": "Q76656948",
+  "commons_file": "Logo juntos por el Peru.svg"
+ },
+ "United Socialist Party of Venezuela (Venezuela)": {
+  "file": "images/ve-psuv.png",
+  "id": "ve-psuv",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Venezuela",
+  "wikidata": "Q847914",
+  "commons_file": "PCV logo.svg"
+ },
+ "Vente Venezuela (Venezuela)": {
+  "file": "images/ve-vv.png",
+  "id": "ve-vv",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Vente_Venezuela",
+  "wikidata": "Q16645762",
+  "commons_file": "Vente Venezuela.png"
+ },
+ "Labour Party (United Kingdom)": {
+  "file": "images/gb-lab.png",
+  "id": "gb-lab",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Labour_Party_%28UK%29",
+  "wikidata": "Q9630",
+  "commons_file": "Labour Party Wordmark.svg"
+ },
+ "Reform UK (United Kingdom)": {
+  "file": "images/gb-ref.png",
+  "id": "gb-ref",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Reform_UK",
+  "wikidata": "Q104721252",
+  "commons_file": "Logo of the Reform UK.svg"
+ },
+ "Scottish National Party (United Kingdom)": {
+  "file": "images/gb-snp.png",
+  "id": "gb-snp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Scottish_National_Party",
+  "wikidata": "Q10658",
+  "commons_file": "Scottish National Party Logo.svg"
+ },
+ "Fianna Fáil (Ireland)": {
+  "file": "images/ie-ff.png",
+  "id": "ie-ff",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Fianna_F%C3%A1il",
+  "wikidata": "Q216517",
+  "commons_file": "Fianna Fáil logo.png"
+ },
+ "Fine Gael (Ireland)": {
+  "file": "images/ie-fg.png",
+  "id": "ie-fg",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Fine_Gael",
+  "wikidata": "Q247135",
+  "commons_file": "Fine Gael logo.png"
+ },
+ "National Rally (France)": {
+  "file": "images/fr-rn.png",
+  "id": "fr-rn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Rally",
+  "wikidata": "Q205150",
+  "commons_file": "Logo Rassemblement National.svg"
+ },
+ "Renaissance (France)": {
+  "file": "images/fr-re.png",
+  "id": "fr-re",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Renaissance_%28French_political_party%29",
+  "wikidata": "Q23731823",
+  "commons_file": "Renaissance-logotype-officiel.svg"
+ },
+ "La France Insoumise (France)": {
+  "file": "images/fr-lfi.png",
+  "id": "fr-lfi",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/La_France_Insoumise",
+  "wikidata": "Q27978402",
+  "commons_file": "LFI Logo 2024.svg"
+ },
+ "The Republicans (France)": {
+  "file": "images/fr-lr.png",
+  "id": "fr-lr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Republicans_%28France%29",
+  "wikidata": "Q20012759",
+  "commons_file": "Les Républicains - logo (France, 2023).svg"
+ },
+ "The Ecologists (France)": {
+  "file": "images/fr-eelv.png",
+  "id": "fr-eelv",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Ecologists",
+  "wikidata": "Q613786",
+  "commons_file": "Europe Ecologie-Les Verts Logo.svg"
+ },
+ "French Communist Party (France)": {
+  "file": "images/fr-pcf.png",
+  "id": "fr-pcf",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/French_Communist_Party",
+  "wikidata": "Q192821",
+  "commons_file": "Logo – Parti communiste français (2018).svg"
+ },
+ "Christian Democratic Union / CSU (Germany)": {
+  "file": "images/de-cdu.png",
+  "id": "de-cdu",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Christian_Democratic_Union_of_Germany",
+  "wikidata": "Q49762",
+  "commons_file": "CDU Logo 2023.svg"
+ },
+ "Alternative for Germany (Germany)": {
+  "file": "images/de-afd.png",
+  "id": "de-afd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+  "wikidata": "Q6721203",
+  "commons_file": "AfD Logo 2021.svg"
+ },
+ "Social Democratic Party (Germany)": {
+  "file": "images/de-spd.png",
+  "id": "de-spd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Germany",
+  "wikidata": "Q49768",
+  "commons_file": "SPD-Logo 2022 (rot).svg"
+ },
+ "Alliance 90/The Greens (Germany)": {
+  "file": "images/de-gr-ne.png",
+  "id": "de-gr-ne",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Alliance_90/The_Greens",
+  "wikidata": "Q49766",
+  "commons_file": "B90Gruene RGB aufTanne.svg"
+ },
+ "The Left (Germany)": {
+  "file": "images/de-linke.png",
+  "id": "de-linke",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Die_Linke",
+  "wikidata": "Q49764",
+  "commons_file": "Logo Die Linke (2023).svg"
+ },
+ "Sahra Wagenknecht Alliance (Germany)": {
+  "file": "images/de-bsw.png",
+  "id": "de-bsw",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Alliance_for_Social_Justice_and_Economic_Reason",
+  "wikidata": "Q123121346",
+  "commons_file": "Bündnis Sahra Wagenknecht logo.svg"
+ },
+ "Brothers of Italy (Italy)": {
+  "file": "images/it-fdi.png",
+  "id": "it-fdi",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Brothers_of_Italy",
+  "wikidata": "Q1757843",
+  "commons_file": "Results of the 2024 European Parliament Election in Italy by Comune (cropped).svg"
+ },
+ "Democratic Party (Italy)": {
+  "file": "images/it-pd.png",
+  "id": "it-pd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28Italy%29",
+  "wikidata": "Q47729",
+  "commons_file": "Partito Democratico Italy.svg"
+ },
+ "Five Star Movement (Italy)": {
+  "file": "images/it-m5s.png",
+  "id": "it-m5s",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Five_Star_Movement",
+  "wikidata": "Q47817",
+  "commons_file": "M5S logo 2050.svg"
+ },
+ "Forza Italia (Italy)": {
+  "file": "images/it-fi.png",
+  "id": "it-fi",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Forza_Italia_%281994%29",
+  "wikidata": "Q215350",
+  "commons_file": "Forza Italia - logo (Italy, 1993-2009).svg"
+ },
+ "League (Italy)": {
+  "file": "images/it-lega.png",
+  "id": "it-lega",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Lega_%28political_party%29",
+  "wikidata": "Q85776185",
+  "commons_file": "Simbolo di Lega per Salvini Premier.svg"
+ },
+ "People's Party (Spain)": {
+  "file": "images/es-pp.png",
+  "id": "es-pp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/People%27s_Party_%28Spain%29",
+  "wikidata": "Q185088",
+  "commons_file": "Logo del PP (2022).svg"
+ },
+ "Spanish Socialist Workers' Party (Spain)": {
+  "file": "images/es-psoe.png",
+  "id": "es-psoe",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Spanish_Socialist_Workers%27_Party",
+  "wikidata": "Q138198",
+  "commons_file": "Logo PSOE 41 Congreso.svg"
+ },
+ "Vox (Spain)": {
+  "file": "images/es-vox.png",
+  "id": "es-vox",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Vox_%28political_party%29",
+  "wikidata": "Q15630787",
+  "commons_file": "VOX logo.svg"
+ },
+ "Sumar (Spain)": {
+  "file": "images/es-smr.png",
+  "id": "es-smr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Sumar_%28political_party%29",
+  "wikidata": "Q119458764",
+  "commons_file": "Movimiento Sumar logo 2025.svg"
+ },
+ "Republican Left of Catalonia (Spain)": {
+  "file": "images/es-erc.png",
+  "id": "es-erc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Republican_Left_of_Catalonia",
+  "wikidata": "Q150068",
+  "commons_file": "ERC logo 2025.svg"
+ },
+ "Together for Catalonia (Spain)": {
+  "file": "images/es-jxcat.png",
+  "id": "es-jxcat",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Together_for_Catalonia_%282020%29",
+  "wikidata": "Q97155800",
+  "commons_file": "Logo partit Junts per Catalunya.png"
+ },
+ "EH Bildu (Spain)": {
+  "file": "images/es-bildu.png",
+  "id": "es-bildu",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/EH_Bildu",
+  "wikidata": "Q1029761",
+  "commons_file": "Logo de EH Bildu (2023).svg"
+ },
+ "Social Democratic Party (Portugal)": {
+  "file": "images/pt-psd.png",
+  "id": "pt-psd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_%28Portugal%29",
+  "wikidata": "Q595575",
+  "commons_file": "Partido Social Democrata Logo.svg"
+ },
+ "Socialist Party (Portugal)": {
+  "file": "images/pt-ps.png",
+  "id": "pt-ps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Socialist_Party_%28Portugal%29",
+  "wikidata": "Q847263",
+  "commons_file": "PS Logo (Text version).png"
+ },
+ "Chega (Portugal)": {
+  "file": "images/pt-ch.png",
+  "id": "pt-ch",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Chega",
+  "wikidata": "Q63645885",
+  "commons_file": "Logo Chega!.svg"
+ },
+ "Liberal Initiative (Portugal)": {
+  "file": "images/pt-il.png",
+  "id": "pt-il",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Initiative",
+  "wikidata": "Q46122950",
+  "commons_file": "Iniciativa Liberal logo 1.png"
+ },
+ "Portuguese Communist Party (Portugal)": {
+  "file": "images/pt-pcp.png",
+  "id": "pt-pcp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Portuguese_Communist_Party",
+  "wikidata": "Q769829",
+  "commons_file": "Portuguese Communist Party logo.svg"
+ },
+ "Democrats 66 (Netherlands)": {
+  "file": "images/nl-d66.png",
+  "id": "nl-d66",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democrats_66",
+  "wikidata": "Q747910",
+  "commons_file": "D66 logo (2019–present).svg"
+ },
+ "Party for Freedom (Netherlands)": {
+  "file": "images/nl-pvv.png",
+  "id": "nl-pvv",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Party_for_Freedom",
+  "wikidata": "Q332739",
+  "commons_file": "Parti pour la liberte logo November 2024.png"
+ },
+ "GroenLinks–PvdA (Netherlands)": {
+  "file": "images/nl-gl-pvda.png",
+  "id": "nl-gl-pvda",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/GroenLinks%E2%80%93PvdA",
+  "wikidata": "Q110853869",
+  "commons_file": "GroenLinks–PvdA logo.svg"
+ },
+ "People's Party for Freedom and Democracy (Netherlands)": {
+  "file": "images/nl-vvd.png",
+  "id": "nl-vvd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/People%27s_Party_for_Freedom_and_Democracy",
+  "wikidata": "Q239333",
+  "commons_file": "VVD logo (2020–present).svg"
+ },
+ "Christian Democratic Appeal (Netherlands)": {
+  "file": "images/nl-cda.png",
+  "id": "nl-cda",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Christian_Democratic_Appeal",
+  "wikidata": "Q273749",
+  "commons_file": "CDA logo 2021.svg"
+ },
+ "JA21 (Netherlands)": {
+  "file": "images/nl-ja21.png",
+  "id": "nl-ja21",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/JA21",
+  "wikidata": "Q104244010",
+  "commons_file": "JA21 logo.svg"
+ },
+ "New Flemish Alliance (Belgium)": {
+  "file": "images/be-n-va.png",
+  "id": "be-n-va",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Flemish_Alliance",
+  "wikidata": "Q28982",
+  "commons_file": "Logo of the New Flemish Alliance.svg"
+ },
+ "Socialist Party (Belgium)": {
+  "file": "images/be-ps.png",
+  "id": "be-ps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Socialist_Party_%28Belgium%29",
+  "wikidata": "Q645787",
+  "commons_file": "Socialist Party (Belgium) logo.svg"
+ },
+ "Workers' Party of Belgium (Belgium)": {
+  "file": "images/be-ptb-pvda.png",
+  "id": "be-ptb-pvda",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Workers%27_Party_of_Belgium",
+  "wikidata": "Q925616",
+  "commons_file": "PVDAPTB-2022-icon-profile01.svg"
+ },
+ "Swiss People's Party (Switzerland)": {
+  "file": "images/ch-svp.png",
+  "id": "ch-svp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Swiss_People%27s_Party",
+  "wikidata": "Q385258",
+  "commons_file": "SVP UDC Logo.svg"
+ },
+ "Social Democratic Party (Switzerland)": {
+  "file": "images/ch-sp.png",
+  "id": "ch-sp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Switzerland",
+  "wikidata": "Q303745",
+  "commons_file": "Logo der Sozialdemokratischen Partei der Schweiz 2009.svg"
+ },
+ "FDP.The Liberals (Switzerland)": {
+  "file": "images/ch-fdp.png",
+  "id": "ch-fdp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Liberals_%28Switzerland%29",
+  "wikidata": "Q202638",
+  "commons_file": "Logo PLR Les Libéraux-Radicaux fr.svg"
+ },
+ "The Centre (Switzerland)": {
+  "file": "images/ch-mitte.png",
+  "id": "ch-mitte",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Centre_%28political_party%29",
+  "wikidata": "Q100934025",
+  "commons_file": "DieMitte-logo.svg"
+ },
+ "Green Party (Switzerland)": {
+  "file": "images/ch-gps.png",
+  "id": "ch-gps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Green_Party_of_Switzerland",
+  "wikidata": "Q659739",
+  "commons_file": "Green Party of Switzerland logo (with background).png"
+ },
+ "Freedom Party (Austria)": {
+  "file": "images/at-fp.png",
+  "id": "at-fp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
+  "wikidata": "Q131692",
+  "commons_file": "Logo of Freedom Party of Austria.svg"
+ },
+ "Austrian People's Party (Austria)": {
+  "file": "images/at-vp.png",
+  "id": "at-vp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
+  "wikidata": "Q131692",
+  "commons_file": "Logo of Freedom Party of Austria.svg"
+ },
+ "Social Democratic Party (Austria)": {
+  "file": "images/at-sp.png",
+  "id": "at-sp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Austria",
+  "wikidata": "Q179111",
+  "commons_file": "2023 logo of the Social Democratic Party of Austria.svg"
+ },
+ "NEOS (Austria)": {
+  "file": "images/at-neos.png",
+  "id": "at-neos",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/NEOS_%28Austria%29",
+  "wikidata": "Q13564543",
+  "commons_file": "NEOS – Das Neue Österreich und Liberales Forum 2022 logo.svg"
+ },
+ "The Greens (Austria)": {
+  "file": "images/at-gr-ne.png",
+  "id": "at-gr-ne",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Greens_%28Austria%29",
+  "wikidata": "Q193178",
+  "commons_file": "Die Grünen – Die Grüne Alternative.svg"
+ },
+ "Social Democrats (Sweden)": {
+  "file": "images/se-s.png",
+  "id": "se-s",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Swedish_Social_Democratic_Party",
+  "wikidata": "Q105112",
+  "commons_file": "2022 Stockholm City Council election (cropped).svg"
+ },
+ "Moderate Party (Sweden)": {
+  "file": "images/se-m.png",
+  "id": "se-m",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Moderate_Party",
+  "wikidata": "Q110843",
+  "commons_file": "M v1.svg"
+ },
+ "Sweden Democrats (Sweden)": {
+  "file": "images/se-sd.png",
+  "id": "se-sd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Sweden_Democrats",
+  "wikidata": "Q504069",
+  "commons_file": "Sweden Democrats textlogo.svg"
+ },
+ "Left Party (Sweden)": {
+  "file": "images/se-v.png",
+  "id": "se-v",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Left_Party_%28Sweden%29",
+  "wikidata": "Q110837",
+  "commons_file": "Vänsterpartiet logo.svg"
+ },
+ "Centre Party (Sweden)": {
+  "file": "images/se-c.png",
+  "id": "se-c",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Centre_Party_%28Sweden%29",
+  "wikidata": "Q110832",
+  "commons_file": "C v1.svg"
+ },
+ "Christian Democrats (Sweden)": {
+  "file": "images/se-kd.png",
+  "id": "se-kd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Christian_Democrats_%28Sweden%29",
+  "wikidata": "Q213654",
+  "commons_file": "Christian Democrats Sweden logo 2017.svg"
+ },
+ "Liberals (Sweden)": {
+  "file": "images/se-l.png",
+  "id": "se-l",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberals_%28Sweden%29",
+  "wikidata": "Q110857",
+  "commons_file": "L v1.svg"
+ },
+ "Labour Party (Norway)": {
+  "file": "images/no-ap.png",
+  "id": "no-ap",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Labour_Party_%28Norway%29",
+  "wikidata": "Q190219",
+  "commons_file": "Arbeidarpartiet.svg"
+ },
+ "Progress Party (Norway)": {
+  "file": "images/no-frp.png",
+  "id": "no-frp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Progress_Party_%28Norway%29",
+  "wikidata": "Q485665",
+  "commons_file": "Fremskrittspartiet logo.svg"
+ },
+ "Conservative Party (Norway)": {
+  "file": "images/no-h.png",
+  "id": "no-h",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Conservative_Party_%28Norway%29",
+  "wikidata": "Q586364",
+  "commons_file": "Flag of Høyre.png"
+ },
+ "Social Democrats (Denmark)": {
+  "file": "images/dk-s.png",
+  "id": "dk-s",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democrats_%28Denmark%29",
+  "wikidata": "Q212101",
+  "commons_file": "Socialdemokratiet symbol (2014–present).svg"
+ },
+ "Green Left (Denmark)": {
+  "file": "images/dk-sf.png",
+  "id": "dk-sf",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Green_Left_%28Denmark%29",
+  "wikidata": "Q615603",
+  "commons_file": "SF - Socialistiske Folkeparti.svg"
+ },
+ "Venstre (Denmark)": {
+  "file": "images/dk-v.png",
+  "id": "dk-v",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Venstre_%28Denmark%29",
+  "wikidata": "Q217321",
+  "commons_file": "Venstre logo (2019–present).svg"
+ },
+ "Danish People's Party (Denmark)": {
+  "file": "images/dk-df.png",
+  "id": "dk-df",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Danish_People%27s_Party",
+  "wikidata": "Q507170",
+  "commons_file": "Dansk Folkeparti new logo 10 2023 positive.svg"
+ },
+ "National Coalition Party (Finland)": {
+  "file": "images/fi-kok.png",
+  "id": "fi-kok",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Coalition_Party",
+  "wikidata": "Q304191",
+  "commons_file": "Nationale Sammlungspartei (Finnland) logo.svg"
+ },
+ "Finns Party (Finland)": {
+  "file": "images/fi-ps.png",
+  "id": "fi-ps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Finns_Party",
+  "wikidata": "Q634277",
+  "commons_file": "PS vertical logo.png"
+ },
+ "Social Democratic Party (Finland)": {
+  "file": "images/fi-sdp.png",
+  "id": "fi-sdp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Finland",
+  "wikidata": "Q499029",
+  "commons_file": "Sozialdemokratische Partei Finnlands Logo.svg"
+ },
+ "Centre Party (Finland)": {
+  "file": "images/fi-kesk.png",
+  "id": "fi-kesk",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Centre_Party_%28Finland%29",
+  "wikidata": "Q506591",
+  "commons_file": "Keskusta 2026.svg"
+ },
+ "Confederation (Poland)": {
+  "file": "images/pl-kon.png",
+  "id": "pl-kon",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown",
+  "wikidata": "Q80578532",
+  "commons_file": "Confederation of the Polish Crown logo.png"
+ },
+ "The Left (Poland)": {
+  "file": "images/pl-lewica.png",
+  "id": "pl-lewica",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Left_%28Poland%29",
+  "wikidata": "Q66807204",
+  "commons_file": "Lewica 01.svg"
+ },
+ "Third Way (PSL / Poland 2050) (Poland)": {
+  "file": "images/pl-td.png",
+  "id": "pl-td",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Third_Way_%28Poland%29",
+  "wikidata": "Q118905408",
+  "commons_file": "Trzecia Droga logo.png"
+ },
+ "ANO 2011 (Czechia)": {
+  "file": "images/cz-ano.png",
+  "id": "cz-ano",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/ANO_2011",
+  "wikidata": "Q10728124",
+  "commons_file": "ANO Logo.svg"
+ },
+ "Civic Democratic Party (Czechia)": {
+  "file": "images/cz-ods.png",
+  "id": "cz-ods",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Civic_Democratic_Party",
+  "wikidata": "Q828099",
+  "commons_file": "Logo of ODS inverse version.svg"
+ },
+ "Freedom and Direct Democracy (Czechia)": {
+  "file": "images/cz-spd.png",
+  "id": "cz-spd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Freedom_and_Direct_Democracy",
+  "wikidata": "Q20058756",
+  "commons_file": "SPD Czechia logo (2026).svg"
+ },
+ "Mayors and Independents (Czechia)": {
+  "file": "images/cz-stan.png",
+  "id": "cz-stan",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Mayors_and_Independents",
+  "wikidata": "Q1586610",
+  "commons_file": "Logo STAROSTOVÉ.svg"
+ },
+ "Czech Pirate Party (Czechia)": {
+  "file": "images/cz-pir-ti.png",
+  "id": "cz-pir-ti",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Czech_Pirate_Party",
+  "wikidata": "Q341085",
+  "commons_file": "Czech Pirate Party logo 2017.svg"
+ },
+ "Tisza (Hungary)": {
+  "file": "images/hu-tisza.png",
+  "id": "hu-tisza",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Tisza_Party",
+  "wikidata": "Q125418097",
+  "commons_file": "Tisza Logo, 2026.svg"
+ },
+ "Our Homeland (Hungary)": {
+  "file": "images/hu-mh.png",
+  "id": "hu-mh",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Our_Homeland_Movement",
+  "wikidata": "Q55443054",
+  "commons_file": "Logo of Mi Hazánk (wordmark).svg"
+ },
+ "Social Democratic Party (Romania)": {
+  "file": "images/ro-psd.png",
+  "id": "ro-psd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_%28Romania%29",
+  "wikidata": "Q752435",
+  "commons_file": "Flag of the Social Democratic Party (Romania) (cropped).svg"
+ },
+ "Alliance for the Union of Romanians (Romania)": {
+  "file": "images/ro-aur.png",
+  "id": "ro-aur",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Alliance_for_the_Union_of_Romanians",
+  "wikidata": "Q97193048",
+  "commons_file": "Logo of the Alliance for the Union of Romanians.svg"
+ },
+ "National Liberal Party (Romania)": {
+  "file": "images/ro-pnl.png",
+  "id": "ro-pnl",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Liberal_Party_%28Romania%29",
+  "wikidata": "Q686228",
+  "commons_file": "Partidul Național Liberal (PNL) logo.svg"
+ },
+ "Save Romania Union (Romania)": {
+  "file": "images/ro-usr.png",
+  "id": "ro-usr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Save_Romania_Union",
+  "wikidata": "Q27108508",
+  "commons_file": "Logo USR 2022 (1).svg"
+ },
+ "New Democracy (Greece)": {
+  "file": "images/gr-nd.png",
+  "id": "gr-nd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Democracy_%28Greece%29",
+  "wikidata": "Q223153",
+  "commons_file": "New Democracy Logo 2018.svg"
+ },
+ "PASOK (Greece)": {
+  "file": "images/gr-pasok.png",
+  "id": "gr-pasok",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/PASOK",
+  "wikidata": "Q203934",
+  "commons_file": "Panellinio Sosialistiko Kinima Logo.svg"
+ },
+ "Syriza (Greece)": {
+  "file": "images/gr-syriza.png",
+  "id": "gr-syriza",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Syriza",
+  "wikidata": "Q222897",
+  "commons_file": "SYRIZA logo 2020.svg"
+ },
+ "Communist Party of Greece (Greece)": {
+  "file": "images/gr-kke.png",
+  "id": "gr-kke",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Party_%28Greece%29",
+  "wikidata": "Q937927",
+  "commons_file": "Liberal Party (Greece) emblem 1910.svg"
+ },
+ "Servant of the People (Ukraine)": {
+  "file": "images/ua-sn.png",
+  "id": "ua-sn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Servant_of_the_People",
+  "wikidata": "Q52292915",
+  "commons_file": "Servant of the People Party Logo.svg"
+ },
+ "European Solidarity (Ukraine)": {
+  "file": "images/ua-yes.png",
+  "id": "ua-yes",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/European_Solidarity",
+  "wikidata": "Q4349891",
+  "commons_file": "European Solidarity 2021.svg"
+ },
+ "United Russia (Russia)": {
+  "file": "images/ru-er.png",
+  "id": "ru-er",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/United_Russia",
+  "wikidata": "Q151469",
+  "commons_file": "ЕдРо (лог).svg"
+ },
+ "Communist Party of the Russian Federation (Russia)": {
+  "file": "images/ru-kprf.png",
+  "id": "ru-kprf",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_the_Soviet_Union",
+  "wikidata": "Q79854",
+  "commons_file": "КПСС.svg"
+ },
+ "Liberal Democratic Party of Russia (Russia)": {
+  "file": "images/ru-ldpr.png",
+  "id": "ru-ldpr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Russian_Social_Democratic_Labour_Party",
+  "wikidata": "Q204911",
+  "commons_file": "Socialist red flag.svg"
+ },
+ "A Just Russia – For Truth (Russia)": {
+  "file": "images/ru-srzp.png",
+  "id": "ru-srzp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/A_Just_Russia",
+  "wikidata": "Q210692",
+  "commons_file": "A Just Russia.svg"
+ },
+ "New People (Russia)": {
+  "file": "images/ru-nl.png",
+  "id": "ru-nl",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_People_%28Russia%29",
+  "wikidata": "Q98842815",
+  "commons_file": "Logo of the New People (political party).svg"
+ },
+ "Serbian Progressive Party (Serbia)": {
+  "file": "images/rs-sns.png",
+  "id": "rs-sns",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Serbian_Progressive_Party",
+  "wikidata": "Q253586",
+  "commons_file": "Serbian Progressive Party logo.svg"
+ },
+ "Socialist Party of Serbia (Serbia)": {
+  "file": "images/rs-sps.png",
+  "id": "rs-sps",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Serbian_Progressive_Party",
+  "wikidata": "Q253586",
+  "commons_file": "Serbian Progressive Party logo.svg"
+ },
+ "Republican People's Party (Turkey)": {
+  "file": "images/tr-chp.png",
+  "id": "tr-chp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Republican_People%27s_Party",
+  "wikidata": "Q19079",
+  "commons_file": "CHP logo (2024, vertical red).svg"
+ },
+ "Nationalist Movement Party (Turkey)": {
+  "file": "images/tr-mhp.png",
+  "id": "tr-mhp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Nationalist_Movement_Party",
+  "wikidata": "Q251077",
+  "commons_file": "Milliyetçi Hareket Partisi Logo.svg"
+ },
+ "Peoples' Equality and Democracy Party (Turkey)": {
+  "file": "images/tr-dem.png",
+  "id": "tr-dem",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Peoples%27_Equality_and_Democracy_Party",
+  "wikidata": "Q725173",
+  "commons_file": "DEM PARTİ LOGOSU.png"
+ },
+ "Good Party (Turkey)": {
+  "file": "images/tr-i-yi.png",
+  "id": "tr-i-yi",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Good_Party",
+  "wikidata": "Q42313794",
+  "commons_file": "Logo of Good Party.svg"
+ },
+ "Civic Solidarity Party (Azerbaijan)": {
+  "file": "images/az-vhp.png",
+  "id": "az-vhp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Civic_Solidarity_Party",
+  "wikidata": "Q1021186",
+  "commons_file": "Emblem of Civic Solidarity Party.svg"
+ },
+ "Musavat (opposition) (Azerbaijan)": {
+  "file": "images/az-mp.png",
+  "id": "az-mp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Musavat",
+  "wikidata": "Q740271",
+  "commons_file": "Logo of Müsavat Party.svg"
+ },
+ "Popular Front Party (opposition) (Azerbaijan)": {
+  "file": "images/az-axcp.png",
+  "id": "az-axcp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Azerbaijani_Popular_Front_Party",
+  "wikidata": "Q1751089",
+  "commons_file": "Emblem of Azerbaijani Popular Front Party.svg"
+ },
+ "Georgian Dream (Georgia)": {
+  "file": "images/ge-gd.png",
+  "id": "ge-gd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Georgian_Dream",
+  "wikidata": "Q46516",
+  "commons_file": "Logo of the Georgian Dream.svg"
+ },
+ "United National Movement (Georgia)": {
+  "file": "images/ge-unm.png",
+  "id": "ge-unm",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/United_National_Movement",
+  "wikidata": "Q1057495",
+  "commons_file": "UNM logo.svg"
+ },
+ "Civil Contract (Armenia)": {
+  "file": "images/am-kp.png",
+  "id": "am-kp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Civil_Contract_%28Armenia%29",
+  "wikidata": "Q17305307",
+  "commons_file": "Civil Contract (Armenia) logo.png"
+ },
+ "Armenia Alliance (Armenia)": {
+  "file": "images/am-hd.png",
+  "id": "am-hd",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Armenia_Alliance",
+  "wikidata": "Q106833126",
+  "commons_file": "Armenia Alliance logo.svg"
+ },
+ "Likud (Israel)": {
+  "file": "images/il-lik.png",
+  "id": "il-lik",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Likud",
+  "wikidata": "Q187009",
+  "commons_file": "Likud Logo.svg"
+ },
+ "Yashar (Israel)": {
+  "file": "images/il-ysr.png",
+  "id": "il-ysr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Yashar_%28political_party%29",
+  "wikidata": "Q136306684",
+  "commons_file": "Yashar party logo.png"
+ },
+ "Yesh Atid (Israel)": {
+  "file": "images/il-ya.png",
+  "id": "il-ya",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Yesh_Atid",
+  "wikidata": "Q622716",
+  "commons_file": "YeshAtidLogo.svg"
+ },
+ "Religious Zionist Party (Israel)": {
+  "file": "images/il-rzp.png",
+  "id": "il-rzp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Religious_Zionist_Party",
+  "wikidata": "Q2665610",
+  "commons_file": "Parti sioniste religieux logo 2022.png"
+ },
+ "Otzma Yehudit (Israel)": {
+  "file": "images/il-oy.png",
+  "id": "il-oy",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Otzma_Yehudit",
+  "wikidata": "Q46559",
+  "commons_file": "Otzma Yehudit 2021 logo.svg"
+ },
+ "Shas (Israel)": {
+  "file": "images/il-shas.png",
+  "id": "il-shas",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Shas",
+  "wikidata": "Q904635",
+  "commons_file": "Shas logo.png"
+ },
+ "United Torah Judaism (Israel)": {
+  "file": "images/il-utj.png",
+  "id": "il-utj",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/United_Torah_Judaism",
+  "wikidata": "Q1466053",
+  "commons_file": "United_Torah_Judaism_Logo_2019.svg"
+ },
+ "Ra'am (United Arab List) (Israel)": {
+  "file": "images/il-raam.png",
+  "id": "il-raam",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Ra%27am",
+  "wikidata": "Q249078",
+  "commons_file": "Raam logo 2021.svg"
+ },
+ "Hadash–Ta'al (Israel)": {
+  "file": "images/il-hdsh.png",
+  "id": "il-hdsh",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Hadash%E2%80%93Ta%27al",
+  "wikidata": "Q12407298",
+  "commons_file": "Logo Hadash Ta'al.png"
+ },
+ "The Democrats (Israel)": {
+  "file": "images/il-dems.png",
+  "id": "il-dems",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/The_Democrats_%28Israel%29",
+  "wikidata": "Q126948059",
+  "commons_file": "The Democrats led by Yair Golan.svg"
+ },
+ "Bharatiya Janata Party (India)": {
+  "file": "images/in-bjp.png",
+  "id": "in-bjp",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Bharatiya_Janata_Party_%E2%80%93_Karnataka",
+  "wikidata": "Q85746854",
+  "commons_file": "Logo_of_the_Bharatiya_Janata_Party.svg"
+ },
+ "Indian National Congress (India)": {
+  "file": "images/in-inc.png",
+  "id": "in-inc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Indian_National_Congress",
+  "wikidata": "Q10225",
+  "commons_file": "Indian National Congress hand logo.svg"
+ },
+ "All India Trinamool Congress (India)": {
+  "file": "images/in-aitc.jpg",
+  "id": "in-aitc",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Mamata_All_India_Trinamool_Congress",
+  "wikidata": "Q141496933",
+  "commons_file": "Mamata_All_India_Trinamool_Congress_New_Logo.jpg"
+ },
+ "Dravida Munnetra Kazhagam (India)": {
+  "file": "images/in-dmk.png",
+  "id": "in-dmk",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Marumalarchi_Dravida_Munnetra_Kazhagam",
+  "wikidata": "Q195119",
+  "commons_file": "MDMK.svg"
+ },
+ "Communist Party of India (Marxist) (India)": {
+  "file": "images/in-cpi-m.png",
+  "id": "in-cpi-m",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_India_%28Marxist%E2%80%93Leninist%29_Liberation",
+  "wikidata": "Q1452292",
+  "commons_file": "Flag Logo of CPIML.png"
+ },
+ "Pakistan Muslim League (N) (Pakistan)": {
+  "file": "images/pk-pml-n.png",
+  "id": "pk-pml-n",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Quaid",
+  "wikidata": "Q864345",
+  "commons_file": "PML-Q-flag.png"
+ },
+ "Pakistan Tehreek-e-Insaf (Pakistan)": {
+  "file": "images/pk-pti.jpg",
+  "id": "pk-pti",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Pakistan_Tehreek-e-Insaf_%E2%80%93_Parliamentarians",
+  "wikidata": "Q120755622",
+  "commons_file": "Pakistan_Tehreek-e-Insaf_Parlimentarians_Flag.jpg"
+ },
+ "Pakistan Peoples Party (Pakistan)": {
+  "file": "images/pk-ppp.png",
+  "id": "pk-ppp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Pakistan_People%27s_Party",
+  "wikidata": "Q186591",
+  "commons_file": "Flag of Pakistan People's Party.svg"
+ },
+ "Bangladesh Nationalist Party (Bangladesh)": {
+  "file": "images/bd-bnp.png",
+  "id": "bd-bnp",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Bangladesh",
+  "wikidata": "Q2177973",
+  "commons_file": "South_Asian_Communist_Symbol.svg"
+ },
+ "Jamaat-e-Islami (Bangladesh)": {
+  "file": "images/bd-ji.png",
+  "id": "bd-ji",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Bangladesh_Jamaat-e-Islami",
+  "wikidata": "Q2475664",
+  "commons_file": "Bangladesh_Jamaat-e-Islami_Emblem.svg"
+ },
+ "National Citizen Party (Bangladesh)": {
+  "file": "images/bd-ncp.png",
+  "id": "bd-ncp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Citizen_Party",
+  "wikidata": "Q132406145",
+  "commons_file": "জাতীয় নাগরিক পার্টির লোগো.svg"
+ },
+ "Liberal Democratic Party (Japan)": {
+  "file": "images/jp-ldp.png",
+  "id": "jp-ldp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_%28Japan%29",
+  "wikidata": "Q232595",
+  "commons_file": "自民党Logo.svg"
+ },
+ "Constitutional Democratic Party (Japan)": {
+  "file": "images/jp-cdp.png",
+  "id": "jp-cdp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Constitutional_Democratic_Party_of_Japan",
+  "wikidata": "Q99233271",
+  "commons_file": "新・立憲民主党 ロゴ.svg"
+ },
+ "Japan Innovation Party (Japan)": {
+  "file": "images/jp-ishin.png",
+  "id": "jp-ishin",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Japan_Innovation_Party",
+  "wikidata": "Q21499745",
+  "commons_file": "Japan Innovation Party.svg"
+ },
+ "Komeito (Japan)": {
+  "file": "images/jp-kmt.png",
+  "id": "jp-kmt",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Komeito",
+  "wikidata": "Q1061354",
+  "commons_file": "Logo of Komeito.svg"
+ },
+ "Democratic Party for the People (Japan)": {
+  "file": "images/jp-dpfp.png",
+  "id": "jp-dpfp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_For_the_People",
+  "wikidata": "Q99527550",
+  "commons_file": "Logo of Democratic Party For the People.svg"
+ },
+ "Sanseitō (Japan)": {
+  "file": "images/jp-san.png",
+  "id": "jp-san",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Sanseit%C5%8D",
+  "wikidata": "Q113009668",
+  "commons_file": "Sanseito Logo (2025).svg"
+ },
+ "Japanese Communist Party (Japan)": {
+  "file": "images/jp-jcp.png",
+  "id": "jp-jcp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Japanese_Communist_Party",
+  "wikidata": "Q641600",
+  "commons_file": "Japanese Communist Party logo.svg"
+ },
+ "Democratic Party of Korea (South Korea)": {
+  "file": "images/kr-dpk.png",
+  "id": "kr-dpk",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Workers%27_Party_of_Korea",
+  "wikidata": "Q49623",
+  "commons_file": "WPK symbol.svg"
+ },
+ "People Power Party (South Korea)": {
+  "file": "images/kr-ppp.png",
+  "id": "kr-ppp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/People_Power_Party",
+  "wikidata": "Q85412437",
+  "commons_file": "Logo of People Power Party of Korea.svg"
+ },
+ "Rebuilding Korea Party (South Korea)": {
+  "file": "images/kr-rkp.png",
+  "id": "kr-rkp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_of_Korea",
+  "wikidata": "Q15978686",
+  "commons_file": "2024 Logo of the Democratic Party of Korea.svg"
+ },
+ "Democratic Progressive Party (Taiwan)": {
+  "file": "images/tw-dpp.png",
+  "id": "tw-dpp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Progressive_Party",
+  "wikidata": "Q903822",
+  "commons_file": "Green Taiwan with White Cross (cropped).svg"
+ },
+ "Kuomintang (Taiwan)": {
+  "file": "images/tw-kmt.png",
+  "id": "tw-kmt",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Kuomintang",
+  "wikidata": "Q31113",
+  "commons_file": "Emblem of the Kuomintang.svg"
+ },
+ "Taiwan People's Party (Taiwan)": {
+  "file": "images/tw-tpp.png",
+  "id": "tw-tpp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Taiwan_People%27s_Party",
+  "wikidata": "Q66029902",
+  "commons_file": "Emblem of Taiwan People's Party 2019.svg"
+ },
+ "Gerindra (Indonesia)": {
+  "file": "images/id-ger.jpg",
+  "id": "id-ger",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Gerindra_Party",
+  "wikidata": "Q4261459",
+  "commons_file": "Partai Gerindra logo.jpg"
+ },
+ "Indonesian Democratic Party of Struggle (Indonesia)": {
+  "file": "images/id-pdi-p.jpg",
+  "id": "id-pdi-p",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Indonesian_Democratic_Party_of_Struggle",
+  "wikidata": "Q1186306",
+  "commons_file": "COLLECTIE TROPENMUSEUM Vlag van de Partai Demokrasi Indonesia Perjuangan TMnr 6195-1.jpg"
+ },
+ "Golkar (Indonesia)": {
+  "file": "images/id-golkar.png",
+  "id": "id-golkar",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Golkar",
+  "wikidata": "Q1536552",
+  "commons_file": "Logo Golkar.svg"
+ },
+ "Prosperous Justice Party (Indonesia)": {
+  "file": "images/id-pks.png",
+  "id": "id-pks",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Prosperous_Justice_Party",
+  "wikidata": "Q1511101",
+  "commons_file": "PKS logo 2020.svg"
+ },
+ "PDP (Duterte) (Philippines)": {
+  "file": "images/ph-pdp.png",
+  "id": "ph-pdp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/PDP%E2%80%93Laban",
+  "wikidata": "Q7140531",
+  "commons_file": "PDP-Laban logo.svg"
+ },
+ "Pakatan Harapan (Malaysia)": {
+  "file": "images/my-ph.png",
+  "id": "my-ph",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Pakatan_Harapan",
+  "wikidata": "Q21004257",
+  "commons_file": "Pakatan Harapan Logo.svg"
+ },
+ "Perikatan Nasional / PAS (Malaysia)": {
+  "file": "images/my-pn.png",
+  "id": "my-pn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Perikatan_Nasional",
+  "wikidata": "Q86890510",
+  "commons_file": "Logo Perikatan Nasional.svg"
+ },
+ "Barisan Nasional (UMNO) (Malaysia)": {
+  "file": "images/my-bn.png",
+  "id": "my-bn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/UMNO",
+  "wikidata": "Q1668154",
+  "commons_file": "UMNO logo.svg"
+ },
+ "People's Action Party (Singapore)": {
+  "file": "images/sg-pap.png",
+  "id": "sg-pap",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/People%27s_Action_Party",
+  "wikidata": "Q371395",
+  "commons_file": "PAP logo variation.svg"
+ },
+ "Workers' Party (Singapore)": {
+  "file": "images/sg-wp.png",
+  "id": "sg-wp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Workers%27_Party_%28Singapore%29",
+  "wikidata": "Q2299911",
+  "commons_file": "WP logo variation.svg"
+ },
+ "People's Party (Thailand)": {
+  "file": "images/th-pple.png",
+  "id": "th-pple",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/People%27s_Party_%28Thailand%29",
+  "wikidata": "Q128605255",
+  "commons_file": "People's Party Logo (Thailand, 2024).svg"
+ },
+ "Bhumjaithai Party (Thailand)": {
+  "file": "images/th-bjt.png",
+  "id": "th-bjt",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Bhumjaithai_Party",
+  "wikidata": "Q855111",
+  "commons_file": "Logo_of_the_Bhumjaithai_Party.svg"
+ },
+ "Pheu Thai (Thailand)": {
+  "file": "images/th-pt.png",
+  "id": "th-pt",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Pheu_Thai_Party",
+  "wikidata": "Q1142913",
+  "commons_file": "Pheu Thai Party Logo (2020).svg"
+ },
+ "Communist Party of Vietnam (Vietnam)": {
+  "file": "images/vn-cpv.png",
+  "id": "vn-cpv",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_USA",
+  "wikidata": "Q308714",
+  "commons_file": "Communist Party USA (Alternate Logo).png"
+ },
+ "Communist Party of China (China)": {
+  "file": "images/cn-cpc.png",
+  "id": "cn-cpc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Politburo_of_the_Chinese_Communist_Party",
+  "wikidata": "Q1076970",
+  "commons_file": "Danghui.svg"
+ },
+ "Amanat (Kazakhstan)": {
+  "file": "images/kz-amanat.png",
+  "id": "kz-amanat",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Amanat_%28political_party%29",
+  "wikidata": "Q111077075",
+  "commons_file": "Logo of the Amanat political party.svg"
+ },
+ "Australian Labor Party (Australia)": {
+  "file": "images/au-alp.png",
+  "id": "au-alp",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia",
+  "wikidata": "Q241149",
+  "commons_file": "Liberal Party of Australia Logo 2015.png"
+ },
+ "Liberal Party of Australia (Australia)": {
+  "file": "images/au-lpa.png",
+  "id": "au-lpa",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Australian_Labor_Party",
+  "wikidata": "Q216082",
+  "commons_file": "Australian Labor Party Logo 2015.svg"
+ },
+ "Australian Greens (Australia)": {
+  "file": "images/au-grn.png",
+  "id": "au-grn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Australian_Greens",
+  "wikidata": "Q781486",
+  "commons_file": "AustralianGreensLogo official.svg"
+ },
+ "National Party (Australia)": {
+  "file": "images/au-nat.png",
+  "id": "au-nat",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Party_of_Australia",
+  "wikidata": "Q946040",
+  "commons_file": "The National Party of Australia Logo.svg"
+ },
+ "One Nation (Australia)": {
+  "file": "images/au-on.png",
+  "id": "au-on",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/One_Nation",
+  "wikidata": "Q1585274",
+  "commons_file": "One Nation logo.png"
+ },
+ "National Party (New Zealand)": {
+  "file": "images/nz-nat.png",
+  "id": "nz-nat",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Zealand_National_Party",
+  "wikidata": "Q204716",
+  "commons_file": "New Zealand National Party logo (2017–present).svg"
+ },
+ "Labour Party (New Zealand)": {
+  "file": "images/nz-lab.png",
+  "id": "nz-lab",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Zealand_Labour_Party",
+  "wikidata": "Q1048192",
+  "commons_file": "Labour Party NZ logo.png"
+ },
+ "ACT New Zealand (New Zealand)": {
+  "file": "images/nz-act.png",
+  "id": "nz-act",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/New_Zealand_Labour_Party",
+  "wikidata": "Q1048192",
+  "commons_file": "Labour Party NZ logo.png"
+ },
+ "Green Party (New Zealand)": {
+  "file": "images/nz-grn.png",
+  "id": "nz-grn",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Green_Party_of_Aotearoa_New_Zealand",
+  "wikidata": "Q1327761",
+  "commons_file": "Green Party of Aotearoa New Zealand logo.svg"
+ },
+ "New Zealand First (New Zealand)": {
+  "file": "images/nz-nzf.png",
+  "id": "nz-nzf",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Green_Party_of_Aotearoa_New_Zealand",
+  "wikidata": "Q1327761",
+  "commons_file": "Green Party of Aotearoa New Zealand logo.svg"
+ },
+ "The Opportunity Party (New Zealand)": {
+  "file": "images/nz-top.png",
+  "id": "nz-top",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Opportunity_Party_%28New_Zealand%29",
+  "wikidata": "Q28181034",
+  "commons_file": "The Opportunity Party logo 2025.svg"
+ },
+ "African National Congress (South Africa)": {
+  "file": "images/za-anc.jpg",
+  "id": "za-anc",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/African_National_Congress",
+  "wikidata": "Q83162",
+  "commons_file": "ANC Logo.jpg"
+ },
+ "Democratic Alliance (South Africa)": {
+  "file": "images/za-da.png",
+  "id": "za-da",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28South_Africa%29",
+  "wikidata": "Q780158",
+  "commons_file": "Democratic Party South Africa logo.svg"
+ },
+ "Economic Freedom Fighters (South Africa)": {
+  "file": "images/za-eff.jpg",
+  "id": "za-eff",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Economic_Freedom_Fighters",
+  "wikidata": "Q15613585",
+  "commons_file": "EFF Flag HQ.jpg"
+ },
+ "Inkatha Freedom Party (South Africa)": {
+  "file": "images/za-ifp.png",
+  "id": "za-ifp",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Inkatha_Freedom_Party",
+  "wikidata": "Q654444",
+  "commons_file": "Flag_of_the_Inkatha_Freedom_Party.svg"
+ },
+ "National Rally of Independents (Morocco)": {
+  "file": "images/ma-rni.png",
+  "id": "ma-rni",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Rally_of_Independents",
+  "wikidata": "Q1630297",
+  "commons_file": "التجمع الوطني للأحرار.png"
+ },
+ "Party of Justice and Development (Morocco)": {
+  "file": "images/ma-pjd.jpg",
+  "id": "ma-pjd",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Justice_and_Development_Party_%28Morocco%29",
+  "wikidata": "Q1255232",
+  "commons_file": "Logo_PJD_Maroc.jpg"
+ },
+ "Authenticity and Modernity Party (Morocco)": {
+  "file": "images/ma-pam.png",
+  "id": "ma-pam",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Authenticity_and_Modernity_Party",
+  "wikidata": "Q784586",
+  "commons_file": "Pamlogo.png"
+ },
+ "Communist Party of the Soviet Union (1924–53) (Soviet Union)": {
+  "file": "images/su-cpsu.png",
+  "id": "su-cpsu",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Ukraine_%28Soviet_Union%29",
+  "wikidata": "Q2263934",
+  "commons_file": "Emblem_of_the_Ukrainian_Soviet_Socialist_Republic_(1949–1991),_Emblem_of_Ukraine_(1991–1992).svg"
+ },
+ "NSDAP (1920–45) (Germany)": {
+  "file": "images/de-nsdap.png",
+  "id": "de-nsdap",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/German_National_People%27s_Party",
+  "wikidata": "Q158227",
+  "commons_file": "DNVP logo (basic).svg"
+ },
+ "National Fascist Party (1921–43) (Italy)": {
+  "file": "images/it-pnf.png",
+  "id": "it-pnf",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/National_Fascist_Party",
+  "wikidata": "Q139596",
+  "commons_file": "National Fascist Party logo.svg"
+ },
+ "SPD under the Erfurt Programme (1891–1914) (Germany)": {
+  "file": "images/de-spd-1891.png",
+  "id": "de-spd-1891",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Germany",
+  "wikidata": "Q49768",
+  "commons_file": "SPD-Logo 2022 (rot).svg"
+ },
+ "Labour Party (1945–51) (United Kingdom)": {
+  "file": "images/gb-lab-1945.png",
+  "id": "gb-lab-1945",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Labour_Party_%28UK%29",
+  "wikidata": "Q9630",
+  "commons_file": "Labour Party Wordmark.svg"
+ },
+ "Kuomintang (1928–49) (China)": {
+  "file": "images/cn-kmt-1928.png",
+  "id": "cn-kmt-1928",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Kuomintang",
+  "wikidata": "Q31113",
+  "commons_file": "Emblem of the Kuomintang.svg"
+ },
+ "Indian National Congress under Nehru (1947–64) (India)": {
+  "file": "images/in-inc-1947.png",
+  "id": "in-inc-1947",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Indian_National_Congress",
+  "wikidata": "Q10225",
+  "commons_file": "Indian National Congress hand logo.svg"
+ },
+ "Ba'ath Party (Iraq, 1968–2003) (Iraq)": {
+  "file": "images/iq-baath.jpg",
+  "id": "iq-baath",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Ba%27ath_Party_%28Iraqi-dominated_faction%29",
+  "wikidata": "Q14150312",
+  "commons_file": "Baath Eagle Arabia.jpg"
+ },
+ "Institutional Revolutionary Party (1946–2000) (Mexico)": {
+  "file": "images/mx-pri-1946.png",
+  "id": "mx-pri-1946",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party",
+  "wikidata": "Q682969",
+  "commons_file": "PRI logo (Mexico).svg"
+ },
+ "African National Congress (Freedom Charter, 1955–94) (South Africa)": {
+  "file": "images/za-anc-1955.jpg",
+  "id": "za-anc-1955",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/African_National_Congress",
+  "wikidata": "Q83162",
+  "commons_file": "ANC Logo.jpg"
+ },
+ "Republican People's Party (Kemalist, 1923–50) (Turkey)": {
+  "file": "images/tr-chp-1923.png",
+  "id": "tr-chp-1923",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Republican_People%27s_Party",
+  "wikidata": "Q19079",
+  "commons_file": "CHP logo (2024, vertical red).svg"
+ },
+ "Musavat (Azerbaijan Democratic Republic, 1918–20) (Azerbaijan)": {
+  "file": "images/az-mus-1918.png",
+  "id": "az-mus-1918",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Musavat",
+  "wikidata": "Q740271",
+  "commons_file": "Logo of Müsavat Party.svg"
+ },
+ "Tudeh Party (1941–83) (Iran)": {
+  "file": "images/ir-tudeh.png",
+  "id": "ir-tudeh",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Chinese_Communist_Party",
+  "wikidata": "Q17427",
+  "commons_file": "Danghui.svg"
+ },
+ "Sandinista National Liberation Front (1979–90) (Nicaragua)": {
+  "file": "images/ni-fsln-79.png",
+  "id": "ni-fsln-79",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/Sandinista_National_Liberation_Front",
+  "wikidata": "Q27389",
+  "commons_file": "Flag_of_the_FSLN.svg"
+ },
+ "FET y de las JONS (Franco's party, 1937–77) (Spain)": {
+  "file": "images/es-fet.png",
+  "id": "es-fet",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/FET_y_de_las_JONS",
+  "wikidata": "Q1249339",
+  "commons_file": "Yoke and Arrows.svg"
+ },
+ "Democratic-Republican Party (1792–1825) (United States)": {
+  "file": "images/us-dr.png",
+  "id": "us-dr",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Democratic-Republican_Party",
+  "wikidata": "Q42186",
+  "commons_file": "Tricolour Cockade.svg"
+ },
+ "Socialist Unity Party of Germany (1946–89) (East Germany)": {
+  "file": "images/dd-sed.png",
+  "id": "dd-sed",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Germany",
+  "wikidata": "Q49768",
+  "commons_file": "SPD-Logo 2022 (rot).svg"
+ },
+ "Peronist Party (1946–55) (Argentina)": {
+  "file": "images/ar-pp-1946.png",
+  "id": "ar-pp-1946",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Justicialist_Party",
+  "wikidata": "Q1053668",
+  "commons_file": "PJ-logo.png"
+ },
+ "Communist Party of Indonesia (1945–65) (Indonesia)": {
+  "file": "images/id-pki.png",
+  "id": "id-pki",
+  "source": "wikipedia main image",
+  "page": "https://en.wikipedia.org/wiki/List_of_political_parties_in_Indonesia",
+  "wikidata": "Q5255884",
+  "commons_file": "National_emblem_of_Indonesia_Garuda_Pancasila.svg"
+ },
+ "Committee of Union and Progress (Young Turks, 1889–1918) (Ottoman Empire)": {
+  "file": "images/ot-cup.jpg",
+  "id": "ot-cup",
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Committee_of_Union_and_Progress",
+  "wikidata": "Q1559352",
+  "commons_file": "İttihat ve Terakki amblemi.jpg"
+ }
+}
