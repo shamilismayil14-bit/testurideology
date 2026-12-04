@@ -8,3 +8,9 @@ Put images here and they appear automatically on the next deploy (no code change
   The id is the last part of the party's page address: /parties/**gb-lab**.
 
 Square images work best (at least 200 x 200). Only add pictures you are allowed to use.
+
+## Quick way: one zip file
+
+Zip your folder of portraits and name the zip `figures.zip` (logos: `parties.zip`).
+Upload that ONE file into `src/photos/` on GitHub. The site unzips it when it rebuilds and makes big images smaller.
+A file on GitHub's website can be at most 25 MB; if your zip is bigger, split it into `figures1.zip`, `figures2.zip`, …

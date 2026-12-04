@@ -24,6 +24,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Unpack uploaded picture zips (src/photos/figures*.zip, parties*.zip) and shrink big images
+        run: |
+          shopt -s nullglob nocaseglob
+          for z in src/photos/figures*.zip; do mkdir -p src/photos/figures; unzip -o -j -q "$z" -d src/photos/figures; done
+          for z in src/photos/parties*.zip; do mkdir -p src/photos/parties; unzip -o -j -q "$z" -d src/photos/parties; done
+          rm -f src/photos/*/_LIST* src/photos/*/.DS_Store
+          # lower-case extensions so .JPG/.PNG are picked up
+          for f in src/photos/*/*; do n="${f%.*}.$(echo "${f##*.}" | tr 'A-Z' 'a-z')"; [ "$f" != "$n" ] && mv "$f" "$n"; done
+          if command -v mogrify >/dev/null; then
+            for f in src/photos/figures/*.jpg src/photos/figures/*.jpeg src/photos/figures/*.png src/photos/figures/*.webp src/photos/parties/*.jpg src/photos/parties/*.jpeg src/photos/parties/*.png src/photos/parties/*.webp; do mogrify -resize '400x400>' "$f"; done
+          fi
+          ls src/photos/figures 2>/dev/null | wc -l; ls src/photos/parties 2>/dev/null | wc -l
       - run: npm test
       - run: npm run build
         env:
