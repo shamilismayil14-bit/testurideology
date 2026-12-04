@@ -58,3 +58,15 @@ export const store = {
     }
   },
 }
+
+/** A result kept so the other test can compare with it. It only counts for 12 hours, so an old result never colours a new test. */
+const LINK_HOURS = 12
+export const linked = {
+  get<T>(k: string): T | null {
+    const v = store.get<{ v: T; at: number }>(k)
+    if (!v || typeof v !== 'object' || !('at' in v)) return null
+    return Date.now() - v.at < LINK_HOURS * 3600e3 ? v.v : null
+  },
+  set(k: string, v: unknown) { store.set(k, { v, at: Date.now() }) },
+  clearAll() { store.del('tui.lastSorter'); store.del('tui.lastAxes') },
+}

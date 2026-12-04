@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { replay, SKIP } from '../lib/flow'
-import { store } from '../lib/codec'
+import { linked, store } from '../lib/codec'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
-import { Help } from '../components/ui'
+import { Help, ResumePrompt } from '../components/ui'
 
 const KEY = 'tui.sorter'
 
 export default function IdeologyTest() {
   const [choices, setChoices] = useState<number[]>(() => store.get<number[]>(KEY) ?? [])
+  // unfinished progress from an earlier visit: ask before carrying on
+  const [asking, setAsking] = useState(() => (store.get<number[]>(KEY) ?? []).length > 0)
   const state = useMemo(() => replay(choices), [choices])
   const nav = useNavigate()
 
@@ -18,7 +20,7 @@ export default function IdeologyTest() {
     store.del(KEY)
     const q = new URLSearchParams({ i: state.ideologyId })
     if (state.modifiers.length) q.set('mods', state.modifiers.join('|'))
-    nav(`/result/ideology?${q}`, { replace: true })
+    nav(`/result/ideology?${q}`, { replace: true, state: { fromTest: true } })
   }, [state, nav])
 
   const choose = (i: number) => setChoices((c) => [...c, i])
@@ -26,15 +28,21 @@ export default function IdeologyTest() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (!state.question) return
+      if (asking || !state.question) return
       const n = Number(e.key)
       if (n >= 1 && n <= state.question.options.length) choose(n - 1)
       if (e.key === 'Backspace' && choices.length) back()
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [state, choices.length])
+  }, [state, choices.length, asking])
 
+  if (asking) return (
+    <ResumePrompt title="Carry on where you left off?"
+      detail={`You have an unfinished ideology test (${choices.length} answer${choices.length === 1 ? '' : 's'} so far). Resume it, or start a clean new test. A new test also forgets your earlier results, so nothing from before affects it.`}
+      onResume={() => setAsking(false)}
+      onFresh={() => { setChoices([]); linked.clearAll(); setAsking(false) }} />
+  )
   if (!state.question) return <div className="page"><p>Working out your result…</p></div>
   const q = state.question
   const extras = q.stage === 'extras'
