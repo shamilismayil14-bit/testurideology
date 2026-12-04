@@ -4,7 +4,7 @@ import { FIGURES, PARTIES } from '../lib/refs'
 
 /** Tool for the site owner: load a zip (or many images), say who each picture is, download a correctly named zip.
  * Everything happens in your own browser; nothing is uploaded. */
-type Item = { file: string; url: string; blob: Blob; pick: string }
+type Item = { file: string; url: string; blob: Blob; pick: string; time: number }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -36,14 +36,15 @@ export default function PhotoHelper() {
       if (/\.zip$/i.test(f.name)) {
         const z = await JSZip.loadAsync(f)
         for (const e of Object.values(z.files)) {
-          if (e.dir || !/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(e.name)) continue
+          if (e.dir || !/\.(jpe?g|png|webp|avif|gif|svg|jxl)$/i.test(e.name)) continue
           const blob = await e.async('blob')
           const name = e.name.split('/').pop()!
-          out.push({ file: name, url: URL.createObjectURL(blob), blob, pick: '' })
+          out.push({ file: name, url: URL.createObjectURL(blob), blob, pick: '', time: e.date?.getTime() ?? 0 })
         }
-      } else if (/^image\//.test(f.type)) out.push({ file: f.name, url: URL.createObjectURL(f), blob: f, pick: '' })
+      } else if (/^image\//.test(f.type) || /\.(jxl|avif)$/i.test(f.name)) out.push({ file: f.name, url: URL.createObjectURL(f), blob: f, pick: '', time: f.lastModified })
     }
     out.forEach((it) => { it.pick = guess(it.file) })
+    out.sort((a, b) => a.time - b.time)
     setItems(out)
     setBusy('')
   }
@@ -62,6 +63,22 @@ export default function PhotoHelper() {
     img.onerror = () => rej(new Error('format'))
     img.src = it.url
   })
+
+  // Pictures saved one by one while going down the list: name them in that order.
+  // A picture whose file name already says who it is puts the counter back in step.
+  const byOrder = () => {
+    const ids = options.map((o) => o.id)
+    const sorted = [...items].sort((a, b) => a.time - b.time)
+    let k = 0
+    const next = sorted.map((it) => {
+      const g = guess(it.file)
+      if (g) { k = ids.indexOf(g) + 1; return { ...it, pick: g } }
+      const pick = ids[k] ?? ''
+      k++
+      return { ...it, pick }
+    })
+    setItems(next)
+  }
 
   const download = async () => {
     setBusy('Making the zip…')
@@ -95,12 +112,15 @@ export default function PhotoHelper() {
         <>
           <p>{done} of {items.length} pictures named · {missing.length} {kind === 'figures' ? 'figures' : 'parties'} still without a picture.
             {[...used.values()].some((n) => n > 1) && <b className="warn"> Some names are used twice (shown in red).</b>}</p>
-          <div className="row"><button className="btn primary" onClick={download} disabled={!done}>⬇ Download {kind}.zip ({done} pictures)</button></div>
+          <div className="row">
+            {kind === 'figures' && <button className="btn" onClick={byOrder}>Name them in the order I saved them (list order)</button>}
+            <button className="btn primary" onClick={download} disabled={!done}>⬇ Download {kind}.zip ({done} pictures)</button></div>
           <div className="ph-grid">
             {items.map((it, k) => (
               <div key={k} className={`ph-card ${it.pick ? 'ok' : ''} ${it.pick && (used.get(it.pick) ?? 0) > 1 ? 'dup' : ''}`}>
                 <img src={it.url} alt="" loading="lazy" />
                 <small>{it.file}</small>
+                {it.pick && <b className="ph-who">{options.find((o) => o.id === it.pick)?.label}</b>}
                 <select value={it.pick} onChange={(e) => setItems(items.map((x, j) => (j === k ? { ...x, pick: e.target.value } : x)))}>
                   <option value="">— who is this? —</option>
                   {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}

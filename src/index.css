@@ -364,3 +364,4 @@ body { overflow-x: hidden; }
 .ph-card small { color: var(--muted); font-size: .72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ph-card select { font: inherit; font-size: .82rem; padding: .3rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
 .warn { color: #e03131; }
+.ph-who { font-size: .8rem; line-height: 1.2; }
