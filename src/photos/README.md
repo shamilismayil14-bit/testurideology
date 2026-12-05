@@ -21,3 +21,9 @@ A file on GitHub's website can be at most 25 MB; if your zip is bigger, split it
 logo from Wikidata (P154 "logo image"), falling back to the Wikipedia article's main image when it looks like a logo.
 It saves them in `src/photos/parties/images/` with `src/photos/parties/logos.json`, which the site reads.
 Commit and push both. A logo you upload yourself as `src/photos/parties/<id>.png` takes priority.
+
+## Figure portraits, automatically
+
+`python scripts/fetch_portraits.py` downloads a portrait for every figure that doesn't have one yet, from the figure's
+English Wikipedia article (about a minute). It saves them as `src/photos/figures/<id>.jpg` and writes
+`src/photos/figures/credits.json` with the page each picture came from. Check the printed list for a wrong person, then commit and push.
