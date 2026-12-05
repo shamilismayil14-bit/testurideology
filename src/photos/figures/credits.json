@@ -1,0 +1,438 @@
+{
+ "sisi": {
+  "page": "https://en.wikipedia.org/wiki/Abdel_Fattah_el-Sisi",
+  "file": "AbdelFattah_Elsisi_(cropped).jpg"
+ },
+ "ocalan": {
+  "page": "https://en.wikipedia.org/wiki/Abdullah_%C3%96calan",
+  "file": "Abdullah_Öcalan.png"
+ },
+ "espriella": {
+  "page": "https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella",
+  "file": "Colombian_Presidential_Candidate_Abelardo_de_la_Espriella_(cropped).jpg"
+ },
+ "woods": {
+  "page": "https://en.wikipedia.org/wiki/Revolutionary_Communist_International",
+  "file": "Revolutionary-communist-international-flag-english-flag.svg"
+ },
+ "vucic": {
+  "page": "https://en.wikipedia.org/wiki/Aleksandar_Vu%C4%8Di%C4%87",
+  "file": "Aleksandar_Vučić_2025_(cropped).jpg"
+ },
+ "dugin": {
+  "page": "https://en.wikipedia.org/wiki/Aleksandr_Dugin",
+  "file": "Aleksandr_Dugin_2023_(3x4_cropped).jpg"
+ },
+ "aoc": {
+  "page": "https://en.wikipedia.org/wiki/Alexandria_Ocasio-Cortez",
+  "file": "Alexandria_Ocasio-Cortez_Official_Portrait.jpg"
+ },
+ "weidel": {
+  "page": "https://en.wikipedia.org/wiki/Alice_Weidel",
+  "file": "Alice_Weidel_in_2025_(cropped).jpg"
+ },
+ "babis": {
+  "page": "https://en.wikipedia.org/wiki/Andrej_Babi%C5%A1",
+  "file": "Cumbre_de_Madrid_8_de_Febrero_-_Andrej_Babiš_(3x4_cropped).jpg"
+ },
+ "amlo": {
+  "page": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Manuel_L%C3%B3pez_Obrador",
+  "file": "Andrés_Manuel_López_Obrador_junio_2024.jpg"
+ },
+ "burnham": {
+  "page": "https://en.wikipedia.org/wiki/Andy_Burnham",
+  "file": "Prime_Minister_Andy_Burnham_portrait_(cropped).jpg"
+ },
+ "davis": {
+  "page": "https://en.wikipedia.org/wiki/Angela_Davis",
+  "file": "Angela_Davis,_1974_(cropped).jpg"
+ },
+ "albanese": {
+  "page": "https://en.wikipedia.org/wiki/Anthony_Albanese",
+  "file": "Anthony_Albanese_portrait_(re-crop).jpg"
+ },
+ "anutin": {
+  "page": "https://en.wikipedia.org/wiki/Anutin_Charnvirakul",
+  "file": "Anutin_Charnvirakul_September_2026_(cropped).jpg"
+ },
+ "anwar": {
+  "page": "https://en.wikipedia.org/wiki/Anwar_Ibrahim",
+  "file": "Anwar_Ibrahim_in_June_2026.jpg"
+ },
+ "dewever": {
+  "page": "https://en.wikipedia.org/wiki/Bart_De_Wever",
+  "file": "Bart_De_Wever,_2025.06.26_(02).jpg"
+ },
+ "netanyahu": {
+  "page": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu",
+  "file": "Benjamin_Netanyahu,_February_2023_(cropped)(b).jpg"
+ },
+ "sanders": {
+  "page": "https://en.wikipedia.org/wiki/Bernie_Sanders",
+  "file": "Bernie_Sanders_February_2026_(cropped).jpg"
+ },
+ "ivanishvili": {
+  "page": "https://en.wikipedia.org/wiki/Bidzina_Ivanishvili",
+  "file": "Bidzina_Ivanishvili_and_Ekaterine_Khvedelidze_at_Ilia_II_state_funeral_(cropped).png"
+ },
+ "tinubu": {
+  "page": "https://en.wikipedia.org/wiki/Bola_Tinubu",
+  "file": "Bola_Tinubu_portrait.jpg"
+ },
+ "stocker": {
+  "page": "https://en.wikipedia.org/wiki/Christian_Stocker",
+  "file": "Christian_Stocker.jpg"
+ },
+ "luxon": {
+  "page": "https://en.wikipedia.org/wiki/Christopher_Luxon",
+  "file": "LUXON,_Christopher_-_Botany_(cropped).png"
+ },
+ "sheinbaum": {
+  "page": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum",
+  "file": "Claudia_Sheinbaum_(2025)_(cropped).jpg"
+ },
+ "cwest": {
+  "page": "https://en.wikipedia.org/wiki/Cornel_West",
+  "file": "Cornel_West_(39223875064)_(cropped).jpg"
+ },
+ "kirchner": {
+  "page": "https://en.wikipedia.org/wiki/Cristina_Fern%C3%A1ndez_de_Kirchner",
+  "file": "Cristina_Fernández_de_Kirchner_en_la_Apertura_de_Sesiones_Ordinarias_2022_(cropped).jpg"
+ },
+ "ramaphosa": {
+  "page": "https://en.wikipedia.org/wiki/Cyril_Ramaphosa",
+  "file": "Cyril_Ramaphosa_in_2026.jpg"
+ },
+ "ortega": {
+  "page": "https://en.wikipedia.org/wiki/Daniel_Ortega",
+  "file": "Daniel_Ortega_on_July_20,_2024.jpg"
+ },
+ "delcy": {
+  "page": "https://en.wikipedia.org/wiki/Delcy_Rodr%C3%ADguez",
+  "file": "Delcy_Rodríguez_-_02_(19-01-2026)_(cropped_2)_(b).jpg"
+ },
+ "trump": {
+  "page": "https://en.wikipedia.org/wiki/Donald_Trump",
+  "file": "Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg"
+ },
+ "tusk": {
+  "page": "https://en.wikipedia.org/wiki/Donald_Tusk",
+  "file": "Donald_Tusk_2025_(2).jpg"
+ },
+ "imamoglu": {
+  "page": "https://en.wikipedia.org/wiki/Ekrem_%C4%B0mamo%C4%9Flu",
+  "file": "Ekrem_İmamoğlu_7_March_2024_(cropped).png"
+ },
+ "schlein": {
+  "page": "https://en.wikipedia.org/wiki/Elly_Schlein",
+  "file": "Elly_Schlein_in_2023_(cropped).jpg"
+ },
+ "musk": {
+  "page": "https://en.wikipedia.org/wiki/Elon_Musk",
+  "file": "Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+ },
+ "macron": {
+  "page": "https://en.wikipedia.org/wiki/Emmanuel_Macron",
+  "file": "Emmanuel_Macron_2025_(cropped).jpg"
+ },
+ "elmansouri": {
+  "page": "https://en.wikipedia.org/wiki/Fatima_Ezzahra_El_Mansouri",
+  "file": "Fatima_Ezzahra_El_Mansouri_Moscow_2026.jpg"
+ },
+ "marcosjr": {
+  "page": "https://en.wikipedia.org/wiki/Bongbong_Marcos",
+  "file": "Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg"
+ },
+ "fukuyama": {
+  "page": "https://en.wikipedia.org/wiki/Francis_Fukuyama",
+  "file": "Francis_Fukuyama_2026_Sept.jpg"
+ },
+ "merz": {
+  "page": "https://en.wikipedia.org/wiki/Friedrich_Merz",
+  "file": "2024-08-21_Friedrich_Merz_in_Erfurt_2024_STP_3041_by_Stepro_(3x4_cropped).jpg"
+ },
+ "eisenkot": {
+  "page": "https://en.wikipedia.org/wiki/Gadi_Eisenkot",
+  "file": "Gadi_Eisenkot_2_(cropped).jpg"
+ },
+ "wilders": {
+  "page": "https://en.wikipedia.org/wiki/Geert_Wilders",
+  "file": "Cumbre_de_Madrid_8_de_Febrero_-_54314677909_(cropped).jpg"
+ },
+ "meloni": {
+  "page": "https://en.wikipedia.org/wiki/Giorgia_Meloni",
+  "file": "Giorgia_Meloni_Official_2024_(cropped).jpg"
+ },
+ "thunberg": {
+  "page": "https://en.wikipedia.org/wiki/Greta_Thunberg",
+  "file": "Greta_Thunberg_in_May_2026_(cropped_3x4).jpg"
+ },
+ "petro": {
+  "page": "https://en.wikipedia.org/wiki/Gustavo_Petro",
+  "file": "Foto_Oficial_Presidente_Gustavo_Petro_(3x4_cropped).jpg"
+ },
+ "piker": {
+  "page": "https://en.wikipedia.org/wiki/Hasan_Piker",
+  "file": "HasanStLouis-20260501-234558761_(cropped).jpg"
+ },
+ "ialiyev": {
+  "page": "https://en.wikipedia.org/wiki/Ilham_Aliyev",
+  "file": "Ilham_Aliyev,_December_2025_(cropped).jpg"
+ },
+ "imrankhan": {
+  "page": "https://en.wikipedia.org/wiki/Imran_Khan",
+  "file": "Prime_Minister_Imran_Khan_Adresses_the_Forum_01.jpg"
+ },
+ "bengvir": {
+  "page": "https://en.wikipedia.org/wiki/Itamar_Ben-Gvir",
+  "file": "Itamar_Ben_Gvir_3_(cropped).jpg"
+ },
+ "vance": {
+  "page": "https://en.wikipedia.org/wiki/JD_Vance",
+  "file": "March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_(medium_crop)_(2).jpg"
+ },
+ "bolsonaro": {
+  "page": "https://en.wikipedia.org/wiki/Jair_Bolsonaro",
+  "file": "Jair_Bolsonaro_em_24_de_abril_de_2019_(1)_(cropped).jpg"
+ },
+ "milei": {
+  "page": "https://en.wikipedia.org/wiki/Javier_Milei",
+  "file": "Javier_Milei_in_pull-aside_meeting_at_the_United_Nations_Headquarters_(3x4_cropped).jpg"
+ },
+ "melenchon": {
+  "page": "https://en.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon",
+  "file": "Jean_Luc_Mélenchon_en_mai_2026-_55261894422_(cropped).jpg"
+ },
+ "corbyn": {
+  "page": "https://en.wikipedia.org/wiki/Jeremy_Corbyn",
+  "file": "Official_portrait_of_Jeremy_Corbyn_MP,_2024_(3x4_cropped).jpg"
+ },
+ "store": {
+  "page": "https://en.wikipedia.org/wiki/Jonas_Gahr_St%C3%B8re",
+  "file": "Jonas_Gahr_Støre_under_åpningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg"
+ },
+ "peterson": {
+  "page": "https://en.wikipedia.org/wiki/Jordan_Peterson",
+  "file": "Jordan_Peterson_in_2018_(3x4_cropped).jpg"
+ },
+ "kast": {
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Kast",
+  "file": "Retrato_Presidente_José_Antonio_Kast.png"
+ },
+ "butler": {
+  "page": "https://en.wikipedia.org/wiki/Judith_Butler",
+  "file": "JudithButler2013.jpg"
+ },
+ "tokayev": {
+  "page": "https://en.wikipedia.org/wiki/Kassym-Jomart_Tokayev",
+  "file": "President_Masato_Kanda_meets_with_Kazakhstan_President_Kassym-Jomart_Tokayev_(cropped).jpg"
+ },
+ "kfujimori": {
+  "page": "https://en.wikipedia.org/wiki/Keiko_Fujimori",
+  "file": "Presidenta_Keiko_Fujimori.jpg"
+ },
+ "badenoch": {
+  "page": "https://en.wikipedia.org/wiki/Kemi_Badenoch",
+  "file": "Official_portrait_of_Kemi_Badenoch_MP,_2024_(3x4_cropped).jpg"
+ },
+ "kimjongun": {
+  "page": "https://en.wikipedia.org/wiki/Kim_Jong_Un",
+  "file": "Kim_Jong-un_and_Vladimir_Putin_(2023-09-13)_12_(cropped_2).jpg"
+ },
+ "mitsotakis": {
+  "page": "https://en.wikipedia.org/wiki/Kyriakos_Mitsotakis",
+  "file": "Kyriakos_Mitsotakis_2026.jpg"
+ },
+ "lai": {
+  "page": "https://en.wikipedia.org/wiki/Lai_Ching-te",
+  "file": "賴清德總統_1.jpg"
+ },
+ "lwong": {
+  "page": "https://en.wikipedia.org/wiki/Lawrence_Wong",
+  "file": "Prime_Minister_of_Singapore_Lawrence_Wong_250530-D-PM193-4275_(2025).jpg"
+ },
+ "leejm": {
+  "page": "https://en.wikipedia.org/wiki/Lee_Jae_Myung",
+  "file": "President_Lee_Jae_Myung_20260306.jpg"
+ },
+ "lula": {
+  "page": "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva",
+  "file": "Foto_oficial_de_Luiz_Inácio_Lula_da_Silva_(mais_estreita).jpg"
+ },
+ "montenegro": {
+  "page": "https://en.wikipedia.org/wiki/Lu%C3%ADs_Montenegro",
+  "file": "Luís_Montenegro,_2025.06.26_(01)_(cropped).jpg"
+ },
+ "mlepen": {
+  "page": "https://en.wikipedia.org/wiki/Marine_Le_Pen",
+  "file": "Marine_Le_Pen_2025_(3x4_cropped).jpg"
+ },
+ "carney": {
+  "page": "https://en.wikipedia.org/wiki/Mark_Carney",
+  "file": "Mark_Carney_Argentina_v_Spain_19_July_2026-303_(3x4_close_up_cropped).jpg"
+ },
+ "machado": {
+  "page": "https://en.wikipedia.org/wiki/Mar%C3%ADa_Corina_Machado",
+  "file": "Nobel_Peace_Prize_2025_-_María_Corina_Machado_press_conference_(3x4_cropped).jpg"
+ },
+ "frederiksen": {
+  "page": "https://en.wikipedia.org/wiki/Mette_Frederiksen",
+  "file": "Mette_Frederiksen_by_Christian_Ursilva_(2026).jpg"
+ },
+ "martin": {
+  "page": "https://en.wikipedia.org/wiki/Miche%C3%A1l_Martin",
+  "file": "Official_Photograph_of_Taoiseach_Micheál_Martin_(cropped).jpg"
+ },
+ "diazcanel": {
+  "page": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
+  "file": "Miguel_Diaz-Canel_on_July_7,_2025_(cropped).jpg"
+ },
+ "mkhamenei": {
+  "page": "https://en.wikipedia.org/wiki/Mojtaba_Khamenei",
+  "file": "Portrait_of_Mojtaba_Khamenei.jpg"
+ },
+ "klein": {
+  "page": "https://en.wikipedia.org/wiki/Naomi_Klein",
+  "file": "Naomi_Klein_2026.jpg"
+ },
+ "modi": {
+  "page": "https://en.wikipedia.org/wiki/Narendra_Modi",
+  "file": "The_official_portrait_of_Shri_Narendra_Modi,_the_Prime_Minister_of_the_Republic_of_India.jpg"
+ },
+ "bukele": {
+  "page": "https://en.wikipedia.org/wiki/Nayib_Bukele",
+  "file": "Presidente_Nayib_Bukele_(cropped).jpg"
+ },
+ "maduro": {
+  "page": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Maduro",
+  "file": "Nicolás_Maduro_official_portrait_(cropped_2).png"
+ },
+ "ndan": {
+  "page": "https://en.wikipedia.org/wiki/Nicu%C8%99or_Dan",
+  "file": "Nicusor_Dan_in_2026.jpg"
+ },
+ "farage": {
+  "page": "https://en.wikipedia.org/wiki/Nigel_Farage",
+  "file": "Official_portrait_of_Nigel_Farage_MP_(3x4_cropped).jpg"
+ },
+ "pashinyan": {
+  "page": "https://en.wikipedia.org/wiki/Nikol_Pashinyan",
+  "file": "Kätlemine_Armeenia_peaminister_Pashinyan'iga_(552477480461).jpg"
+ },
+ "sanchez": {
+  "page": "https://en.wikipedia.org/wiki/Pedro_S%C3%A1nchez",
+  "file": "Pedro_Sánchez_2026_Portrait_(3x4_cropped).jpg"
+ },
+ "thiel": {
+  "page": "https://en.wikipedia.org/wiki/Peter_Thiel",
+  "file": "Peter_Thiel_by_Gage_Skidmore.jpg"
+ },
+ "orpo": {
+  "page": "https://en.wikipedia.org/wiki/Petteri_Orpo",
+  "file": "Petteri-Orpo-01_(cropped).jpg"
+ },
+ "popeleo": {
+  "page": "https://en.wikipedia.org/wiki/Pope_Leo_XIV",
+  "file": "Pope_Leo_XIV_3_(3x4_cropped).png"
+ },
+ "prabowo": {
+  "page": "https://en.wikipedia.org/wiki/Prabowo_Subianto",
+  "file": "Prabowo_Subianto_2024_official_portrait.jpg"
+ },
+ "magyar": {
+  "page": "https://en.wikipedia.org/wiki/P%C3%A9ter_Magyar",
+  "file": "Péter_Magyar_at_EC,_May_2026.jpg"
+ },
+ "rahulg": {
+  "page": "https://en.wikipedia.org/wiki/Rahul_Gandhi",
+  "file": "Rahul_Gandhi.png"
+ },
+ "erdogan": {
+  "page": "https://en.wikipedia.org/wiki/Recep_Tayyip_Erdo%C4%9Fan",
+  "file": "Turkish_President_Recep_Tayyip_Erdoğan_in_January_2024_(cropped).jpg"
+ },
+ "wolff": {
+  "page": "https://en.wikipedia.org/wiki/Richard_D._Wolff",
+  "file": "Richard_Wolff_Wikiportraits00012.jpg"
+ },
+ "jetten": {
+  "page": "https://en.wikipedia.org/wiki/Rob_Jetten",
+  "file": "Prime_Minister_Keir_Starmer_with_Prime_Minister_Rob_Jetten_while_attending_NATO_Summit_in_Türkiye_(Jetten_Crop_3x4).jpg"
+ },
+ "wagenknecht": {
+  "page": "https://en.wikipedia.org/wiki/Sahra_Wagenknecht",
+  "file": "2025-04-29-Sahra_Wagenknecht-Maischberger-3049_(cropped_2).jpg"
+ },
+ "takaichi": {
+  "page": "https://en.wikipedia.org/wiki/Sanae_Takaichi",
+  "file": "Official_portrait_of_Sanae_Takaichi,_Prime_Minister_of_Japan_(HD).jpg"
+ },
+ "abascal": {
+  "page": "https://en.wikipedia.org/wiki/Santiago_Abascal",
+  "file": "Con_Santiago_Abascal_en_Espejo_Público_24·02·2026_-_55114013870_08_(cropped_1).jpg"
+ },
+ "shehbaz": {
+  "page": "https://en.wikipedia.org/wiki/Shehbaz_Sharif",
+  "file": "Economic_Cooperation_Organization_July_2025_-_1751655083_(cropped).jpg"
+ },
+ "zizek": {
+  "page": "https://en.wikipedia.org/wiki/Slavoj_%C5%BDi%C5%BEek",
+  "file": "Slavoj_Žižek_2015_(closeup).jpg"
+ },
+ "bannon": {
+  "page": "https://en.wikipedia.org/wiki/Steve_Bannon",
+  "file": "Steve_Bannon_(54670596383)_(cropped2).jpg"
+ },
+ "trahman": {
+  "page": "https://en.wikipedia.org/wiki/Tarique_Rahman",
+  "file": "Tarique_Rahman_in_October_2026_(2)_(cropped).jpg"
+ },
+ "dalailama": {
+  "page": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+  "file": "Tenzin_Gyatso_-_Trento_2013_01.JPG"
+ },
+ "piketty": {
+  "page": "https://en.wikipedia.org/wiki/Thomas_Piketty",
+  "file": "Thomas_Piketty,_2015_(cropped).jpg"
+ },
+ "tolam": {
+  "page": "https://en.wikipedia.org/wiki/T%C3%B4_L%C3%A2m",
+  "file": "Tô_Lâm_20260519_(cropped).jpg"
+ },
+ "kristersson": {
+  "page": "https://en.wikipedia.org/wiki/Ulf_Kristersson",
+  "file": "Ulf_Kristersson_June_2025_(cropped2).jpg"
+ },
+ "orban": {
+  "page": "https://en.wikipedia.org/wiki/Viktor_Orb%C3%A1n",
+  "file": "Viktor_Orbán_8_de_Febrero_(3x4_cropped).jpg"
+ },
+ "putin": {
+  "page": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+  "file": "Vladimir_Putin_(2026_02_23)_(cropped).jpg"
+ },
+ "zelensky": {
+  "page": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
+  "file": "Volodymyr_Zelensky_2022_official_portrait_(cropped).jpg"
+ },
+ "ruto": {
+  "page": "https://en.wikipedia.org/wiki/William_Ruto",
+  "file": "President_Ruto_Potrait_2022_(cropped).jpg"
+ },
+ "xi": {
+  "page": "https://en.wikipedia.org/wiki/Xi_Jinping",
+  "file": "Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped+angle).jpg"
+ },
+ "varoufakis": {
+  "page": "https://en.wikipedia.org/wiki/Yanis_Varoufakis",
+  "file": "2019-04-13_Yanis_Varoufakis_by_Olaf_Kosinsky-0658_(cropped).jpg"
+ },
+ "polanski": {
+  "page": "https://en.wikipedia.org/wiki/Zack_Polanski",
+  "file": "Green_Party_Group_Shot_6_(cropped2).jpg"
+ },
+ "mamdani": {
+  "page": "https://en.wikipedia.org/wiki/Zohran_Mamdani",
+  "file": "Zohran_Mamdani_05.25.25_(b)_(cropped).jpg"
+ }
+}
