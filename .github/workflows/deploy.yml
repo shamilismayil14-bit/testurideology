@@ -31,9 +31,9 @@ jobs:
           for z in src/photos/parties*.zip parties*.zip src/parties*.zip; do mkdir -p src/photos/parties; unzip -o -j -q "$z" -d src/photos/parties; done
           rm -f src/photos/*/_LIST* src/photos/*/.DS_Store
           # lower-case extensions so .JPG/.PNG are picked up
-          for f in src/photos/*/*; do n="${f%.*}.$(echo "${f##*.}" | tr 'A-Z' 'a-z')"; [ "$f" != "$n" ] && mv "$f" "$n"; done
+          for f in src/photos/*/* src/photos/*/images/*; do [ -f "$f" ] || continue; case "$f" in *.*) ;; *) continue;; esac; n="${f%.*}.$(echo "${f##*.}" | tr 'A-Z' 'a-z')"; if [ "$f" != "$n" ]; then mv "$f" "$n"; fi; done
           if command -v mogrify >/dev/null; then
-            for f in src/photos/figures/*.jpg src/photos/figures/*.jpeg src/photos/figures/*.png src/photos/figures/*.webp src/photos/parties/*.jpg src/photos/parties/*.jpeg src/photos/parties/*.png src/photos/parties/*.webp; do mogrify -resize '400x400>' "$f"; done
+            for f in src/photos/figures/*.jpg src/photos/figures/*.jpeg src/photos/figures/*.png src/photos/figures/*.webp src/photos/parties/*.jpg src/photos/parties/*.jpeg src/photos/parties/*.png src/photos/parties/*.webp src/photos/parties/images/*.jpg src/photos/parties/images/*.jpeg src/photos/parties/images/*.png src/photos/parties/images/*.webp; do mogrify -resize '400x400>' "$f"; done
           fi
           ls src/photos/figures 2>/dev/null | wc -l; ls src/photos/parties 2>/dev/null | wc -l
       - run: npm test
