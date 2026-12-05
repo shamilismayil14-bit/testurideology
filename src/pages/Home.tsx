@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FAMILIES, PERSPECTIVE } from '../lib/content'
 import { IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile } from '../lib/scoring'
@@ -10,6 +11,29 @@ import EntityImage from '../components/EntityImage'
 import { TESTS } from './Tests'
 
 const SHOW = ['democracy', 'economy', 'morality', 'nationalist', 'religion', 'revolution']
+// example cards that take turns at the front of the stack
+const EXAMPLES = ['I051', 'I006', 'I034', 'I083', 'I015', 'I113']
+const SLOTS = ['front', 'back1', 'back2', 'hidden']
+
+/** The stack of example results: every few seconds the front card slides to the back (paused on hover, off for reduced motion). */
+function ExampleStack() {
+  const [turn, setTurn] = useState(0)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setTurn((n) => n + 1), 3200)
+    return () => clearInterval(t)
+  }, [paused])
+  return (
+    <div className="xstack" aria-label="Example results" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <span className="xs-label">Example results</span>
+      {EXAMPLES.map((id, k) => {
+        const slot = (k - turn % EXAMPLES.length + EXAMPLES.length) % EXAMPLES.length
+        return <ExampleCard key={id} id={id} className={SLOTS[Math.min(slot, 3)]} />
+      })}
+    </div>
+  )
+}
 
 /** A small example result card, made from a real ideology's own answers. */
 function ExampleCard({ id, className }: { id: string; className: string }) {
@@ -74,12 +98,7 @@ export default function Home() {
           </div>
           <ul className="home-points"><li>Free</li><li>No account</li><li>Nothing leaves your browser</li><li>Result right away</li></ul>
         </div>
-        <div className="xstack" aria-label="Example results">
-          <span className="xs-label">Example results</span>
-          <ExampleCard id="I083" className="back2" />
-          <ExampleCard id="I034" className="back1" />
-          <ExampleCard id="I051" className="front" />
-        </div>
+        <ExampleStack />
       </section>
 
       <section>

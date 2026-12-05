@@ -3,6 +3,9 @@ import { ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import EntityHero from '../components/EntityHero'
+import THINKERS from '../data/thinkers.json'
+
+const TH = THINKERS as Record<string, { thinkers: string; texts: string }>
 import { ENTITY_BY_KEY } from '../lib/entities'
 import { COUNTRIES, FIGURES, closest } from '../lib/refs'
 import { SORTER, pathTo } from '../lib/flow'
@@ -17,8 +20,10 @@ export default function IdeologyPage() {
       <EntityHero e={ENTITY_BY_KEY[`i:${i.slug}`]}
         pills={[i.family, i.branch && i.branch !== i.family ? i.branch : '', p.regime ? `Favours: ${p.regime}` : '']}
         desc={<>
-          {i.texts && <p><b>Key thinkers and texts:</b> {i.texts}</p>}
+          {TH[i.id] && <p><b>Key thinkers:</b> {TH[i.id].thinkers}</p>}
+          {TH[i.id] && <p><b>Key texts:</b> {TH[i.id].texts}</p>}
           {i.panel && <p><b>Represented today by:</b> {i.panel}</p>}
+          {i.texts && i.texts !== '—' && <p className="small"><b>Scored mainly from:</b> {i.texts}</p>}
           <p className="small">Full profile (history, branches) in the <a href={ATLAS_URL} target="_blank" rel="noreferrer">Atlas of Political Ideologies</a>.</p>
         </>}
         closest={[
