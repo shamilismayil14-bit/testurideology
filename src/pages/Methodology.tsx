@@ -39,7 +39,7 @@ export default function Methodology() {
 
       <h2 id="m-perspective">1. Whose perspective</h2>
       <blockquote>{PERSPECTIVE}</blockquote>
-      <p>In practice this means: questions and explanations are written to be neutral. Where a choice had to be made (which countries are judged on practice rather than law, how some ideologies are scored on migration), it is named on this page, so you can see exactly where the author's view enters.</p>
+      <p>In practice this means: questions and explanations are written to be neutral. Where a choice had to be made (for example, which countries are judged on practice rather than law), it is named on this page, so you can see exactly where the author's view enters.</p>
 
       <h2 id="m-ideology-test">2. The ideology test</h2>
       <p>The ideology test is a tree of {questions} plain questions. Each answer either leads to the next question or ends at one of the {IDEOLOGIES.length} ideologies. Nobody answers all of them: most people answer 4 to 8, never more than 10. You can see the whole tree on the <Link to="/questions">question tree</Link> page.</p>
@@ -99,7 +99,7 @@ export default function Methodology() {
         <li>If those are silent: what the movement did in history.</li>
         <li>Otherwise the parent ideology's answer, or no answer.</li>
       </ol>
-      <p><b>Programme versus practice.</b> For courts and checks on power, what parties did in government counts (so national conservatism scores low on separation of powers). For migration, Marxist-Leninist and Maoist ideologies are scored from communist parties outside government, by the author's decision, because ruling parties' migration policy reflects the pressures of governing more than the ideology.</p>
+      <p><b>Programme versus practice.</b> For courts and checks on power, what parties did in government counts, not only what they promise (so national conservatism scores low on separation of powers).</p>
       <p><b>Radical right populism</b> is in the conservative family as a border case with fascism: it accepts elections and has none of fascism's institutions (corporatism, one party, a leader principle), but its roots and milieu overlap with the far right.</p>
 
       <h2 id="m-countries">8. How countries were scored</h2>
