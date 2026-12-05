@@ -37,6 +37,11 @@ TITLES = {
     'grant': 'Ted Grant', 'haywood': 'Harry Haywood', 'sanders': 'Bernie Sanders', 'aoc': 'Alexandria Ocasio-Cortez',
     'mkhamenei': 'Mojtaba Khamenei', 'elmansouri': 'Fatima Ezzahra El Mansouri', 'espriella': 'Abelardo de la Espriella',
     'woods': 'Alan Woods (political theorist)', 'pendleton': 'Madeline Pendleton',
+    'sankara': 'Thomas Sankara', 'nkrumah': 'Kwame Nkrumah', 'cabral': 'Amílcar Cabral', 'lumumba': 'Patrice Lumumba',
+    'fanon': 'Frantz Fanon', 'mandela': 'Nelson Mandela', 'machel': 'Samora Machel', 'ransomekuti': 'Funmilayo Ransome-Kuti',
+    'saadawi': 'Nawal El Saadawi', 'castro': 'Fidel Castro', 'allende': 'Salvador Allende', 'menchu': 'Rigoberta Menchú',
+    'ho': 'Ho Chi Minh', 'ambedkar': 'B. R. Ambedkar', 'cjones': 'Claudia Jones', 'shakur': 'Assata Shakur',
+    'hooks': 'Bell hooks', 'shiva': 'Vandana Shiva',
 }
 
 
