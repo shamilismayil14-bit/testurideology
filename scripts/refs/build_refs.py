@@ -12,6 +12,7 @@ from figures import F
 from parties import P, HIST_COUNTRY
 from modern import M
 from key_answers import K as KEY_ROWS, KEY as KEY_STATEMENTS
+from split_refs import COUNTRY as C_SPLIT, PARTY as P_SPLIT
 
 
 def enc(ans):
@@ -24,7 +25,8 @@ def slug(s):
 
 countries = []
 for iso, (name, base, facts, ov, note) in C.items():
-    ans = build(base, facts, ov)
+    extra, extra_ov = C_SPLIT.get(iso, ('', {}))
+    ans = build(base, (facts + ' ' + extra).strip(), {**ov, **extra_ov})
     countries.append(dict(id=iso.lower(), iso=iso, name=name, base=base, note=note, a=enc(ans), _ans=ans, _facts=facts))
 
 cname = {iso: v[0] for iso, v in C.items()} | HIST_COUNTRY
@@ -35,6 +37,7 @@ for iso, name, short, base, facts, ov, note in P:
     ans = build(base, facts, ov, active_until=int(note) if hist else None)
     pid = f'{iso.lower()}-{slug(short)}'
     assert pid not in ids, pid
+    for k, v in P_SPLIT.get(pid, {}).items(): ans[k] = v
     ids.add(pid)
     parties.append(dict(id=pid, iso=iso, country=cname[iso], name=name, short=short, base=base, historical=hist,
                         note='' if hist else note, a=enc(ans), _ans=ans))
@@ -63,6 +66,8 @@ for fid, name, years, country, role, base, ov, src in M:
         ans = build(base, '', ov, active_until=None)
         ibase = base.split(',')[0].split(':')[0]
     figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=ibase, src=src, modern=True, **({'party': base[6:]} if base.startswith('party:') else {}), a=enc(ans), _ans=ans))
+
+assert set(C_SPLIT) <= set(C) and set(P_SPLIT) <= ids, 'unknown id in split_refs.py'
 
 # each figure's own answers on the 42 statements that separate ideologies most (scripts/refs/key_answers.py)
 assert set(KEY_STATEMENTS) <= set(STATEMENTS)
