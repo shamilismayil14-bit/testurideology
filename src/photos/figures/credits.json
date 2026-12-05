@@ -434,5 +434,73 @@
  "woods": {
   "page": "https://en.wikipedia.org/wiki/Alan_Woods_%28political_theorist%29",
   "file": "Alan_Woods_RCP_2nd_Congress_May_2025_DSCF2406_(54532185577)_(cropped).jpg"
+ },
+ "cabral": {
+  "page": "https://en.wikipedia.org/wiki/Am%C3%ADlcar_Cabral",
+  "file": "Cabral_2.png"
+ },
+ "shakur": {
+  "page": "https://en.wikipedia.org/wiki/Assata_Shakur",
+  "file": "Assata_Shakur_(1981_Press_Photo).jpg"
+ },
+ "ambedkar": {
+  "page": "https://en.wikipedia.org/wiki/B._R._Ambedkar",
+  "file": "Dr._Bhimrao_Ambedkar_(lighting).jpg"
+ },
+ "cjones": {
+  "page": "https://en.wikipedia.org/wiki/Claudia_Jones",
+  "file": "Claudia_Jones_1948_-_Cropped.jpg"
+ },
+ "castro": {
+  "page": "https://en.wikipedia.org/wiki/Fidel_Castro",
+  "file": "Fidel_Castro_Montreal_1959_1.jpg"
+ },
+ "fanon": {
+  "page": "https://en.wikipedia.org/wiki/Frantz_Fanon",
+  "file": "Photograph_of_Frantz_Fanon_from_Black_Skin_White_Masks_(1967)_dust_jacket.webp"
+ },
+ "ransomekuti": {
+  "page": "https://en.wikipedia.org/wiki/Funmilayo_Ransome-Kuti",
+  "file": "70_year_old_Funmilayo_Ransome-Kuti_on_her_birthday.png"
+ },
+ "ho": {
+  "page": "https://en.wikipedia.org/wiki/Ho_Chi_Minh",
+  "file": "Ho_Chi_Minh_-_1946_Portrait_(cropped).jpg"
+ },
+ "nkrumah": {
+  "page": "https://en.wikipedia.org/wiki/Kwame_Nkrumah",
+  "file": "Kwame_Nkrumah_Portrait,_The_National_Archives_UK.jpg"
+ },
+ "saadawi": {
+  "page": "https://en.wikipedia.org/wiki/Nawal_El_Saadawi",
+  "file": "Merlin_151017159_36bf69e0-f632-4894-8415-5a187b534667-superJumbo.jpg"
+ },
+ "mandela": {
+  "page": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+  "file": "Nelson_Mandela_1994.jpg"
+ },
+ "lumumba": {
+  "page": "https://en.wikipedia.org/wiki/Patrice_Lumumba",
+  "file": "PatriceLumumba1960.jpg"
+ },
+ "allende": {
+  "page": "https://en.wikipedia.org/wiki/Salvador_Allende",
+  "file": "Salvador_Allende_Gossens-.jpg"
+ },
+ "machel": {
+  "page": "https://en.wikipedia.org/wiki/Samora_Machel",
+  "file": "Samora_Moises_Machel_detail_DF-SC-88-01383.jpg"
+ },
+ "sankara": {
+  "page": "https://en.wikipedia.org/wiki/Thomas_Sankara",
+  "file": "Thomas_Sankara_in_Harlem_(1984).png"
+ },
+ "shiva": {
+  "page": "https://en.wikipedia.org/wiki/Vandana_Shiva",
+  "file": "Dr._Vandana_Shiva_DS.jpg"
+ },
+ "hooks": {
+  "page": "https://en.wikipedia.org/wiki/Bell_hooks",
+  "file": "Bell_hooks,_October_2014.jpg"
  }
 }
