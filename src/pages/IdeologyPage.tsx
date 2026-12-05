@@ -1,7 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
 import { ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
-import { AxisBar, Flag, FamilyChip, IdeologyChip } from '../components/ui'
+import { AxisBar, IdeologyChip } from '../components/ui'
+import EntityHero from '../components/EntityHero'
+import { ENTITY_BY_KEY } from '../lib/entities'
+import { COUNTRIES, FIGURES, closest } from '../lib/refs'
 import { SORTER, pathTo } from '../lib/flow'
 
 export default function IdeologyPage() {
@@ -10,18 +13,20 @@ export default function IdeologyPage() {
   const p = ideologyProfile(i.id)
   const near = closestIdeologies(p, 6, i.id)
   return (
-    <div className="page result tinted" style={tintFor(i.family) as React.CSSProperties}>
-      <div className="result-hero" style={{ background: i.colour, color: i.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
-        <span className="result-kicker">{i.branch && i.branch !== i.family ? i.branch : 'Ideology'}</span>
-        <Flag id={i.id} h={84} className="hero-flag" />
-        <h1>{i.name}</h1>
-        <div className="result-meta"><FamilyChip family={i.family} />{p.regime && <span className="tag">Favours: {p.regime}</span>}</div>
-      </div>
-      <section className="facts">
-        {i.panel && <p><b>Represented today by:</b> {i.panel}</p>}
-        {i.texts && <p><b>Key texts and thinkers:</b> {i.texts}</p>}
-        <p className="small">Full profile (nine layers, history, branches) in the <a href={ATLAS_URL} target="_blank" rel="noreferrer">Atlas of Political Ideologies</a>.</p>
-      </section>
+    <div className="page wide result tinted" style={tintFor(i.family) as React.CSSProperties}>
+      <EntityHero e={ENTITY_BY_KEY[`i:${i.slug}`]}
+        pills={[i.family, i.branch && i.branch !== i.family ? i.branch : '', p.regime ? `Favours: ${p.regime}` : '']}
+        desc={<>
+          {i.texts && <p><b>Key thinkers and texts:</b> {i.texts}</p>}
+          {i.panel && <p><b>Represented today by:</b> {i.panel}</p>}
+          <p className="small">Full profile (history, branches) in the <a href={ATLAS_URL} target="_blank" rel="noreferrer">Atlas of Political Ideologies</a>.</p>
+        </>}
+        closest={[
+          { label: 'Closest ideology', key: `i:${near[0].ideology.slug}`, sim: near[0].sim },
+          ...closest(p, FIGURES, 1).map((x) => ({ label: 'Closest figure', key: `f:${x.ref.id}`, sim: x.sim })),
+          ...closest(p, COUNTRIES, 1).map((x) => ({ label: 'Closest country', key: `c:${x.ref.id}`, sim: x.sim })),
+        ]}
+        compare={`/compare?e=i:${i.slug}`} />
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{near.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
@@ -38,7 +43,6 @@ export default function IdeologyPage() {
           ))}
         </ol>
       </section>
-      <section className="row"><Link className="btn" to={`/compare?e=i:${i.slug}`}>Compare with others</Link></section>
     </div>
   )
 }

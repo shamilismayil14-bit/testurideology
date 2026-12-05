@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, NavLink, useParams } from 'react-router-dom'
-import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, KIND_ONE, byKind, type Entity, type Kind } from '../lib/entities'
+import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
 import { AXES, IDEOLOGY_BY_ID, closestIdeologies } from '../lib/scoring'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { AxisBar, FamilyChip, IdeologyChip } from '../components/ui'
+import EntityHero from '../components/EntityHero'
 import EntityImage from '../components/EntityImage'
 import { FAMILY_ORDER, tintFor } from '../lib/content'
 
@@ -79,23 +80,32 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const sameKind = { figure: FIGURES, country: COUNTRIES, party: PARTIES }[kind] as { id: string; name: string; a: string }[]
   const near = closest(p, sameKind.filter((x) => x.id !== id), 6)
   const base = IDEOLOGY_BY_ID[e.ideologyId ?? '']
+  const party = kind === 'party' ? PARTIES.find((x) => x.id === id) : null
+  const cty = kind === 'country' ? COUNTRIES.find((x) => x.id === id) : null
   return (
-    <div className="page result tinted" style={tintFor(e.family) as React.CSSProperties}>
+    <div className="page wide result tinted" style={tintFor(e.family) as React.CSSProperties}>
       <LibraryTabs />
-      <div className="result-hero" style={{ background: e.colour, color: e.colour === '#FFFFFF' ? '#1a1a1a' : undefined }}>
-        <span className="result-kicker">{KIND_ONE[kind]}</span>
-        <div className="hero-img"><EntityImage e={e} size={84} /></div>
-        <h1>{e.name}</h1>
-        <div className="result-meta">
-          {e.family && <FamilyChip family={e.family} />}
-          {p.regime && <span className="tag">{kind === 'country' ? 'System' : 'Favours'}: {p.regime}</span>}
-        </div>
-      </div>
-      <section className="facts">
-        <p>{e.sub}</p>
-        {fig && <p><b>Sources:</b> {fig.src}</p>}
-        {base && <p className="small">Scoring started from <Link to={`/library/${base.slug}`}>{base.name}</Link>, then changed where {kind === 'figure' ? 'their own writings and actions' : kind === 'party' ? 'the party programme' : 'the law'} differs.</p>}
-      </section>
+      <EntityHero e={e}
+        pills={kind === 'figure' ? [fig?.role.split(',')[0] ?? 'Figure', fig?.country ?? '', fig?.years ?? '']
+          : kind === 'country' ? [p.regime || 'Country', 'Present-day country']
+          : [party?.historical ? 'Historical party' : 'Party', party?.country ?? '', party?.short ?? '']}
+        desc={<>
+          {kind === 'figure' && <p>{fig?.role}.</p>}
+          {kind === 'country' && cty?.note && <p>Government: {cty.note}.</p>}
+          {kind === 'party' && party?.note && <p>{party.note}.</p>}
+          {base && <p>Closest in its roots to <Link to={`/library/${base.slug}`}>{base.name}</Link>{base.family ? ` (${base.family})` : ''}{p.regime && kind !== 'country' ? `; favours ${p.regime.toLowerCase()}` : ''}.</p>}
+          {fig && <p className="small"><b>Sources:</b> {fig.src}</p>}
+          {base && <p className="small">Scored from {kind === 'figure' ? 'their own writings and actions' : kind === 'party' ? 'the party programme and its record' : 'the constitution and laws'}, starting from {base.name}.</p>}
+        </>}
+        closest={[
+          { label: 'Closest ideology', key: `i:${ideos[0].ideology.slug}`, sim: ideos[0].sim },
+          ...(kind === 'figure' ? near.slice(0, 1).map((x) => ({ label: 'Closest figure', key: `f:${x.ref.id}`, sim: x.sim }))
+            : closest(p, FIGURES, 1).map((x) => ({ label: 'Closest figure', key: `f:${x.ref.id}`, sim: x.sim }))),
+          ...(kind === 'country'
+            ? closest(p, PARTIES.filter((x) => !x.historical), 1).map((x) => ({ label: 'Closest party', key: `p:${x.ref.id}`, sim: x.sim }))
+            : closest(p, COUNTRIES, 1).map((x) => ({ label: 'Closest country', key: `c:${x.ref.id}`, sim: x.sim }))),
+        ]}
+        compare={`/compare?e=${encodeURIComponent(e.key)}`} />
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{ideos.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
@@ -118,7 +128,6 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
         <h2>Axes</h2>
         {AXES.map((a) => <AxisBar key={a.id} score={p.axes[a.id]} />)}
       </section>
-      <section className="row"><Link className="btn" to={`/compare?e=${encodeURIComponent(e.key)}`}>Compare with others</Link></section>
     </div>
   )
 }
