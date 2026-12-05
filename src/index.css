@@ -429,3 +429,53 @@ body { overflow-x: hidden; }
   .eh-close { grid-template-columns: 1fr; }
   .eh-tile { min-height: 0; }
 }
+
+/* home page */
+.home .taken { max-width: none; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding: 2.5rem 0 3rem; }
+.home-hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 1.1rem; }
+.home-hero h1 em { font-style: normal; color: #b3122e; }
+:root[data-theme='dark'] .home-hero h1 em { color: #ff6b81; }
+.home-hero .lede { font-size: 1.2rem; max-width: 36rem; }
+.home-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0 1.2rem; }
+.btn-outline { display: inline-block; padding: 1rem 1.8rem; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+.btn-outline:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.home-points { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding: 0; margin: 0; list-style: none; color: var(--muted); }
+.home-points li::before { content: '●'; font-size: .6em; margin-right: .5rem; vertical-align: middle; color: var(--ink); }
+.xstack { position: relative; height: 470px; }
+.xs-label { position: absolute; top: -1.6rem; left: 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.xs-label::before { content: '●'; margin-right: .5rem; color: var(--ink); }
+.xcard { position: absolute; width: 330px; max-width: 86%; border-radius: 20px; padding: 1rem 1.1rem 1.1rem; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+.xcard.front { left: 22%; top: 20px; z-index: 3; transform: rotate(-1deg); }
+.xcard.back1 { left: 40%; top: 0; z-index: 2; transform: rotate(6deg); opacity: .96; }
+.xcard.back2 { left: 4%; top: 30px; z-index: 1; transform: rotate(-8deg); opacity: .92; }
+.xc-top { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; }
+.xc-top span { opacity: .75; }
+.xc-top small { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.xc-kicker { display: block; margin-top: .7rem; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .85; }
+.xcard h3 { margin: .1rem 0 .7rem; font-size: 1.45rem; line-height: 1.1; color: inherit; }
+.xc-body { display: grid; grid-template-columns: 92px 1fr; gap: .7rem; background: rgba(0,0,0,.22); border-radius: 14px; padding: .7rem; }
+.xc-fig { display: flex; flex-direction: column; gap: .35rem; font-size: .75rem; }
+.xc-fig small { font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.xc-fig b { line-height: 1.15; }
+.xc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: .72rem; }
+.xc-bars li { display: grid; grid-template-columns: 5.6rem 1fr 2.2rem; align-items: center; gap: .4rem; }
+.xc-bars i { height: 5px; border-radius: 3px; background: rgba(255,255,255,.25); overflow: hidden; }
+.xc-bars em { display: block; height: 100%; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.5) inset; }
+.xc-bars small { text-align: right; font-weight: 700; }
+.xc-foot { margin-top: .7rem; font-size: .75rem; opacity: .85; }
+.home-how ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: s; }
+.home-how li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+.home-how li::before { content: counter(s); font-weight: 800; font-size: 1.6rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .home-hero { grid-template-columns: 1fr; }
+  .xstack { height: 440px; margin-top: 2rem; }
+  .home-how ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .xstack { overflow: hidden; height: 400px; margin: 2rem -1rem 0; }
+  .xcard { width: 270px; }
+  .xcard.front { left: 12%; } .xcard.back1 { left: 26%; } .xcard.back2 { left: 2%; }
+  .xs-label { top: .2rem; left: 1rem; }
+  .xcard { top: 40px !important; }
+}
