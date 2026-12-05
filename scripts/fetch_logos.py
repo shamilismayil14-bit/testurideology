@@ -271,6 +271,8 @@ def main():
             if not file:
                 file, source = wikipedia_main_image(title), 'wikipedia main image'
             if not file:
+                if have:  # the old one was wrong: drop it rather than keep a wrong logo
+                    (OUT / have['file']).unlink(missing_ok=True); logos.pop(key, None)
                 missing.append((key, f'no logo on {title} ({qid})')); print(f'[{n}/{len(parties)}] {key}: no logo ({title})'); continue
             path = download(file, p['id'])
             logos[key] = {'file': str(path.relative_to(OUT)).replace('\\', '/'), 'id': p['id'], 'source': source,
