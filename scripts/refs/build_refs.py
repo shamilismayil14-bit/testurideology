@@ -13,6 +13,7 @@ from parties import P, HIST_COUNTRY
 from modern import M
 from key_answers import K as KEY_ROWS, KEY as KEY_STATEMENTS
 from split_refs import COUNTRY as C_SPLIT, PARTY as P_SPLIT
+from party_key import LEADER as P_LEADER, ROWS as P_ROWS
 
 
 def enc(ans):
@@ -37,6 +38,9 @@ for iso, name, short, base, facts, ov, note in P:
     ans = build(base, facts, ov, active_until=int(note) if hist else None)
     pid = f'{iso.lower()}-{slug(short)}'
     assert pid not in ids, pid
+    row = P_ROWS.get(pid) or KEY_ROWS.get(P_LEADER.get(pid, ''), '')
+    for sid, ch in zip(KEY_STATEMENTS, row.replace(' ', '')):
+        if ch != '.': ans[sid] = int(ch) - 2
     for k, v in P_SPLIT.get(pid, {}).items(): ans[k] = v
     ids.add(pid)
     parties.append(dict(id=pid, iso=iso, country=cname[iso], name=name, short=short, base=base, historical=hist,
