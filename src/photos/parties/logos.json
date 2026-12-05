@@ -682,10 +682,10 @@
  "Social Democrats (Sweden)": {
   "file": "images/se-s.png",
   "id": "se-s",
-  "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Religious_Social_Democrats_of_Sweden",
-  "wikidata": "Q4570298",
-  "commons_file": "Socialdemokrater för tro och solidaritet logo.png"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Swedish_Social_Democratic_Party",
+  "wikidata": "Q105112",
+  "commons_file": "Swedish Social Democratic Worker's Party logo.svg"
  },
  "Moderate Party (Sweden)": {
   "file": "images/se-m.png",
@@ -2053,6 +2053,6 @@
   "source": "wikipedia infobox logo",
   "page": "https://en.wikipedia.org/wiki/Liberal_Democrats_%28UK%29",
   "wikidata": "Q9624",
-  "commons_file": "Commons-logo.svg"
+  "commons_file": "Liberal Democrats ballot logo.svg"
  }
 }
