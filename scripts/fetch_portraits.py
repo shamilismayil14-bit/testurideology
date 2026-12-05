@@ -32,7 +32,7 @@ TITLES = {
     'leejm': 'Lee Jae-myung', 'lai': 'Lai Ching-te', 'ndan': 'Nicușor Dan', 'trahman': 'Tarique Rahman',
     'marcosjr': 'Bongbong Marcos', 'kfujimori': 'Keiko Fujimori', 'delcy': 'Delcy Rodríguez',
     'mlepen': 'Marine Le Pen', 'davis': 'Angela Davis', 'butler': 'Judith Butler', 'klein': 'Naomi Klein',
-    'cwest': 'Cornel West', 'woods': 'Alan Woods (Trotskyist)', 'wolff': 'Richard D. Wolff', 'piker': 'Hasan Piker',
+    'cwest': 'Cornel West', 'wolff': 'Richard D. Wolff', 'piker': 'Hasan Piker',
     'popeleo': 'Pope Leo XIV', 'dalailama': '14th Dalai Lama', 'ivanishvili': 'Bidzina Ivanishvili',
     'grant': 'Ted Grant', 'haywood': 'Harry Haywood', 'sanders': 'Bernie Sanders', 'aoc': 'Alexandria Ocasio-Cortez',
     'mkhamenei': 'Mojtaba Khamenei', 'elmansouri': 'Fatima Ezzahra El Mansouri', 'espriella': 'Abelardo de la Espriella',
@@ -72,7 +72,9 @@ def lookup(titles):
     for p in q.get('pages', []):
         if p.get('missing') or 'disambiguation' in p.get('pageprops', {}): continue
         asked = back.get(p['title'], p['title'])
-        out[asked] = (p['title'], p.get('description', ''), p.get('thumbnail', {}).get('source'), p.get('pageimage'))
+        img = p.get('pageimage') or ''
+        if re.search(r'flag|logo|emblem|seal|coat_of_arms|\.svg$', img, re.I): img = ''  # an organisation's picture, not a person
+        out[asked] = (p['title'], p.get('description', ''), p.get('thumbnail', {}).get('source') if img else None, img)
     return out
 
 
