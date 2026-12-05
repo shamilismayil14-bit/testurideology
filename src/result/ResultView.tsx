@@ -1,25 +1,30 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { Ideology, Profile } from '../lib/types'
-import { AXES, IDEOLOGIES, closestIdeologies, ideologyProfile } from '../lib/scoring'
+import { AXES, AXIS_BY_ID, IDEOLOGIES, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { GROUPS, groupWord } from '../lib/groups'
+import ValuesBlock from './ValuesBlock'
+import Labels from '../components/Labels'
+import Cube from '../components/Cube'
+import IdeoGrid from '../components/IdeoGrid'
+import { cell, coords } from '../lib/cube'
 import { COUNTRIES, FIGURES, PARTIES, closest, refProfile, type Figure } from '../lib/refs'
 import { ENTITIES, ENTITY_BY_KEY } from '../lib/entities'
-import { AxisIcon, describe } from '../components/ui'
+import { AXIS_STYLE, AxisIcon, axisWord, describe } from '../components/ui'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
 import { MatchRing, Reveal } from '../components/Motion'
 import { spectrumStyle } from '../lib/spectrum'
 import { allBooks } from '../lib/books'
 import Poster from '../components/Poster'
-import { DIMENSIONS, GROUP_NAME, ideologyGroups, lean, median, startYear, subSim } from './util'
+import { DIMENSIONS, GROUP_NAME, THEME_AXES, ideologyGroups, lean, median, startYear, subSim } from './util'
 import WorldMap from './WorldMap'
 
 type Ref = { id: string; name: string; a: string }
 const ref2e = (prefix: string, id: string) => ENTITY_BY_KEY[`${prefix}:${id}`]
 
 const SECTIONS: [string, string][] = [
-  ['axes', '12 scales'], ['apart', 'What sets you apart'], ['compass', 'Compass'], ['figures', 'Figures'], ['countries', 'Countries'],
+  ['axes', '28 axes'], ['apart', 'What sets you apart'], ['compass', 'Where you sit'], ['figures', 'Figures'], ['countries', 'Countries'],
   ['map', 'Map'], ['books', 'Books'], ['parties', 'Parties'], ['values', 'Values'], ['ideologies', 'Ideologies'],
   ['analysis', 'Axis by axis'], ['disagree', 'Disagreements'], ['government', 'Ideal government'], ['timeline', 'Timeline'],
   ['live', '10 countries'], ['card', 'Result card'], ['compare', 'Compare'],
@@ -52,28 +57,56 @@ const Box = ({ id, title, aside, children, className = '' }: { id: string; title
   </Reveal>
 )
 
-// ------------------------------------------------------------------ 12 scales
-function Slider({ p, gid }: { p: Profile; gid: string }) {
-  const g = GROUPS.find((x) => x.id === gid)!
-  const l = lean(p, g)
-  const a = l?.a ?? 50
-  const col = l ? g.colours[l.side] : '#999'
-  const left = Math.min(a, 50), width = Math.abs(50 - a) // the bar runs from the middle to you; the first pole is on the left
-  const pos = 100 - a
+// ------------------------------------------------------------------ 28 axes, grouped under the 12 themes
+
+function AxisSlider({ p, id }: { p: Profile; id: string }) {
+  const axis = AXIS_BY_ID[id], sc = p.axes[id], st = AXIS_STYLE[id]
+  if (axis.kind === 'position') {
+    return (
+      <div className="sl sl-pos">
+        <div className="sl-top"><b>{axis.name}</b>{sc?.position && <span style={{ color: st?.colour }}>{sc.position}</span>}</div>
+        <div className="sl-steps">{axis.positions!.map((x) => <span key={x} className={x === sc?.position ? 'on' : ''} style={{ ['--c' as string]: st?.colour }}>{x}</span>)}</div>
+      </div>
+    )
+  }
+  const s = sc?.score
+  if (s == null) return <div className="sl muted"><div className="sl-top"><b>{axis.name}</b><span>not answered</span></div><div className="sl-track" /></div>
+  const a = Math.round(((s + 2) / 4) * 100) // toward the first pole
+  const side = a >= 50 ? 0 : 1, pct = side === 0 ? a : 100 - a
+  const col = side === 0 ? st?.colour : st?.colour2
+  const word = axisWord(id, s)
   return (
     <div className="sl">
-      <div className="sl-top"><b>{GROUP_NAME[g.id]}</b>{l && <span style={{ color: col }}>{l.pct}% {g.poles[l.side]}</span>}</div>
+      <div className="sl-top"><b>{axis.name}</b><span style={{ color: col }}>{pct}% {axis.poles![side]}{word ? ` · ${word}` : ''}</span></div>
       <div className="sl-track">
         <i className="sl-mid" />
-        <em className="sl-fill grow" style={{ left: `${a >= 50 ? 100 - a : 50}%`, width: `${width}%`, background: col, transformOrigin: a >= 50 ? 'right' : 'left' }} data-l={left} />
-        <span className="sl-dot" style={{ left: `${pos}%`, borderColor: col }} />
+        <em className="sl-fill" style={{ left: `${a >= 50 ? 100 - a : 50}%`, width: `${Math.abs(50 - a)}%`, background: col }} />
+        <span className="sl-dot" style={{ left: `${100 - a}%`, borderColor: col }} />
       </div>
       <div className="sl-poles">
-        {[0, 1].map((k) => {
-          const won = l?.side === k
-          return <span key={k} className={won ? 'won' : ''} style={won ? { ['--c' as string]: col } : undefined}><AxisIcon id={g.icons[k][0]} side={g.icons[k][1]} size={20} /> {g.poles[k]}</span>
-        })}
+        {[0, 1].map((k) => <span key={k} className={side === k && pct >= 55 ? 'won' : ''} style={{ ['--c' as string]: k === 0 ? st?.colour : st?.colour2 }}><AxisIcon id={id} side={k as 0 | 1} size={18} /> {axis.poles![k]}</span>)}
       </div>
+    </div>
+  )
+}
+
+function AxesBlock({ p }: { p: Profile }) {
+  return (
+    <div className="ax-themes">
+      {GROUPS.map((g) => {
+        const l = lean(p, g)
+        const col = l ? g.colours[l.side] : '#888'
+        return (
+          <div key={g.id} className="ax-theme" style={{ ['--c' as string]: col }}>
+            <div className="ax-theme-head">
+              <AxisIcon id={g.icons[l?.side ?? 0][0]} side={g.icons[l?.side ?? 0][1]} size={30} />
+              <h3>{GROUP_NAME[g.id]}</h3>
+              {l && <span className="ax-sum">{l.pct}% {g.poles[l.side]}</span>}
+            </div>
+            <div className="ax-rows">{THEME_AXES[g.id].map((id) => <AxisSlider key={id} p={p} id={id} />)}</div>
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -138,23 +171,15 @@ function Apart({ p }: { p: Profile }) {
 // ------------------------------------------------------------------ compass
 function Compass({ p, top }: { p: Profile; top: Ideology }) {
   const eco = lean(p, GROUPS.find((g) => g.id === 'economy')!)
-  const sec = lean(p, GROUPS.find((g) => g.id === 'security')!)
-  const dem = lean(p, GROUPS.find((g) => g.id === 'democracy')!)
   const mor = lean(p, GROUPS.find((g) => g.id === 'morality')!)
-  const x = eco ? 100 - eco.a : 50 // planning = left
-  const auth = ((sec ? sec.a : 50) + (dem ? 100 - dem.a : 50)) / 2 // 100 = authoritarian
-  const y = 100 - auth
   const sp = spectrumStyle(top.spectrum)
   const ecoWord = groupWord(GROUPS.find((g) => g.id === 'economy')!, eco ? (eco.a / 100) * 4 - 2 : null)?.word ?? 'Mixed economy'
   const morWord = mor ? `${mor.pct >= 75 ? 'Strongly ' : ''}${mor.side === 0 ? 'progressive' : 'traditional'}` : 'In between'
   return (
     <div className="cp">
-      <div className="cp-plot">
-        <span className="cp-l c-t">Authoritarian</span><span className="cp-l c-b">Libertarian</span><span className="cp-l c-l">Left</span><span className="cp-l c-r">Right</span>
-        <div className="cp-grid"><i className="h" /><i className="v" /><span className="cp-you" style={{ left: `${x}%`, top: `${y}%`, background: sp.c }}>✕</span></div>
-      </div>
+      <div className="cp-plot"><Cube you={coords(p)} highlight={top.id} size={340} /><small className="muted">Drag to turn. Each dot is an ideology; the red one is you.</small></div>
       <div className="cp-tiles">
-        {[['Politically', top.spectrum, sp.c], ['Economically', ecoWord, '#B33A1E'], ['Socially', morWord, '#A23C77']].map(([k, v, c]) => (
+        {[['Politically', `${top.spectrum} · ${top.family}`, sp.c], ['Economically', ecoWord, '#B33A1E'], ['Socially', morWord, '#A23C77']].map(([k, v, c]) => (
           <div key={k} className="cp-tile" style={{ ['--c' as string]: c }}><span className="cp-ic"><Icon name="compass" size={22} /></span><div><small>{k}</small><b>{v}</b></div></div>
         ))}
       </div>
@@ -384,26 +409,25 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
     const all = allBooks()
     return closest(p, FIGURES, 25).map((x) => ({ x, b: all.find((b) => b.figures.includes(x.ref.id)) })).filter((y) => y.b).slice(0, 3)
   }, [p])
-  const values = GROUPS.map((g) => { const l = lean(p, g); const w = l ? groupWord(g, (l.a / 100) * 4 - 2) : null; return { g, l, w } }).filter((v) => v.w)
   return (
     <div className="rv" style={{ ['--sp' as string]: sp.c, ['--spbg' as string]: sp.bg }}>
       <div className="rv-main">
         <h1 className="display sm">{title.split(' ').slice(0, -1).join(' ')} <em>{title.split(' ').at(-1)}</em></h1>
         <div className="rv-hero">
-          <div className="rv-hero-top"><div><span className="pill">{shown.spectrum}</span><h2>{name || shown.name}</h2></div><MatchRing pct={sim} colour={sp.c} size={112} /></div>
+          <div className="rv-hero-top"><div><Labels i={shown} /><h2>{name || shown.name}</h2></div><MatchRing pct={sim} colour={sp.c} size={112} /></div>
           <blockquote>{describe(shown.id)}</blockquote>
           <button className="rv-about" onClick={() => setAboutOpen(!aboutOpen)}><Icon name="plus" size={14} /> About {shown.name}</button>
           {aboutOpen && <div className="rv-about-body"><p>{shown.family} · {shown.spectrum}. Represented today by {shown.panel || '—'}.</p><Link to={`/library/${shown.slug}`}>Open the full page on {shown.name} →</Link></div>}
         </div>
         {extra}
 
-        <Box id="axes" title="Your 12 scales">
-          <div className="sl-grid stagger-kids">{GROUPS.map((g) => <Slider key={g.id} p={p} gid={g.id} />)}</div>
+        <Box id="axes" title="Your 28 axes" aside={<p className="muted">Grouped under 12 themes; the theme score is the average of its axes.</p>}>
+          <AxesBlock p={p} />
           <div className="rv-edit"><Link to={editTo}>✎ Edit answers</Link></div>
         </Box>
 
         <Box id="apart" title="What sets you apart"><Apart p={p} /></Box>
-        <Box id="compass" title="Political compass"><Compass p={p} top={shown} /></Box>
+        <Box id="compass" title="Where you sit"><Compass p={p} top={shown} /><h3 className="rv-sub">On the map of ideologies</h3><IdeoGrid you={cell(coords(p))} /></Box>
 
         <Box id="figures" title="Figures closest to you">
           <Closest p={p} prefix="f" list={FIGURES} sub={figSub} tabs={[['All', () => true], ['Historical', (r) => !(r as Figure).modern], ['Living', (r) => !!(r as Figure).modern]]} />
@@ -438,26 +462,17 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
             tabs={[['Active parties', (r) => !PARTIES.find((y) => y.id === r.id)!.historical], ['Historical parties', (r) => PARTIES.find((y) => y.id === r.id)!.historical]]} />
         </Box>
 
-        <Box id="values" title="Your values">
-          <div className="val-grid stagger-kids">
-            {values.map(({ g, l, w }) => (
-              <div key={g.id} className="val" style={{ ['--c' as string]: g.colours[l!.side] }}>
-                <AxisIcon id={g.icons[l!.side][0]} side={g.icons[l!.side][1]} size={44} />
-                <div><small>{GROUP_NAME[g.id]}</small><b>{w!.word}</b></div>
-              </div>
-            ))}
-          </div>
-        </Box>
+        <Box id="values" title="Your values" aside={<Link to="/values" className="muted">All values →</Link>}><ValuesBlock p={p} /></Box>
 
         <Box id="ideologies" title="Other ideologies close to you">
           <div className="oi">
             {close.map((c) => { const s = spectrumStyle(c.ideology.spectrum); return (
               <Link key={c.ideology.id} to={`/library/${c.ideology.slug}`} className="oi-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
-                <span className="pill">{c.ideology.spectrum}</span><h3>{c.ideology.name}</h3><em>{c.sim}% match</em>
+                <Labels i={c.ideology} /><h3>{c.ideology.name}</h3><em>{c.sim}% match</em>
                 <span className="cl-more"><Icon name="plus" size={14} /> Learn more about {c.ideology.name}</span>
               </Link>) })}
           </div>
-          {far && <div className="oi-far"><small className="kick">The ideology furthest from you</small><Link to={`/library/${far.ideology.slug}`}><b>{far.ideology.name}</b></Link><span className="pill soft" style={{ ['--sp' as string]: spectrumStyle(far.ideology.spectrum).c }}>{far.ideology.spectrum}</span><em className="muted">{far.sim}%</em></div>}
+          {far && <div className="oi-far"><small className="kick">The ideology furthest from you</small><Link to={`/library/${far.ideology.slug}`}><b>{far.ideology.name}</b></Link><span style={{ ['--sp' as string]: spectrumStyle(far.ideology.spectrum).c }}><Labels i={far.ideology} soft /></span><em className="muted">{far.sim}%</em></div>}
         </Box>
 
         <Box id="analysis" title="Full analysis, axis by axis" aside={<div className="ap-legend">{fig && <span><EntityImage e={ref2e('f', fig.id)} size={18} /> {fig.name}</span>}{cty && <span><EntityImage e={ref2e('c', cty.id)} size={18} /> {cty.name}</span>}</div>}>

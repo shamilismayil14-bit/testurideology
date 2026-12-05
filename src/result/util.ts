@@ -59,3 +59,10 @@ export function startYear(years: string): number | null {
   const y = Number(m[1])
   return /BC|a\.C|BCE/.test(years) ? -y : y
 }
+
+/** The 28 axes under the 12 themes they are summed into. */
+export const THEME_AXES: Record<string, string[]> = {
+  federal: ['1'], democracy: ['2a', '2b', '2c', '22', '24'], security: ['14', '26', '25', '5'], militaristic: ['13'],
+  nationalist: ['8', '9', '16', '23'], economy: ['3', '10', '18', '21'], morality: ['4', '11', '20'], religion: ['6'],
+  egalitarian: ['19', '17'], revolution: ['15'], technology: ['12'], ecology: ['7'],
+}

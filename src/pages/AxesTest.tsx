@@ -1,3 +1,4 @@
+import AnswerSlider from '../components/AnswerSlider'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { grand } from '../lib/grand'
@@ -143,6 +144,8 @@ export default function AxesTest() {
     return () => window.removeEventListener('keydown', h)
   })
 
+  const [style, setStyleS] = useState<'buttons' | 'slider'>(() => (store.get<string>('tui.answerStyle') === 'slider' ? 'slider' : 'buttons'))
+  const setStyle = (x: 'buttons' | 'slider') => { setStyleS(x); store.set('tui.answerStyle', x) }
   const NAMES: Record<Mode, string> = { short: 'short', medium: 'medium', long: 'long' }
   if (asking === 'taken' && taken) return (
     <div className="page runner">
@@ -186,14 +189,19 @@ export default function AxesTest() {
       {item.type === 'statement' && (
         <>
           <h2 className="question statement">{item.s.text}</h2>
-          <div className="options likert">
+          <div className="ans-style"><button className={style === 'buttons' ? 'on' : ''} onClick={() => setStyle('buttons')}>Buttons</button><button className={style === 'slider' ? 'on' : ''} onClick={() => setStyle('slider')}>Slider</button></div>
+          {style === 'slider'
+            ? <AnswerSlider s={item.s} axis={AXIS_BY_ID[item.s.id.split('.')[0]] ?? ax} value={st.answers.statements[item.s.id]} onAnswer={(v) => answerStatement(item.s.id, v)} />
+            : (
+            <div className="options likert">
             {ANSWERS.map((a, i) => (
               <button key={a.value} className={`opt v${a.value} ${st.answers.statements[item.s.id] === a.value ? 'sel' : ''}`} onClick={() => answerStatement(item.s.id, a.value)}>
                 <kbd>{i + 1}</kbd> {a.label}
               </button>
             ))}
             <button className="opt dk" onClick={() => answerStatement(item.s.id, null)}><kbd>0</kbd> Don't know</button>
-          </div>
+            </div>
+            )}
         </>
       )}
       {item.type === 'ladder' && (

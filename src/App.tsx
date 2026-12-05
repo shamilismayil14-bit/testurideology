@@ -22,6 +22,7 @@ import MapPage from './pages/MapPage'
 import Methodology from './pages/Methodology'
 import About from './pages/About'
 import Books from './pages/Books'
+import Values from './pages/Values'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -61,6 +62,7 @@ export default function App() {
           <NavLink to="/figures">Figures</NavLink>
           <NavLink to="/countries">Countries</NavLink>
           <NavLink to="/parties">Parties</NavLink>
+          <NavLink to="/values">Values</NavLink>
           <NavLink to="/books">Books</NavLink>
           <ThemeButton />
           <Link to="/test/ideology" className="btn-dark start">Start →</Link>
@@ -96,6 +98,7 @@ export default function App() {
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/about" element={<About />} />
           <Route path="/books" element={<Books />} />
+          <Route path="/values" element={<Values />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
@@ -104,7 +107,7 @@ export default function App() {
           <div><Link to="/" className="brand"><Logo /></Link><p>Free, private and open about its perspective. © 2026.</p></div>
           <div className="foot-cols">
             <div><small>Project</small><Link to="/about">About &amp; privacy</Link><Link to="/methodology">Methodology</Link><Link to="/questions">Question tree</Link><Link to="/tree">Family tree</Link></div>
-            <div><small>Explore</small><Link to="/library">Ideologies</Link><Link to="/figures">Figures</Link><Link to="/countries">Countries</Link><Link to="/parties">Parties</Link><Link to="/books">Books</Link></div>
+            <div><small>Explore</small><Link to="/library">Ideologies</Link><Link to="/figures">Figures</Link><Link to="/countries">Countries</Link><Link to="/parties">Parties</Link><Link to="/values">Values</Link><Link to="/books">Books</Link></div>
             <div><small>Tools</small><Link to="/tests">All tests</Link><Link to="/compare">Compare</Link><Link to="/map">Map</Link></div>
           </div>
         </div>

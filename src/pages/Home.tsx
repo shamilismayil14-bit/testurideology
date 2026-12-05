@@ -1,3 +1,10 @@
+import Cube from '../components/Cube'
+import IdeoGrid from '../components/IdeoGrid'
+import { nearest, type P3 } from '../lib/cube'
+import { FAMILIES, FAMILY_ORDER } from '../lib/content'
+import { AXIS_BY_ID } from '../lib/scoring'
+import { AxisIcon } from '../components/ui'
+import { GROUP_NAME, THEME_AXES } from '../result/util'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PERSPECTIVE } from '../lib/content'
@@ -139,6 +146,7 @@ export default function Home() {
   const nav = useNavigate()
   const sorter = linked.sorter(), axes = linked.axes()
   const saved = axes ?? sorter
+  const [view, setView] = useState<'family' | 'spectrum'>('family')
   const spCount = (name: string) => IDEOLOGIES.filter((i) => i.spectrum === name).length
   return (
     <div className="home2">
@@ -161,6 +169,8 @@ export default function Home() {
         </div>
         <Deck />
       </section>
+
+      <TryCube />
 
       <Reveal as="section" className="wrap portrait">
         <div className="split-head">
@@ -195,30 +205,56 @@ export default function Home() {
 
       <Reveal as="section" className="wrap axes2">
         <div className="split-head">
-          <h2 className="big">What the scales measure</h2>
-          <p>Your result is summed up on 12 scales, each made from one or more of the 28 detailed axes.</p>
+          <h2 className="big">The 28 axes</h2>
+          <p>Every answer moves you along one of 28 axes. They are grouped under 12 themes so the result stays readable, but each axis is scored and shown on its own.</p>
         </div>
         <div className="axis-cards stagger-kids">
           {GROUPS.map((g, k) => (
             <div key={g.id} className="axis-card">
-              <h3><small>{String(k + 1).padStart(2, '0')}</small> {g.poles[0]} <span>↔</span> {g.poles[1]}</h3>
-              <div className="ac-poles"><i style={{ background: g.colours[0] }} /><span>{g.words[0][1]}</span><span className="sep">or</span><span>{g.words[1][1]}</span><i style={{ background: g.colours[1] }} /></div>
+              <h3><small>{String(k + 1).padStart(2, '0')}</small> {GROUP_NAME[g.id]}</h3>
+              <ul className="ac-axes">{THEME_AXES[g.id].map((id) => { const a = AXIS_BY_ID[id]; return <li key={id}><AxisIcon id={id} size={18} /><b>{a.name}</b><span>{a.poles ? `${a.poles[0]} ↔ ${a.poles[1]}` : a.positions!.join(' · ')}</span></li> })}</ul>
             </div>
           ))}
         </div>
       </Reveal>
 
-      <Reveal as="section" className="wrap spectrum2">
-        <h2 className="big">Find your place on the spectrum</h2>
-        <p className="lede">Every ideology also sits somewhere on the spectrum, from radical left to far right, plus the currents that fit neither end.</p>
-        <div className="sp-bar">{SPECTRUM_STYLES.map((s) => <i key={s.name} style={{ background: s.c }} />)}</div>
-        <div className="sp-cards stagger-kids">
-          {SPECTRUM_STYLES.map((s) => (
-            <Link key={s.name} to={`/library?sp=${encodeURIComponent(s.name)}`} className="sp-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
-              <i /><h3>{s.name}</h3><p>{s.desc}</p><small>{spCount(s.name)} ideologies →</small>
-            </Link>
-          ))}
+      <Reveal as="section" className="wrap">
+        <div className="split-head">
+          <h2 className="big">The map of ideologies</h2>
+          <p>All {IDEOLOGIES.length} ideologies placed by economy (left to right) and authority (top to bottom), with a figure who stands in the middle of each square.</p>
         </div>
+        <IdeoGrid />
+      </Reveal>
+
+      <Reveal as="section" className="wrap spectrum2">
+        <h2 className="big">Six families, eight places on the spectrum</h2>
+        <p className="lede">Every ideology has a family, where it comes from, and a place on the spectrum, where it stands. Marxism-Leninism and patriotic socialism are both in the socialist family, but not in the same place.</p>
+        <div className="seg">{(['family', 'spectrum'] as const).map((k) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{k === 'family' ? 'Families' : 'Spectrum'}</button>)}</div>
+        {view === 'family' ? (
+          <div className="sp-cards fam-cards stagger-kids">
+            {FAMILY_ORDER.map((f) => {
+              const xs = IDEOLOGIES.filter((i) => i.family === f), fam = FAMILIES[f]
+              return (
+                <Link key={f} to="/library" className="sp-card" style={{ background: 'var(--surface)', ['--sp' as string]: fam.colour === '#FFFFFF' ? '#B08D2A' : fam.colour === '#F2C318' ? '#9A7700' : fam.colour }}>
+                  <i /><h3>{f}</h3><p>{fam.core}.</p>
+                  <div className="lib-mix">{SPECTRUM_STYLES.map((x) => { const k = xs.filter((i) => i.spectrum === x.name).length; return k ? <span key={x.name} style={{ flex: k, background: x.c }} title={`${x.name}: ${k}`} /> : null })}</div>
+                  <small>{xs.length} ideologies →</small>
+                </Link>
+              )
+            })}
+          </div>
+        ) : (
+          <>
+            <div className="sp-bar">{SPECTRUM_STYLES.map((s) => <i key={s.name} style={{ background: s.c }} />)}</div>
+            <div className="sp-cards stagger-kids">
+              {SPECTRUM_STYLES.map((s) => (
+                <Link key={s.name} to={`/library?sp=${encodeURIComponent(s.name)}`} className="sp-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
+                  <i /><h3>{s.name}</h3><p>{s.desc}</p><small>{spCount(s.name)} ideologies →</small>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </Reveal>
 
       <section className="dark-band">
@@ -244,5 +280,31 @@ export default function Home() {
         </div>
       </Reveal>
     </div>
+  )
+}
+
+function TryCube() {
+  const [x, setX] = useState(-60), [y, setY] = useState(15), [z, setZ] = useState(-45)
+  const you: P3 = [x / 100, y / 100, z / 100]
+  const near = nearest(you)
+  const row = (label: [string, string], v: number, set: (n: number) => void) => (
+    <label className="tc-row"><span>{label[0]}</span>
+      <input type="range" min={-100} max={100} value={v} onChange={(e) => set(Number(e.target.value))} style={{ ['--v' as string]: `${(v + 100) / 2}%` }} />
+      <span>{label[1]}</span></label>
+  )
+  return (
+    <Reveal as="section" className="wrap trycube">
+      <div className="tc-copy">
+        <h2 className="big">Try it in ten seconds</h2>
+        <p className="lede">Move the sliders to place yourself, and watch the closest of {IDEOLOGIES.length} ideologies change. The test does the same thing properly, on 28 axes.</p>
+        {row(['Left', 'Right'], x, setX)}
+        {row(['Libertarian', 'Authoritarian'], y, setY)}
+        {row(['Progressive', 'Traditional'], z, setZ)}
+        <p className="tc-near">Right now you'd be closest to <Link to={`/library/${near.i.slug}`}><b>{near.i.name}</b></Link>.</p>
+        <p className="small muted">{near.i.family} · {near.i.spectrum}</p>
+        <Link className="btn-dark lg" to="/test/axes/medium">Take the real test <Icon name="arrow" size={20} /></Link>
+      </div>
+      <div className="tc-cube"><Cube you={you} highlight={near.i.id} /><small className="muted">Drag the cube to turn it. Each dot is an ideology.</small></div>
+    </Reveal>
   )
 }
