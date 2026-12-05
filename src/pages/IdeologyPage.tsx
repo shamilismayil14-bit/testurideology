@@ -3,6 +3,7 @@ import { ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { AxisBar, IdeologyChip, describe } from '../components/ui'
 import EntityHero from '../components/EntityHero'
+import SelfTest from '../components/SelfTest'
 import THINKERS from '../data/thinkers.json'
 
 const TH = THINKERS as Record<string, { thinkers: string; texts: string }>
@@ -33,6 +34,7 @@ export default function IdeologyPage() {
           ...closest(p, COUNTRIES, 1).map((x) => ({ label: 'Closest country', key: `c:${x.ref.id}`, sim: x.sim })),
         ]}
         compare={`/compare?e=i:${i.slug}`} />
+      <SelfTest p={p} entryKey={`i:${i.slug}`} name={i.name} />
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{near.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>

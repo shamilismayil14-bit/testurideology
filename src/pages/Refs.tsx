@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import SelfTest from '../components/SelfTest'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
 import { AXES, IDEOLOGY_BY_ID, closestIdeologies } from '../lib/scoring'
@@ -110,6 +111,7 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
             : closest(p, COUNTRIES, 1).map((x) => ({ label: 'Closest country', key: `c:${x.ref.id}`, sim: x.sim }))),
         ]}
         compare={`/compare?e=${encodeURIComponent(e.key)}`} />
+      <SelfTest p={p} entryKey={e.key} name={e.name} />
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{ideos.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
