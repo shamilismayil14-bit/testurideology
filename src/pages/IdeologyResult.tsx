@@ -8,7 +8,7 @@ import { linked } from '../lib/codec'
 import { decodeScores } from '../lib/scorecode'
 import { IDEOLOGIES, closestIdeologies, similarity } from '../lib/scoring'
 import { encodeScores } from '../lib/scorecode'
-import { Flag, FamilyChip } from '../components/ui'
+import { Flag, FamilyChip, describe } from '../components/ui'
 
 export default function IdeologyResult() {
   const [q] = useSearchParams()
@@ -49,6 +49,7 @@ export default function IdeologyResult() {
       {ideology ? (
         <section>
           <p>
+            {describe(ideology.id) && <>{describe(ideology.id)}<br /><br /></>}
             <b>{ideology.name}</b> belongs to the {ideology.family.toLowerCase()} family{ideology.branch && ideology.branch !== ideology.family ? ` (branch: ${ideology.branch})` : ''}.
             {ideology.panel && <> Today it is represented by: {ideology.panel}.</>}
             {ideology.texts && <> Key texts and thinkers: {ideology.texts}.</>}

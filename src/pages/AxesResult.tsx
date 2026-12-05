@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { decodeAnswers, packAnswers, unpackAnswers } from '../lib/codec'
 import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { linked } from '../lib/codec'
-import { Flag } from '../components/ui'
+import { Flag, ResultBlurb } from '../components/ui'
 import { useEffect } from 'react'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import Matches from '../components/Matches'
@@ -51,6 +51,7 @@ export default function AxesResult() {
     <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
 
       <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={share} />
+      <ResultBlurb ideology={shown} />
 
       {sorterIdeo && top && (
         <section className="both-tests">

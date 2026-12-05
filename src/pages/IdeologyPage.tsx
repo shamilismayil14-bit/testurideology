@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
-import { AxisBar, IdeologyChip } from '../components/ui'
+import { AxisBar, IdeologyChip, describe } from '../components/ui'
 import EntityHero from '../components/EntityHero'
 import THINKERS from '../data/thinkers.json'
 
@@ -20,6 +20,7 @@ export default function IdeologyPage() {
       <EntityHero e={ENTITY_BY_KEY[`i:${i.slug}`]}
         pills={[i.family, i.branch && i.branch !== i.family ? i.branch : '', p.regime ? `Favours: ${p.regime}` : '']}
         desc={<>
+          {describe(i.id) && <p className="lead-desc">{describe(i.id)}</p>}
           {TH[i.id] && <p><b>Key thinkers:</b> {TH[i.id].thinkers}</p>}
           {TH[i.id] && <p><b>Key texts:</b> {TH[i.id].texts}</p>}
           {i.panel && <p><b>Represented today by:</b> {i.panel}</p>}

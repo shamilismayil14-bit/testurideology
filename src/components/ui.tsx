@@ -49,9 +49,23 @@ export function FamilyChip({ family }: { family: string }) {
   )
 }
 
+import DESCRIBE from '../data/describe.json'
+/** One- or two-sentence description of an ideology. */
+export const describe = (id: string) => (DESCRIBE as Record<string, string>)[id] ?? ''
+
+/** The headline ideology's description, shown under a test result. */
+export function ResultBlurb({ ideology }: { ideology?: Ideology | null }) {
+  if (!ideology || !describe(ideology.id)) return null
+  return (
+    <section className="blurb">
+      <p><b>{ideology.name}:</b> {describe(ideology.id)} <Link to={`/library/${ideology.slug}`}>More</Link></p>
+    </section>
+  )
+}
+
 export function IdeologyChip({ ideology, sim }: { ideology: Ideology; sim?: number }) {
   return (
-    <Link to={`/library/${ideology.slug}`} className="ichip" style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
+    <Link to={`/library/${ideology.slug}`} className="ichip" title={describe(ideology.id)} style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
       <Flag id={ideology.id} h={16} />
       <span>{ideology.name}</span>
       {sim !== undefined && <b>{sim}%</b>}

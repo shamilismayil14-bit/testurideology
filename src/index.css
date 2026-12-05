@@ -529,3 +529,5 @@ body { overflow-x: hidden; }
 .grand-bar li.now { opacity: 1; font-weight: 700; }
 .grand-steps { display: grid; gap: .7rem; padding-left: 1.2rem; margin: 1.2rem 0; }
 .grand-steps li span { display: block; opacity: .8; }
+.blurb p { font-size: 1.05rem; line-height: 1.5; }
+.lead-desc { font-size: 1.1rem; line-height: 1.5; }

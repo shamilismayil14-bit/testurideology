@@ -8,7 +8,7 @@ import { tintColour } from '../lib/content'
 import { decodeF, foreignScores, foreignTypes } from '../lib/foreign'
 import { DIMS } from '../data/foreign'
 import { GRAND_STAGES, grand } from '../lib/grand'
-import { AxisBar, Flag, IdeologyChip, ResumePrompt } from '../components/ui'
+import { AxisBar, Flag, IdeologyChip, ResumePrompt, ResultBlurb } from '../components/ui'
 import Matches from '../components/Matches'
 import Poster from '../components/Poster'
 import { GROUPS } from './AxesResult'
@@ -69,6 +69,7 @@ export function GrandResult() {
   return (
     <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
       <Poster p={p} top={shown ?? null} title={title} kicker={`Grand test · ${shown?.family ?? ''}`} code={share} />
+      <ResultBlurb ideology={shown} />
 
       <section className="grand-three">
         <h2>Your three tests</h2>

@@ -107,6 +107,7 @@ export default function Methodology() {
         <li>Otherwise the parent ideology's answer, or no answer.</li>
       </ol>
       <p><b>Programme versus practice.</b> For courts and checks on power, what parties did in government counts, not only what they promise (so national conservatism scores low on separation of powers).</p>
+      <p><b>Migration for Marxist-Leninist ideologies</b> (Marxism-Leninism, Anti-revisionism, Hoxhaism, Maoism and its branches, Titoism, Juche, Guevarism) is scored from how socialist states actually handled it, read from a Marxist-Leninist point of view: movement planned with the economy rather than left to the labour market, refuge for people fleeing capitalist and fascist repression, foreign students and workers under state agreements, and returning compatriots welcomed. So Titoist Yugoslavia, with open borders, scores more open than Hoxha's Albania.</p>
       <p><b>Radical right populism</b> is in the conservative family as a border case with fascism: it accepts elections and has none of fascism's institutions (corporatism, one party, a leader principle), but its roots and milieu overlap with the far right.</p>
 
       <h2 id="m-countries">8. How countries were scored</h2>

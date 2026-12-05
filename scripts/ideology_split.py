@@ -57,6 +57,27 @@ SPLIT = {
     'I079': {'2c.R2': -2, '21.7': 2, '3.9': -1, '12.3': 1, '15.5': 2, '2a.6': 2, '4.4': 2},  # autonomia: refusal of work, outside the party
 }
 
+# Migration for Marxist-Leninist ideologies, scored from how socialist states handled it, read from a Marxist-Leninist
+# point of view: movement was planned with the economy rather than left to the labour market; political refugees from
+# capitalist and fascist countries were taken in (Spanish Republicans, Chileans, Greeks, Kurds, ANC members); foreign
+# students and workers came under state agreements; there was no pool of undocumented labour to deport.
+# Statements: 23.1 free movement, 23.2 strictly limit, 23.3 always take refugees, 23.4 send refugees back,
+#             23.5 path to citizenship, 23.6 deport undocumented.
+MIGRATION = {
+    'I051': [0, -1, 2, -1, 1, -1],   # Marxism-Leninism: Soviet practice
+    'I052': [0, 0, 2, -1, 1, 0],     # Anti-revisionism: the stricter Stalin-era regime
+    'I053': [-1, 1, 1, 0, 0, 1],     # Hoxhaism: Albania's near-closed borders
+    'I054': [0, -1, 2, -1, 1, -1],   # Maoism: returning overseas Chinese, Indochinese refugees after 1978
+    'I055': [1, -1, 2, -2, 2, -1],   # MLM: movements, not states
+    'I056': [1, -1, 2, -2, 2, -1],
+    'I057': [2, -2, 2, -2, 2, -2],   # MTW: migration from the South as a right against imperialism
+    'I058': [2, -1, 1, -1, 1, -1],   # Titoism: open borders, workers free to work abroad
+    'I059': [1, -1, 1, -1, 1, -1],   # Juche: took in returning Koreans from Japan and elsewhere
+    'I060': [1, -1, 2, -1, 2, -1],   # Guevarism: Cuba's refuge for Latin American exiles
+}
+for iid, v in MIGRATION.items():
+    SPLIT.setdefault(iid, {}).update({f'23.{k + 1}': x for k, x in enumerate(v)})
+
 p = ROOT / 'src/data/ideologies.json'
 data = json.loads(p.read_text())
 ideos = data if isinstance(data, list) else data['ideologies']
