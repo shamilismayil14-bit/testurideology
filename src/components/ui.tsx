@@ -142,15 +142,25 @@ export function Spider({ series, axes }: { series: { name: string; colour: strin
 }
 
 /** "What does this mean?" — a plain-language explanation under a question. */
-export function Help({ text }: { text?: string }) {
+export function Help({ text, options, explain }: { text?: string; options?: string[]; explain?: string[] }) {
   const [open, setOpen] = useState(false)
-  if (!text) return null
+  const lines = options && explain ? options.map((o, i) => [o, explain[i]] as const).filter(([, e]) => e) : []
+  if (!text && !lines.length) return null
   return (
     <div className="help">
       <button className="help-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span aria-hidden>?</span> {open ? 'Hide explanation' : 'What does this mean?'}
       </button>
-      {open && <p className="help-text">{text}</p>}
+      {open && (
+        <div className="help-text">
+          {text && <p>{text}</p>}
+          {lines.length > 0 && (
+            <dl className="help-opts">
+              {lines.map(([o, e]) => (<div key={o}><dt>{o}</dt><dd>{e}</dd></div>))}
+            </dl>
+          )}
+        </div>
+      )}
     </div>
   )
 }

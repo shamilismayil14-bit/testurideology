@@ -377,3 +377,20 @@ body { overflow-x: hidden; }
 .taken .btn:not(.primary) { background: transparent; color: inherit; border: 2px solid currentColor; }
 .taken .btn.primary { background: var(--bg); color: var(--ink); border: 2px solid var(--bg); }
 .taken.compact { max-width: 34rem; }
+
+.help-text p { margin: 0 0 .6rem; }
+.help-opts { margin: 0; display: grid; gap: .55rem; }
+.help-opts div { padding-left: .75rem; border-left: 3px solid var(--line); }
+.help-opts dt { font-weight: 600; font-size: .92rem; }
+.help-opts dd { margin: .1rem 0 0; color: var(--muted); font-size: .92rem; }
+.qx-why { display: block; color: var(--muted); font-size: .88rem; margin: .15rem 0 .3rem; font-weight: 400; }
+.method .toc { margin: 1rem 0 2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.method .toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+.method .toc a { text-decoration: none; }
+.method .toc a:hover { text-decoration: underline; }
+.method h2 { scroll-margin-top: 5rem; }
+.method .example { padding: .75rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.method .formula { font-family: ui-monospace, Consolas, monospace; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--surface); }
+.method-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.method-table th, .method-table td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .method .toc ol { columns: 1; } .method-table td:nth-child(2) { display: none; } .method-table th:nth-child(2) { display: none; } }

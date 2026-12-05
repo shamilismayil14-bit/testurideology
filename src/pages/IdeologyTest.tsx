@@ -4,6 +4,9 @@ import { replay, SKIP, withModifiers } from '../lib/flow'
 import { linked, store } from '../lib/codec'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
 import { Help, ResumePrompt, TakenBanner } from '../components/ui'
+import EXPLAIN from '../data/explain.json'
+
+const EX = EXPLAIN as Record<string, { about: string; opts: string[] }>
 
 const KEY = 'tui.sorter'
 
@@ -76,7 +79,7 @@ export default function IdeologyTest() {
         </div>
       )}
       <h2 className="question">{q.question}</h2>
-      <Help key={q.id} text={q.help} />
+      <Help key={q.id} text={EX[q.id]?.about || q.help} options={q.options} explain={EX[q.id]?.opts} />
       <div className="options">
         {q.options.map((o, i) => (
           <button key={o} className="opt" onClick={() => choose(i)}>

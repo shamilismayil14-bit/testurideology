@@ -18,7 +18,7 @@ export default function Tests() {
       {sorter && <TakenBanner which="ideology" name={sorter.name} onView={() => nav(sorter.url ?? `/result/ideology?i=${sorter.id}`, { state: { fromTest: true } })} />}
       {axes && <TakenBanner which={`${axes.mode ?? ''} axes`.trim()} name={axes.name} onView={() => nav(axes.url ?? `/s/${axes.code}`, { state: { fromTest: true } })} />}
       <h1>Choose a test</h1>
-      <p className="lede">The ideology tests follow a path of questions to a named result. The axes tests score you on 26 scales and match you to the closest ideologies.</p>
+      <p className="lede">The ideology tests follow a path of questions to a named result. The axes tests score you on 28 axes and match you to the closest ideologies.</p>
       <div className="cards">
         {TESTS.map((t) => (
           <Link key={t.to} to={t.to} className="card">

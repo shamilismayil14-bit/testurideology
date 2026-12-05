@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { SORTER, isResult } from '../lib/flow'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
 import { Flag } from '../components/ui'
+import EXPLAIN from '../data/explain.json'
+const EX = EXPLAIN as Record<string, { about: string; opts: string[] }>
 
 type Mode = 'default' | 'open' | 'closed'
 function Node({ id, depth, mode }: { id: string; depth: number; mode: Mode }) {
@@ -56,17 +58,19 @@ function Explorer() {
       <div className="qx-q">
         <span className="qx-step">Question {trail.length}</span>
         <h2>{n.q}</h2>
-        <p className="small">{n.help}</p>
+        <p className="small">{EX[cur]?.about ?? n.help}</p>
       </div>
       <div className="qx-opts">
         {n.options.map((o, i) => isResult(o.to) ? (
           <Link key={o.label} className="qx-opt qx-res" to={`/library/${IDEOLOGY_BY_ID[o.to].slug}`} style={{ borderColor: IDEOLOGY_BY_ID[o.to].colour }}>
             <span className="qx-ans">{o.label}</span>
+            {EX[cur]?.opts[i] && <span className="qx-why">{EX[cur].opts[i]}</span>}
             <span className="qx-to"><Flag id={o.to} h={22} /> {IDEOLOGY_BY_ID[o.to].name}</span>
           </Link>
         ) : (
           <button key={o.label} className="qx-opt" onClick={() => go(i, o.to)}>
             <span className="qx-ans">{o.label}</span>
+            {EX[cur]?.opts[i] && <span className="qx-why">{EX[cur].opts[i]}</span>}
             <span className="qx-to">→ {SORTER.nodes[o.to].q} <small>({count(o.to)} results)</small></span>
           </button>
         ))}
