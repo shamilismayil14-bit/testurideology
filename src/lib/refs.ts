@@ -5,7 +5,7 @@ import { profileOf, similarity } from './scoring'
 interface RefBase { id: string; name: string; a: string }
 export interface Country extends RefBase { iso: string; base: string; note: string }
 export interface Party extends RefBase { iso: string; country: string; short: string; base: string; historical: boolean; note: string }
-export interface Figure extends RefBase { years: string; country: string; role: string; base: string; src: string }
+export interface Figure extends RefBase { years: string; country: string; role: string; base: string; src: string; modern?: boolean; party?: string }
 
 const R = refsData as unknown as { statements: string[]; countries: Country[]; parties: Party[]; figures: Figure[] }
 export const COUNTRIES = R.countries

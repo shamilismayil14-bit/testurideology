@@ -35,7 +35,7 @@ export default function Matches({ p, mode }: { p: Profile; mode: string }) {
       {mode === 'short' && <p className="small">From the short test these matches are rough. The medium and long tests make them more precise.</p>}
       <div className="match-grid">
         <div className="match-card">
-          <h3>Historical figures</h3>
+          <h3>Figures</h3>
           <ul>
             {figs.map(({ ref, sim }) => (
               <Row key={ref.id} to={`/figures/${ref.id}`} sim={sim} title={ref.name} sub={`${ref.role} · ${ref.years}`}

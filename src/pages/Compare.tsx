@@ -43,7 +43,7 @@ export default function Compare() {
   return (
     <div className="page">
       <h1>Compare</h1>
-      <p className="lede">Put up to {MAX} side by side: ideologies, historical figures, countries and parties{youP ? ', next to your result' : ''}.</p>
+      <p className="lede">Put up to {MAX} side by side: ideologies, figures, countries and parties{youP ? ', next to your result' : ''}.</p>
 
       <div className="picker">
         <div className="filters">

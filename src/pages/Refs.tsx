@@ -12,7 +12,7 @@ export function LibraryTabs() {
   return (
     <nav className="tabs" aria-label="Library">
       <NavLink to="/library" end>Ideologies</NavLink>
-      <NavLink to="/figures">Historical figures</NavLink>
+      <NavLink to="/figures">Figures</NavLink>
       <NavLink to="/countries">Countries</NavLink>
       <NavLink to="/parties">Parties</NavLink>
     </nav>
@@ -26,7 +26,8 @@ export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const [hist, setHist] = useState<'all' | 'modern' | 'historical'>('all')
   const all = byKind(kind)
   const list = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.toLowerCase()))
-    .filter((e) => kind !== 'party' || hist === 'all' || (hist === 'historical') === e.sub.includes('historical'))
+    .filter((e) => hist === 'all' || (kind === 'party' ? (hist === 'historical') === e.sub.includes('historical')
+      : kind === 'figure' ? (hist === 'modern') === e.sub.endsWith(' · modern') : true))
   const groups = useMemo(() => {
     const g = new Map<string, Entity[]>()
     for (const e of list) {
@@ -42,14 +43,14 @@ export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
       <LibraryTabs />
       <h1>{KIND_LABEL[kind]}</h1>
       <p className="lede">
-        {kind === 'figure' && `${FIGURES.length} figures, at least one for every ideology. Each is scored on the same 221 statements from their own writings and actions.`}
+        {kind === 'figure' && `${FIGURES.length} figures: ${FIGURES.filter((f) => !f.modern).length} historical ones (at least one for every ideology) and ${FIGURES.filter((f) => f.modern).length} living leaders, politicians and thinkers. All are scored on the same 221 statements.`}
         {kind === 'country' && `${COUNTRIES.length} countries, scored on their constitutions and laws (or on practice where the two are far apart).`}
         {kind === 'party' && `${PARTIES.length} parties: current parties in ${new Set(PARTIES.filter((p) => !p.historical).map((p) => p.iso)).size} countries, plus historical parties.`}
       </p>
       <div className="filters">
         <input placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-        {kind === 'party' && (['all', 'modern', 'historical'] as const).map((h) => (
-          <button key={h} className={hist === h ? 'fbtn on' : 'fbtn'} onClick={() => setHist(h)}>{h === 'all' ? 'All' : h === 'modern' ? 'Current' : 'Historical'}</button>
+        {kind !== 'country' && (['all', 'modern', 'historical'] as const).map((h) => (
+          <button key={h} className={hist === h ? 'fbtn on' : 'fbtn'} onClick={() => setHist(h)}>{h === 'all' ? 'All' : h === 'modern' ? (kind === 'figure' ? 'Modern' : 'Current') : 'Historical'}</button>
         ))}
       </div>
       {groups.map(([g, items]) => (
@@ -95,7 +96,10 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
           {kind === 'party' && party?.note && <p>{party.note}.</p>}
           {base && <p>Closest in its roots to <Link to={`/library/${base.slug}`}>{base.name}</Link>{base.family ? ` (${base.family})` : ''}{p.regime && kind !== 'country' ? `; favours ${p.regime.toLowerCase()}` : ''}.</p>}
           {fig && <p className="small"><b>Sources:</b> {fig.src}</p>}
-          {base && <p className="small">Scored from {kind === 'figure' ? 'their own writings and actions' : kind === 'party' ? 'the party programme and its record' : 'the constitution and laws'}, starting from {base.name}.</p>}
+          {fig?.party && PARTIES.find((x) => x.id === fig.party) && (
+            <p className="small">Scored like their party, <Link to={`/parties/${fig.party}`}>{PARTIES.find((x) => x.id === fig.party)!.name}</Link>, then changed where their own record differs.</p>
+          )}
+          {base && !fig?.party && <p className="small">Scored from {kind === 'figure' ? 'their own writings and actions' : kind === 'party' ? 'the party programme and its record' : 'the constitution and laws'}, starting from {base.name}.</p>}
         </>}
         closest={[
           { label: 'Closest ideology', key: `i:${ideos[0].ideology.slug}`, sim: ideos[0].sim },

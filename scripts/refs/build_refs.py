@@ -10,6 +10,7 @@ from common import ROOT, STATEMENTS, TEXT, IDEOS, build, parse_facts
 from countries_law import C
 from figures import F
 from parties import P, HIST_COUNTRY
+from modern import M
 
 
 def enc(ans):
@@ -25,15 +26,6 @@ for iso, (name, base, facts, ov, note) in C.items():
     ans = build(base, facts, ov)
     countries.append(dict(id=iso.lower(), iso=iso, name=name, base=base, note=note, a=enc(ans), _ans=ans, _facts=facts))
 
-figures = []
-seen_ideos = set()
-for fid, name, years, country, role, base, until, ov, src in F:
-    ans = build(base, '', ov, active_until=until)
-    figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=base.split(':')[0], src=src, a=enc(ans), _ans=ans))
-    seen_ideos.add(base.split(':')[0].split(',')[0])
-missing = [i['name'] for i in IDEOS.values() if i['id'] not in seen_ideos]
-assert not missing, f'ideologies without a figure: {missing}'
-
 cname = {iso: v[0] for iso, v in C.items()} | HIST_COUNTRY
 parties = []
 ids = set()
@@ -45,6 +37,31 @@ for iso, name, short, base, facts, ov, note in P:
     ids.add(pid)
     parties.append(dict(id=pid, iso=iso, country=cname[iso], name=name, short=short, base=base, historical=hist,
                         note='' if hist else note, a=enc(ans), _ans=ans))
+
+figures = []
+seen_ideos = set()
+for fid, name, years, country, role, base, until, ov, src in F:
+    ans = build(base, '', ov, active_until=until)
+    figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=base.split(':')[0], src=src, a=enc(ans), _ans=ans))
+    seen_ideos.add(base.split(':')[0].split(',')[0])
+missing = [i['name'] for i in IDEOS.values() if i['id'] not in seen_ideos]
+assert not missing, f'ideologies without a figure: {missing}'
+
+# modern figures: from their party's answers ('party:<id>') or an ideology blend, then their own overrides
+party_by_id = {p['id']: p for p in parties}
+fids = {f['id'] for f in figures}
+for fid, name, years, country, role, base, ov, src in M:
+    assert fid not in fids, fid
+    fids.add(fid)
+    if base.startswith('party:'):
+        pt = party_by_id[base[6:]]
+        ans = dict(pt['_ans'])
+        for k, v in ov.items(): ans[k] = v
+        ibase = pt['base'].split(',')[0].split(':')[0]
+    else:
+        ans = build(base, '', ov, active_until=None)
+        ibase = base.split(',')[0].split(':')[0]
+    figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=ibase, src=src, modern=True, **({'party': base[6:]} if base.startswith('party:') else {}), a=enc(ans), _ans=ans))
 
 out = dict(statements=STATEMENTS,
            countries=[{k: v for k, v in c.items() if not k.startswith('_')} for c in countries],

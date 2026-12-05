@@ -3,7 +3,7 @@ import { IDEOLOGIES, IDEOLOGY_BY_ID, ideologyProfile } from './scoring'
 import { COUNTRIES, FIGURES, PARTIES, refProfile } from './refs'
 
 export type Kind = 'ideology' | 'figure' | 'country' | 'party'
-export const KIND_LABEL: Record<Kind, string> = { ideology: 'Ideologies', figure: 'Historical figures', country: 'Countries', party: 'Parties' }
+export const KIND_LABEL: Record<Kind, string> = { ideology: 'Ideologies', figure: 'Figures', country: 'Countries', party: 'Parties' }
 export const KIND_ONE: Record<Kind, string> = { ideology: 'Ideology', figure: 'Figure', country: 'Country', party: 'Party' }
 
 export interface Entity {
@@ -28,7 +28,7 @@ export const ENTITIES: Entity[] = [
     url: `/library/${i.slug}`, profile: () => ideologyProfile(i.id),
   })),
   ...FIGURES.map((f): Entity => ({
-    key: `f:${f.id}`, kind: 'figure', name: f.name, sub: `${f.role} · ${f.years}`, colour: IDEOLOGY_BY_ID[f.base]?.colour ?? '#666',
+    key: `f:${f.id}`, kind: 'figure', name: f.name, sub: `${f.role} · ${f.years}${f.modern ? ' · modern' : ''}`, colour: IDEOLOGY_BY_ID[f.base]?.colour ?? '#666',
     ideologyId: f.base, family: IDEOLOGY_BY_ID[f.base]?.family ?? '', url: `/figures/${f.id}`, profile: () => refProfile(f),
   })),
   ...COUNTRIES.map((c): Entity => ({

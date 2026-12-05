@@ -89,7 +89,7 @@ export default function Home() {
         <div>
           <h1>Where do you <em>really</em> stand in politics?</h1>
           <p className="lede">
-            Answer plain questions, one at a time, and find your ideology, plus the countries, parties and historical figures
+            Answer plain questions, one at a time, and find your ideology, plus the countries, parties and figures, past and present,
             closest to what you think. Two minutes for the quick test, more if you want the full map of your views.
           </p>
           <div className="home-cta">

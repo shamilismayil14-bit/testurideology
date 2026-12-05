@@ -91,7 +91,7 @@ export default function MapPage() {
   return (
     <div className="page map-page">
       <h1>Map</h1>
-      <p className="lede">Pick any two axes and see where ideologies, historical figures, countries and parties sit. Click a point to see what it is.</p>
+      <p className="lede">Pick any two axes and see where ideologies, figures, countries and parties sit. Click a point to see what it is.</p>
       <div className="filters">
         {PRESETS.map((pr) => (
           <button key={pr.name} className={x === pr.x && y === pr.y ? 'fbtn on' : 'fbtn'} onClick={() => { setX(pr.x); setY(pr.y) }}>{pr.name}</button>
