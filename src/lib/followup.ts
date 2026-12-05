@@ -17,9 +17,9 @@ export function nextFollowup(a: AnswerSet, skipped: string[], asked: number, max
   if (asked >= max) return null
   const p = profileOf(a)
   const top = closestIdeologies(p, 6)
-  if (top.length < 2 || top[0].sim - top[1].sim >= 8) return null
-  // the contenders: everyone within 8 points of the leader (at most 5)
-  const rivals = top.filter((t) => top[0].sim - t.sim < 8).slice(0, 5)
+  if (top.length < 2 || top[0].sim - top[1].sim >= 13) return null
+  // the contenders: everyone within 13 points of the leader (at most 5)
+  const rivals = top.filter((t) => top[0].sim - t.sim < 13).slice(0, 5)
   if (rivals.length < 2) return null
   const skip = new Set(skipped)
   let best: { id: string; spread: number } | null = null

@@ -134,6 +134,9 @@ const WEIGHT: Record<AxisScore['confidence'], number> = { high: 1, medium: 0.75,
  *  between your answer and theirs on the statements you both answered. Each axis then counts once, so an axis
  *  with many statements does not outweigh the others. Where there are no shared statements on an axis (a
  *  shared link holds only scores, or the short test's single-choice questions), the axis scores are compared. */
+/** Average answer gap (on the -2..+2 scale) that counts as a 0 % match. */
+export const SPREAD = 2.5
+
 export function similarity(p: Profile, q: Profile): number | null {
   let sw = 0, s = 0
   for (const ax of AXES) {
@@ -153,7 +156,8 @@ export function similarity(p: Profile, q: Profile): number | null {
     sw += w; s += w * (x.score - y.score) ** 2
   }
   if (!sw) return null
-  return Math.round(100 * (1 - Math.sqrt(s / sw) / 4))
+  // 2.5 points apart on average (about where opposite camps sit) counts as 0 %, so matches spread out instead of bunching at 50-90 %
+  return Math.max(0, Math.round(100 * (1 - Math.sqrt(s / sw) / SPREAD)))
 }
 
 export function closestIdeologies(p: Profile, k = 5, exclude?: string) {
