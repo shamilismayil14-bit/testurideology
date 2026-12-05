@@ -6,6 +6,7 @@ import { SITE_NAME } from './lib/content'
 import Home from './pages/Home'
 import Tests from './pages/Tests'
 import IdeologyTest from './pages/IdeologyTest'
+import ForeignTest, { ForeignResult } from './pages/ForeignTest'
 import AxesTest from './pages/AxesTest'
 import IdeologyResult from './pages/IdeologyResult'
 import AxesResult from './pages/AxesResult'
@@ -68,6 +69,8 @@ export default function App() {
           <Route path="/test/ideology" element={<IdeologyTest />} />
           <Route path="/test/ideology/:mode" element={<IdeologyTest />} />
           <Route path="/test/axes/:mode" element={<AxesTest />} />
+          <Route path="/test/foreign" element={<ForeignTest />} />
+          <Route path="/result/foreign" element={<ForeignResult />} />
           <Route path="/result/ideology" element={<IdeologyResult />} />
           <Route path="/result/axes" element={<AxesResult />} />
           <Route path="/s/:code" element={<AxesResult />} />

@@ -505,3 +505,16 @@ body { overflow-x: hidden; }
   .axr-bar { grid-column: 1 / -1; grid-row: 2; }
   .axr-pos { grid-template-columns: 1fr; }
 }
+
+/* foreign policy test */
+.fp-about { color: var(--muted); margin: -.4rem 0 1rem; }
+.fp-sides { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+.fp-sides > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; }
+.fp-sides p { margin: .3rem 0 0; font-size: .92rem; color: var(--muted); }
+.fp-hero { grid-template-columns: 1fr; }
+.fp-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; }
+.fp-type { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; }
+.fp-type.top { outline: 2px solid #1E3A8A; }
+.fp-type-head { display: flex; justify-content: space-between; gap: .5rem; }
+.fp-type p { margin: .4rem 0 0; font-size: .88rem; color: var(--muted); }
+@media (max-width: 640px) { .fp-sides { grid-template-columns: 1fr; } }

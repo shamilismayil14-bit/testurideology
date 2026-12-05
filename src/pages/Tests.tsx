@@ -7,6 +7,7 @@ export const TESTS = [
   { kind: 'Axes', title: 'Short', desc: 'One plain agree/disagree statement per axis. Your scores, regime and matches.', meta: '~30 statements · 4 min', to: '/test/axes/short' },
   { kind: 'Axes', title: 'Medium', desc: 'Two or three statements per axis, with confidence for each score.', meta: '~80 statements · 12 min', to: '/test/axes/medium' },
   { kind: 'Axes', title: 'Long', desc: 'Every statement, with a breakdown inside each axis.', meta: '~220 statements · 35 min', to: '/test/axes/long' },
+  { kind: 'Foreign policy', title: 'Foreign policy', desc: 'Doctrine statements and which side you take in wars from Korea to Ukraine, Gaza and Iran. Six dimensions and your foreign-policy type.', meta: '37 questions · 8 min', to: '/test/foreign' },
 ]
 
 export default function Tests() {
