@@ -119,4 +119,5 @@ M = [
     ('dalailama', 'The 14th Dalai Lama', '1935–', 'Tibet / India', 'Tibetan Buddhist leader', 'I136', {}, 'Ethics for the New Millennium (1999)'),
     ('ocalan', 'Abdullah Öcalan', '1949–', 'Turkey', 'Founder of the PKK, theorist of democratic confederalism (jailed)', 'I092', {}, 'Democratic Confederalism (2011)'),
     ('piker', 'Hasan Piker', '1991–', 'United States', 'Left-wing streamer and commentator', 'I042', {}, 'Streams and interviews'),
+    ('pendleton', 'Madeline Pendleton', '1986–', 'United States', 'Founder of Tunnel Vision, a clothing company where every worker gets the same wage; socialist TikTok creator and author', 'I042:.5,I046:.3,I043:.2', {}, 'I Survived Capitalism and All I Got Was This Lousy T-Shirt (2024)'),
 ]

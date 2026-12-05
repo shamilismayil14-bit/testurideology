@@ -36,6 +36,7 @@ TITLES = {
     'popeleo': 'Pope Leo XIV', 'dalailama': '14th Dalai Lama', 'ivanishvili': 'Bidzina Ivanishvili',
     'grant': 'Ted Grant', 'haywood': 'Harry Haywood', 'sanders': 'Bernie Sanders', 'aoc': 'Alexandria Ocasio-Cortez',
     'mkhamenei': 'Mojtaba Khamenei', 'elmansouri': 'Fatima Ezzahra El Mansouri', 'espriella': 'Abelardo de la Espriella',
+    'woods': 'Alan Woods (political theorist)', 'pendleton': 'Madeline Pendleton',
 }
 
 
