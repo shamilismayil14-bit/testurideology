@@ -41,7 +41,7 @@ export default function AxesResult() {
   const sorterRank = sorterIdeo ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sorterSim).length : 0
   const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
   const shown = agree ? sorterIdeo : top
-  useEffect(() => { if (fromTest) linked.set('tui.lastAxes', code) }, [code, fromTest])
+  useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${code}?m=${mode}` }) }, [code, fromTest, shown?.name])
 
 
   return (

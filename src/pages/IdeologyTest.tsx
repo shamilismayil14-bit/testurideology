@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { replay, SKIP } from '../lib/flow'
+import { replay, SKIP, withModifiers } from '../lib/flow'
 import { linked, store } from '../lib/codec'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
-import { Help, ResumePrompt } from '../components/ui'
+import { Help, ResumePrompt, TakenBanner } from '../components/ui'
 
 const KEY = 'tui.sorter'
 
 export default function IdeologyTest() {
   const [choices, setChoices] = useState<number[]>(() => store.get<number[]>(KEY) ?? [])
   // unfinished progress from an earlier visit: ask before carrying on
-  const [asking, setAsking] = useState(() => (store.get<number[]>(KEY) ?? []).length > 0)
+  // or a finished result: view it or retake (like 12axes)
+  const [asking, setAsking] = useState<'resume' | 'taken' | null>(() =>
+    (store.get<number[]>(KEY) ?? []).length > 0 ? 'resume' : linked.sorter() ? 'taken' : null)
   const state = useMemo(() => replay(choices), [choices])
   const nav = useNavigate()
 
@@ -20,6 +22,8 @@ export default function IdeologyTest() {
     store.del(KEY)
     const q = new URLSearchParams({ i: state.ideologyId })
     if (state.modifiers.length) q.set('mods', state.modifiers.join('|'))
+    const id = state.ideologyId
+    linked.set('tui.lastSorter', { id, mods: state.modifiers, name: withModifiers(IDEOLOGY_BY_ID[id]?.name ?? '', state.modifiers), url: `/result/ideology?${q}` })
     nav(`/result/ideology?${q}`, { replace: true, state: { fromTest: true } })
   }, [state, nav])
 
@@ -37,11 +41,21 @@ export default function IdeologyTest() {
     return () => window.removeEventListener('keydown', h)
   }, [state, choices.length, asking])
 
-  if (asking) return (
+  if (asking === 'taken') {
+    const r = linked.sorter()!
+    return (
+      <div className="page runner">
+        <TakenBanner compact name={r.name ?? IDEOLOGY_BY_ID[r.id]?.name}
+          onView={() => nav(r.url ?? `/result/ideology?i=${r.id}`, { state: { fromTest: true } })}
+          onRetake={() => { linked.del('tui.lastSorter'); setChoices([]); setAsking(null) }} />
+      </div>
+    )
+  }
+  if (asking === 'resume') return (
     <ResumePrompt title="Carry on where you left off?"
-      detail={`You have an unfinished ideology test (${choices.length} answer${choices.length === 1 ? '' : 's'} so far). Resume it, or start a clean new test. A new test also forgets your earlier results, so nothing from before affects it.`}
-      onResume={() => setAsking(false)}
-      onFresh={() => { setChoices([]); linked.clearAll(); setAsking(false) }} />
+      detail={`You have an unfinished ideology test (${choices.length} answer${choices.length === 1 ? '' : 's'} so far). Resume it, or start again from the first question.`}
+      onResume={() => setAsking(null)}
+      onFresh={() => { setChoices([]); setAsking(null) }} />
   )
   if (!state.question) return <div className="page"><p>Working out your result…</p></div>
   const q = state.question

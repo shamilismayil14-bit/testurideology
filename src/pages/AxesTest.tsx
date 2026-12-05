@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AXES, AXIS_BY_ID, scoreAxis } from '../lib/scoring'
 import { encodeAnswers, linked, store } from '../lib/codec'
-import { ResumePrompt } from '../components/ui'
+import { ResumePrompt, TakenBanner } from '../components/ui'
 import { ANSWERS } from '../lib/content'
 import type { AnswerSet, Statement } from '../lib/types'
 
@@ -73,7 +73,9 @@ export default function AxesTest() {
     const n = ids.filter((id) => asked.has(id)).length
     return n ? { mode: c.mode, n, statements: Object.fromEntries(ids.map((id) => [id, c.statements[id]])) } : null
   }, [mode])
-  const [asking, setAsking] = useState<'resume' | 'carry' | null>(() => (saved && saved.idx > 0 ? 'resume' : carry ? 'carry' : null))
+  const taken = useMemo(() => { const a = linked.axes(); return a && a.mode === mode ? a : null }, [mode])
+  const [asking, setAsking] = useState<'resume' | 'taken' | 'carry' | null>(() =>
+    saved && saved.idx > 0 ? 'resume' : taken ? 'taken' : carry ? 'carry' : null)
   const items = useMemo(() => itemsFor(mode, st.answers, st.carried), [mode, st.answers, st.carried])
   const nav = useNavigate()
   useEffect(() => { store.set(key, st) }, [key, st])
@@ -132,11 +134,18 @@ export default function AxesTest() {
   })
 
   const NAMES: Record<Mode, string> = { short: 'short', medium: 'medium', long: 'long' }
+  if (asking === 'taken' && taken) return (
+    <div className="page runner">
+      <TakenBanner compact name={taken.name}
+        onView={() => nav(taken.url ?? `/s/${taken.code}`, { state: { fromTest: true } })}
+        onRetake={() => { linked.del('tui.lastAxes'); setSt(EMPTY); setAsking(carry ? 'carry' : null) }} />
+    </div>
+  )
   if (asking === 'resume') return (
     <ResumePrompt title="Carry on where you left off?"
-      detail={`You have an unfinished ${NAMES[mode]} axes test (question ${st.idx + 1} of ${items.length}). Resume it, or start a clean new test. A new test also forgets your earlier results, so nothing from before affects it.`}
+      detail={`You have an unfinished ${NAMES[mode]} axes test (question ${st.idx + 1} of ${items.length}). Resume it, or start again from the first question.`}
       onResume={() => setAsking(null)}
-      onFresh={() => { setSt(EMPTY); store.del(CARRY); linked.clearAll(); setAsking(null) }} />
+      onFresh={() => { setSt(EMPTY); setAsking(taken ? 'taken' : carry ? 'carry' : null) }} />
   )
   if (asking === 'carry' && carry) return (
     <ResumePrompt title="Skip what you've already answered?"

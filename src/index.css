@@ -368,3 +368,12 @@ body { overflow-x: hidden; }
 .resume-card { margin: 2rem auto; max-width: 34rem; padding: 1.5rem; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
 .resume-card h2 { margin: 0 0 .5rem; }
 .resume-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+.taken { display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 1.5rem auto; max-width: 60rem; padding: 1.5rem 1.75rem; border-radius: 22px; background: var(--accent-ink); color: var(--bg); }
+.taken h2 { margin: 0 0 .35rem; color: inherit; }
+.taken p { margin: 0; opacity: .9; }
+.taken-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.taken .btn { border-radius: 999px; }
+.taken .btn:not(.primary) { background: transparent; color: inherit; border: 2px solid currentColor; }
+.taken .btn.primary { background: var(--bg); color: var(--ink); border: 2px solid var(--bg); }
+.taken.compact { max-width: 34rem; }

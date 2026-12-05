@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { linked } from '../lib/codec'
+import { TakenBanner } from '../components/ui'
 
 export const TESTS = [
   { kind: 'Ideology', title: 'Ideology test', desc: 'Simple questions, one at a time, lead you to your ideology. Then optional extras like "green" or "feminist".', meta: '5–10 questions · 2 min', to: '/test/ideology' },
@@ -8,8 +10,13 @@ export const TESTS = [
 ]
 
 export default function Tests() {
+  const nav = useNavigate()
+  const sorter = linked.sorter(), axes = linked.axes()
   return (
     <div className="page">
+      {/* results saved in this browser, as on 12axes */}
+      {sorter && <TakenBanner which="ideology" name={sorter.name} onView={() => nav(sorter.url ?? `/result/ideology?i=${sorter.id}`, { state: { fromTest: true } })} />}
+      {axes && <TakenBanner which={`${axes.mode ?? ''} axes`.trim()} name={axes.name} onView={() => nav(axes.url ?? `/s/${axes.code}`, { state: { fromTest: true } })} />}
       <h1>Choose a test</h1>
       <p className="lede">The ideology tests follow a path of questions to a named result. The axes tests score you on 26 scales and match you to the closest ideologies.</p>
       <div className="cards">

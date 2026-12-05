@@ -20,9 +20,10 @@ export default function IdeologyResult() {
   const colour = ideology?.colour ?? fam?.colour ?? '#444'
   const prof = ideology ? ideologyProfile(ideology.id) : null
   const fromTest = !!(useLocation().state as { fromTest?: boolean } | null)?.fromTest
-  useEffect(() => { if (ideology && fromTest) linked.set('tui.lastSorter', { id: ideology.id, mods }) }, [ideology?.id, fromTest])
+  const loc = useLocation()
+  useEffect(() => { if (ideology && fromTest) linked.set('tui.lastSorter', { id: ideology.id, mods, name: title, url: loc.pathname + loc.search }) }, [ideology?.id, fromTest])
   // if the axes test was taken before, show how it compares
-  const axesP = (() => { const c = fromTest ? linked.get<string>('tui.lastAxes') : null; return c ? decodeScores(c) : null })()
+  const axesP = (() => { const c = fromTest ? linked.axes()?.code : null; return c ? decodeScores(c) : null })()
   const axesTop = axesP ? closestIdeologies(axesP, 1)[0] : null
   const mySim = axesP && ideology ? similarity(axesP, prof!) ?? 0 : 0
   const myRank = axesP && ideology ? 1 + IDEOLOGIES.filter((i) => (similarity(axesP, ideologyProfile(i.id)) ?? 0) > mySim).length : 0

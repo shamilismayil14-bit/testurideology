@@ -172,3 +172,19 @@ export function ResumePrompt({ title, detail, resumeLabel = 'Resume', freshLabel
     </div>
   )
 }
+
+/** "You have already taken the test": view the saved result or retake. */
+export function TakenBanner({ name, which, onView, onRetake, compact }: { name?: string; which?: string; onView: () => void; onRetake?: () => void; compact?: boolean }) {
+  return (
+    <div className={'taken' + (compact ? ' compact' : '')}>
+      <div>
+        <h2>You have already taken {which ? `the ${which}` : 'this'} test</h2>
+        <p>{name ? <>Your result was <b>{name}</b>. </> : null}It is saved in this browser, just open it again.</p>
+      </div>
+      <div className="taken-actions">
+        <button className="btn primary" onClick={onView}>View results →</button>
+        {onRetake && <button className="btn" onClick={onRetake}>Retake the test</button>}
+      </div>
+    </div>
+  )
+}
