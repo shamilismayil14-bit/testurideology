@@ -11,9 +11,9 @@
   "file": "images/us-gop.png",
   "id": "us-gop",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28United_States%29",
-  "wikidata": "Q29552",
-  "commons_file": "Democratic Party (United States) logo (traditional).svg"
+  "page": "https://en.wikipedia.org/wiki/Republican_Party_%28United_States%29",
+  "wikidata": "Q29468",
+  "commons_file": "Republican Party (United States) logo (traditional).svg"
  },
  "Liberal Party (Canada)": {
   "file": "images/ca-lpc.png",
@@ -99,17 +99,17 @@
   "file": "images/br-uni-o.png",
   "id": "br-uni-o",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Brazil",
-  "wikidata": "Q504000",
-  "commons_file": "PCdoB logo.svg"
+  "page": "https://en.wikipedia.org/wiki/Brazil_Union",
+  "wikidata": "Q108837483",
+  "commons_file": "União Brasil logo.svg"
  },
  "Social Democratic Party (Brazil)": {
   "file": "images/br-psd.png",
   "id": "br-psd",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Democratic_Labour_Party_%28Brazil%29",
-  "wikidata": "Q1414708",
-  "commons_file": "Logo_of_the_Democratic_Labour_Party_(Brazil).svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Social_Democratic_Party_%28Brazil%2C_2011%29",
+  "wikidata": "Q2054750",
+  "commons_file": "PSD Brazil logo.svg"
  },
  "Socialism and Liberty Party (Brazil)": {
   "file": "images/br-psol.png",
@@ -243,9 +243,9 @@
   "file": "images/ve-psuv.png",
   "id": "ve-psuv",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Venezuela",
-  "wikidata": "Q847914",
-  "commons_file": "PCV logo.svg"
+  "page": "https://en.wikipedia.org/wiki/United_Socialist_Party_of_Venezuela",
+  "wikidata": "Q197864",
+  "commons_file": "PSUV 2024 logo.svg"
  },
  "Vente Venezuela (Venezuela)": {
   "file": "images/ve-vv.png",
@@ -394,10 +394,10 @@
  "Brothers of Italy (Italy)": {
   "file": "images/it-fdi.png",
   "id": "it-fdi",
-  "source": "wikidata P154",
+  "source": "wikipedia infobox logo",
   "page": "https://en.wikipedia.org/wiki/Brothers_of_Italy",
   "wikidata": "Q1757843",
-  "commons_file": "Results of the 2024 European Parliament Election in Italy by Comune (cropped).svg"
+  "commons_file": "Brothers of Italy.svg"
  },
  "Democratic Party (Italy)": {
   "file": "images/it-pd.png",
@@ -419,9 +419,9 @@
   "file": "images/it-fi.png",
   "id": "it-fi",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Forza_Italia_%281994%29",
-  "wikidata": "Q215350",
-  "commons_file": "Forza Italia - logo (Italy, 1993-2009).svg"
+  "page": "https://en.wikipedia.org/wiki/Forza_Italia_%282013%29",
+  "wikidata": "Q14924303",
+  "commons_file": "Logo Forza Italia.svg"
  },
  "League (Italy)": {
   "file": "images/it-lega.png",
@@ -651,9 +651,9 @@
   "file": "images/at-vp.png",
   "id": "at-vp",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
-  "wikidata": "Q131692",
-  "commons_file": "Logo of Freedom Party of Austria.svg"
+  "page": "https://en.wikipedia.org/wiki/Austrian_People%27s_Party",
+  "wikidata": "Q186867",
+  "commons_file": "Volkspartei Logo 2022.svg"
  },
  "Social Democratic Party (Austria)": {
   "file": "images/at-sp.png",
@@ -683,9 +683,9 @@
   "file": "images/se-s.png",
   "id": "se-s",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Swedish_Social_Democratic_Party",
-  "wikidata": "Q105112",
-  "commons_file": "2022 Stockholm City Council election (cropped).svg"
+  "page": "https://en.wikipedia.org/wiki/Religious_Social_Democrats_of_Sweden",
+  "wikidata": "Q4570298",
+  "commons_file": "Socialdemokrater för tro och solidaritet logo.png"
  },
  "Moderate Party (Sweden)": {
   "file": "images/se-m.png",
@@ -826,10 +826,10 @@
  "Confederation (Poland)": {
   "file": "images/pl-kon.png",
   "id": "pl-kon",
-  "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown",
-  "wikidata": "Q80578532",
-  "commons_file": "Confederation of the Polish Crown logo.png"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Confederation_Liberty_and_Independence",
+  "wikidata": "Q61568052",
+  "commons_file": "Logo of the Confederation Liberty and Independence.svg"
  },
  "The Left (Poland)": {
   "file": "images/pl-lewica.png",
@@ -963,9 +963,9 @@
   "file": "images/gr-kke.png",
   "id": "gr-kke",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Liberal_Party_%28Greece%29",
-  "wikidata": "Q937927",
-  "commons_file": "Liberal Party (Greece) emblem 1910.svg"
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Greece",
+  "wikidata": "Q192406",
+  "commons_file": "Logo of the Communist Party of Greece.svg"
  },
  "Servant of the People (Ukraine)": {
   "file": "images/ua-sn.png",
@@ -994,18 +994,18 @@
  "Communist Party of the Russian Federation (Russia)": {
   "file": "images/ru-kprf.png",
   "id": "ru-kprf",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/List_of_political_parties_in_Russia",
-  "wikidata": "Q766570",
-  "commons_file": "Coat_of_Arms_of_the_Russian_Federation_2.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_the_Russian_Federation",
+  "wikidata": "Q192187",
+  "commons_file": "Logo of the Communist Party of the Russian Federation.svg"
  },
  "Liberal Democratic Party of Russia (Russia)": {
   "file": "images/ru-ldpr.png",
   "id": "ru-ldpr",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Russian_Social_Democratic_Labour_Party",
-  "wikidata": "Q204911",
-  "commons_file": "Socialist red flag.svg"
+  "page": "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_of_Russia",
+  "wikidata": "Q212115",
+  "commons_file": "Flag of the Liberal Democratic Party of Russia.svg"
  },
  "A Just Russia – For Truth (Russia)": {
   "file": "images/ru-srzp.png",
@@ -1035,9 +1035,9 @@
   "file": "images/rs-sps.png",
   "id": "rs-sps",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Serbian_Progressive_Party",
-  "wikidata": "Q253586",
-  "commons_file": "Serbian Progressive Party logo.svg"
+  "page": "https://en.wikipedia.org/wiki/Socialist_Party_of_Serbia",
+  "wikidata": "Q752521",
+  "commons_file": "Logo of the Socialist Party of Serbia.svg"
  },
  "Republican People's Party (Turkey)": {
   "file": "images/tr-chp.png",
@@ -1210,10 +1210,10 @@
  "Bharatiya Janata Party (India)": {
   "file": "images/in-bjp.png",
   "id": "in-bjp",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Bharatiya_Janata_Party_%E2%80%93_Karnataka",
-  "wikidata": "Q85746854",
-  "commons_file": "Logo_of_the_Bharatiya_Janata_Party.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Bharatiya_Janata_Party",
+  "wikidata": "Q10230",
+  "commons_file": "Logo of the Bharatiya Janata Party.svg"
  },
  "Indian National Congress (India)": {
   "file": "images/in-inc.png",
@@ -1224,44 +1224,44 @@
   "commons_file": "Indian National Congress hand logo.svg"
  },
  "All India Trinamool Congress (India)": {
-  "file": "images/in-aitc.jpg",
+  "file": "images/in-aitc.png",
   "id": "in-aitc",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Mamata_All_India_Trinamool_Congress",
-  "wikidata": "Q141496933",
-  "commons_file": "Mamata_All_India_Trinamool_Congress_New_Logo.jpg"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Trinamool_Congress",
+  "wikidata": "Q912899",
+  "commons_file": "All India Trinamool Congress logo (3).svg"
  },
  "Dravida Munnetra Kazhagam (India)": {
   "file": "images/in-dmk.png",
   "id": "in-dmk",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Marumalarchi_Dravida_Munnetra_Kazhagam",
-  "wikidata": "Q195119",
-  "commons_file": "MDMK.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Dravida_Munnetra_Kazhagam",
+  "wikidata": "Q1255973",
+  "commons_file": "Flag DMK.svg"
  },
  "Communist Party of India (Marxist) (India)": {
   "file": "images/in-cpi-m.png",
   "id": "in-cpi-m",
-  "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_India_%28Marxist%E2%80%93Leninist%29_Liberation",
-  "wikidata": "Q1452292",
-  "commons_file": "Flag Logo of CPIML.png"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_India_%28Marxist%29",
+  "wikidata": "Q234277",
+  "commons_file": "CPI(M) Official Logo.png"
  },
  "Pakistan Muslim League (N) (Pakistan)": {
-  "file": "images/pk-pml-n.png",
+  "file": "images/pk-pml-n.jpg",
   "id": "pk-pml-n",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Quaid",
-  "wikidata": "Q864345",
-  "commons_file": "PML-Q-flag.png"
+  "page": "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Nawaz",
+  "wikidata": "Q799577",
+  "commons_file": "Pml-n.jpg"
  },
  "Pakistan Tehreek-e-Insaf (Pakistan)": {
-  "file": "images/pk-pti.jpg",
+  "file": "images/pk-pti.png",
   "id": "pk-pti",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Pakistan_Tehreek-e-Insaf_%E2%80%93_Parliamentarians",
-  "wikidata": "Q120755622",
-  "commons_file": "Pakistan_Tehreek-e-Insaf_Parlimentarians_Flag.jpg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Pakistan_Tehreek-e-Insaf",
+  "wikidata": "Q284454",
+  "commons_file": "Flag of the Pakistan Tehreek-e-Insaf.svg"
  },
  "Pakistan Peoples Party (Pakistan)": {
   "file": "images/pk-ppp.png",
@@ -1274,10 +1274,10 @@
  "Bangladesh Nationalist Party (Bangladesh)": {
   "file": "images/bd-bnp.png",
   "id": "bd-bnp",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Bangladesh",
-  "wikidata": "Q2177973",
-  "commons_file": "South_Asian_Communist_Symbol.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Bangladesh_Nationalist_Party",
+  "wikidata": "Q496810",
+  "commons_file": "BNP logo.png"
  },
  "Jamaat-e-Islami (Bangladesh)": {
   "file": "images/bd-ji.png",
@@ -1371,9 +1371,9 @@
   "file": "images/kr-rkp.png",
   "id": "kr-rkp",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Democratic_Party_of_Korea",
-  "wikidata": "Q15978686",
-  "commons_file": "2024 Logo of the Democratic Party of Korea.svg"
+  "page": "https://en.wikipedia.org/wiki/Rebuilding_Korea_Party",
+  "wikidata": "Q124657368",
+  "commons_file": "조국혁신당 로고.svg"
  },
  "Democratic Progressive Party (Taiwan)": {
   "file": "images/tw-dpp.png",
@@ -1408,12 +1408,12 @@
   "commons_file": "Partai Gerindra logo.jpg"
  },
  "Indonesian Democratic Party of Struggle (Indonesia)": {
-  "file": "images/id-pdi-p.jpg",
+  "file": "images/id-pdi-p.png",
   "id": "id-pdi-p",
-  "source": "wikidata P154",
+  "source": "wikipedia infobox logo",
   "page": "https://en.wikipedia.org/wiki/Indonesian_Democratic_Party_of_Struggle",
   "wikidata": "Q1186306",
-  "commons_file": "COLLECTIE TROPENMUSEUM Vlag van de Partai Demokrasi Indonesia Perjuangan TMnr 6195-1.jpg"
+  "commons_file": "PDI Perjuangan.svg"
  },
  "Golkar (Indonesia)": {
   "file": "images/id-golkar.png",
@@ -1506,17 +1506,17 @@
  "Communist Party of Vietnam (Vietnam)": {
   "file": "images/vn-cpv.png",
   "id": "vn-cpv",
-  "source": "wikipedia infobox logo",
-  "page": "https://en.wikipedia.org/wiki/General_Secretary_of_the_Communist_Party_of_Vietnam",
-  "wikidata": "Q848786",
-  "commons_file": "Flag of the Communist Party of Vietnam.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Vietnam",
+  "wikidata": "Q427325",
+  "commons_file": "Emblem of Vietnam Communist Party.svg"
  },
  "Communist Party of China (China)": {
   "file": "images/cn-cpc.png",
   "id": "cn-cpc",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Politburo_of_the_Chinese_Communist_Party",
-  "wikidata": "Q1076970",
+  "page": "https://en.wikipedia.org/wiki/Chinese_Communist_Party",
+  "wikidata": "Q17427",
   "commons_file": "Danghui.svg"
  },
  "Amanat (Kazakhstan)": {
@@ -1531,17 +1531,17 @@
   "file": "images/au-alp.png",
   "id": "au-alp",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia",
-  "wikidata": "Q241149",
-  "commons_file": "Liberal Party of Australia Logo 2015.png"
+  "page": "https://en.wikipedia.org/wiki/Australian_Labor_Party",
+  "wikidata": "Q216082",
+  "commons_file": "Australian Labor Party Logo 2015.svg"
  },
  "Liberal Party of Australia (Australia)": {
   "file": "images/au-lpa.png",
   "id": "au-lpa",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Australian_Labor_Party",
-  "wikidata": "Q216082",
-  "commons_file": "Australian Labor Party Logo 2015.svg"
+  "page": "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia",
+  "wikidata": "Q241149",
+  "commons_file": "Liberal Party of Australia Logo 2015.png"
  },
  "Australian Greens (Australia)": {
   "file": "images/au-grn.png",
@@ -1587,9 +1587,9 @@
   "file": "images/nz-act.png",
   "id": "nz-act",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/New_Zealand_Labour_Party",
-  "wikidata": "Q1048192",
-  "commons_file": "Labour Party NZ logo.png"
+  "page": "https://en.wikipedia.org/wiki/ACT_New_Zealand",
+  "wikidata": "Q288838",
+  "commons_file": "ACT New Zealand CMYK.svg"
  },
  "Green Party (New Zealand)": {
   "file": "images/nz-grn.png",
@@ -1603,9 +1603,9 @@
   "file": "images/nz-nzf.png",
   "id": "nz-nzf",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Green_Party_of_Aotearoa_New_Zealand",
-  "wikidata": "Q1327761",
-  "commons_file": "Green Party of Aotearoa New Zealand logo.svg"
+  "page": "https://en.wikipedia.org/wiki/New_Zealand_First",
+  "wikidata": "Q180059",
+  "commons_file": "NZ First logo 2017.png"
  },
  "The Opportunity Party (New Zealand)": {
   "file": "images/nz-top.png",
@@ -1626,10 +1626,10 @@
  "Democratic Alliance (South Africa)": {
   "file": "images/za-da.png",
   "id": "za-da",
-  "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/Democratic_Party_%28South_Africa%29",
-  "wikidata": "Q780158",
-  "commons_file": "Democratic Party South Africa logo.svg"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Democratic_Alliance_%28South_Africa%29",
+  "wikidata": "Q761877",
+  "commons_file": "Democratic Alliance (SA) logo.svg"
  },
  "Economic Freedom Fighters (South Africa)": {
   "file": "images/za-eff.jpg",
@@ -1674,18 +1674,18 @@
  "Communist Party of the Soviet Union (1924–53) (Soviet Union)": {
   "file": "images/su-cpsu.png",
   "id": "su-cpsu",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Ukraine_%28Soviet_Union%29",
-  "wikidata": "Q2263934",
-  "commons_file": "Emblem_of_the_Ukrainian_Soviet_Socialist_Republic_(1949–1991),_Emblem_of_Ukraine_(1991–1992).svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_the_Soviet_Union",
+  "wikidata": "Q79854",
+  "commons_file": "КПСС.svg"
  },
  "NSDAP (1920–45) (Germany)": {
   "file": "images/de-nsdap.png",
   "id": "de-nsdap",
   "source": "wikidata P154",
-  "page": "https://en.wikipedia.org/wiki/German_National_People%27s_Party",
-  "wikidata": "Q158227",
-  "commons_file": "DNVP logo (basic).svg"
+  "page": "https://en.wikipedia.org/wiki/Nazi_Party",
+  "wikidata": "Q7320",
+  "commons_file": "NSDAP-Logo.svg"
  },
  "National Fascist Party (1921–43) (Italy)": {
   "file": "images/it-pnf.png",
@@ -1768,12 +1768,12 @@
   "commons_file": "Logo of Müsavat Party.svg"
  },
  "Tudeh Party (1941–83) (Iran)": {
-  "file": "images/ir-tudeh.png",
+  "file": "images/ir-tudeh.jpg",
   "id": "ir-tudeh",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/List_of_communist_parties",
-  "wikidata": "Q1477729",
-  "commons_file": "Countries_with_communist_parties.svg"
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Tudeh_Party_of_Iran",
+  "wikidata": "Q1339294",
+  "commons_file": "نشان-رسمی-حزب-توده.jpg"
  },
  "Sandinista National Liberation Front (1979–90) (Nicaragua)": {
   "file": "images/ni-fsln-79.png",
@@ -1818,10 +1818,10 @@
  "Communist Party of Indonesia (1945–65) (Indonesia)": {
   "file": "images/id-pki.png",
   "id": "id-pki",
-  "source": "wikipedia main image",
-  "page": "https://en.wikipedia.org/wiki/List_of_political_parties_in_Indonesia",
-  "wikidata": "Q5255884",
-  "commons_file": "National_emblem_of_Indonesia_Garuda_Pancasila.svg"
+  "source": "wikidata P154",
+  "page": "https://en.wikipedia.org/wiki/Communist_Party_of_Indonesia",
+  "wikidata": "Q157744",
+  "commons_file": "Logo of the Communist Party of Indonesia.svg"
  },
  "Committee of Union and Progress (Young Turks, 1889–1918) (Ottoman Empire)": {
   "file": "images/ot-cup.jpg",
@@ -2046,5 +2046,13 @@
   "page": "https://en.wikipedia.org/wiki/Italian_Communist_Party",
   "wikidata": "Q461886",
   "commons_file": "Logo Partito Comunista Italiano.svg"
+ },
+ "Liberal Democrats (United Kingdom)": {
+  "file": "images/gb-ld.png",
+  "id": "gb-ld",
+  "source": "wikipedia infobox logo",
+  "page": "https://en.wikipedia.org/wiki/Liberal_Democrats_%28UK%29",
+  "wikidata": "Q9624",
+  "commons_file": "Commons-logo.svg"
  }
 }
