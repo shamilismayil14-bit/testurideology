@@ -1,134 +1,248 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FAMILIES, PERSPECTIVE } from '../lib/content'
-import { IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile } from '../lib/scoring'
+import { PERSPECTIVE } from '../lib/content'
+import { IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { GROUPS, groupScore } from '../lib/groups'
-import { FIGURES, closest } from '../lib/refs'
+import { COUNTRIES, FIGURES, PARTIES, closest, refProfile } from '../lib/refs'
 import { ENTITY_BY_KEY } from '../lib/entities'
 import { linked } from '../lib/codec'
-import { Flag, TakenBanner } from '../components/ui'
+import { TakenBanner, describe } from '../components/ui'
 import EntityImage from '../components/EntityImage'
-import { TESTS } from './Tests'
+import Icon from '../components/Icons'
+import { CountUp, MatchRing, Reveal } from '../components/Motion'
+import { SPECTRUM_STYLES, spectrumStyle } from '../lib/spectrum'
+import type { Profile } from '../lib/types'
 
-const SHOW = ['democracy', 'economy', 'morality', 'nationalist', 'religion', 'revolution']
-// example cards that take turns at the front of the stack
-const EXAMPLES = ['I051', 'I006', 'I034', 'I083', 'I015', 'I113']
-const SLOTS = ['front', 'back1', 'back2', 'hidden']
+const pctOf = (p: Profile, id: string) => {
+  const g = GROUPS.find((x) => x.id === id)!
+  const s = groupScore(p, g)
+  const pct = s == null ? 50 : Math.round(((s + 2) / 4) * 100)
+  return { g, side: pct >= 50 ? 0 : 1, pct: pct >= 50 ? pct : 100 - pct }
+}
 
-/** The stack of example results: every few seconds the front card slides to the back (paused on hover, off for reduced motion). */
-function ExampleStack() {
+// ------------------------------------------------------------------ hero: a fanned deck of example result cards
+const EXAMPLES = ['I051', 'I034', 'I006', 'I083', 'I015', 'I097', 'I042', 'I113']
+
+function ResultCard({ id }: { id: string }) {
+  const i = IDEOLOGY_BY_ID[id]
+  const p = ideologyProfile(id)
+  const sp = spectrumStyle(i.spectrum)
+  const fig = closest(p, FIGURES, 1)[0]
+  const figE = fig ? ENTITY_BY_KEY[`f:${fig.ref.id}`] : null
+  const cty = closest(p, COUNTRIES, 2)
+  return (
+    <div className="rcard" style={{ ['--sp' as string]: sp.c }}>
+      <div className="rc-top"><b>testur<span>ideology</span></b><small>Example result</small></div>
+      <span className="rc-kicker">{i.spectrum}</span>
+      <h3>{i.name}</h3>
+      <div className="rc-grid">
+        <div className="rc-fig">
+          {figE && <EntityImage e={figE} size={88} />}
+          <b className="rc-pct">{fig?.sim ?? 0}%</b>
+          <small>Closest figure</small>
+          <span>{figE?.name}</span>
+        </div>
+        <ul className="rc-bars">
+          {GROUPS.map((g) => {
+            const x = pctOf(p, g.id)
+            return <li key={g.id}><span>{x.g.poles[x.side]}</span><i><em style={{ width: `${x.pct}%`, background: x.g.colours[x.side] }} /></i><small>{x.pct}%</small></li>
+          })}
+        </ul>
+      </div>
+      <div className="rc-foot">
+        <span>Countries</span>
+        {cty.map((c) => <span key={c.ref.id} className="rc-c"><EntityImage e={ENTITY_BY_KEY[`c:${c.ref.id}`]} size={20} /> {c.ref.name} {c.sim}%</span>)}
+      </div>
+    </div>
+  )
+}
+
+function Deck() {
   const [turn, setTurn] = useState(0)
   const [paused, setPaused] = useState(false)
   useEffect(() => {
     if (paused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setTurn((n) => n + 1), 3200)
+    const t = setInterval(() => setTurn((n) => n + 1), 3600)
     return () => clearInterval(t)
   }, [paused])
+  const n = EXAMPLES.length
   return (
-    <div className="xstack" aria-label="Example results" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <span className="xs-label">Example results</span>
-      {EXAMPLES.map((id, k) => {
-        const slot = (k - turn % EXAMPLES.length + EXAMPLES.length) % EXAMPLES.length
-        return <ExampleCard key={id} id={id} className={SLOTS[Math.min(slot, 3)]} />
-      })}
-    </div>
-  )
-}
-
-/** A small example result card, made from a real ideology's own answers. */
-function ExampleCard({ id, className }: { id: string; className: string }) {
-  const i = IDEOLOGY_BY_ID[id]
-  const p = ideologyProfile(id)
-  const fam = FAMILIES[i.family]
-  const fig = closest(p, FIGURES, 1)[0]
-  const figE = fig ? ENTITY_BY_KEY[`f:${fig.ref.id}`] : null
-  const near = closestIdeologies(p, 2, id)[0]
-  return (
-    <div className={`xcard ${className}`} style={{ background: fam.colour === '#FFFFFF' ? '#8A6D3B' : fam.colour, color: fam.ink === '#1a1a1a' ? '#fff' : fam.ink }}>
-      <div className="xc-top"><b>testur<span>ideology</span></b><small>Example result</small></div>
-      <span className="xc-kicker">{i.family} · {i.spectrum}</span>
-      <h3>{i.name}</h3>
-      <div className="xc-body">
-        <div className="xc-fig">
-          <Flag id={id} h={46} />
-          {figE && <><EntityImage e={figE} size={44} /><small>Closest figure</small><b>{figE.name}</b></>}
-        </div>
-        <ul className="xc-bars">
-          {GROUPS.filter((g) => SHOW.includes(g.id)).map((g) => {
-            const s = groupScore(p, g)
-            const pct = s == null ? 50 : Math.round(((s + 2) / 4) * 100)
-            const side = pct >= 50 ? 0 : 1
-            return (
-              <li key={g.id}>
-                <span>{g.poles[side]}</span>
-                <i><em style={{ width: `${side === 0 ? pct : 100 - pct}%`, background: g.colours[side] }} /></i>
-                <small>{side === 0 ? pct : 100 - pct}%</small>
-              </li>
-            )
-          })}
-        </ul>
+    <div className="deck" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-label="Example results">
+      <span className="eyebrow"><i />Example results</span>
+      <div className="deck-cards">
+        {EXAMPLES.map((id, k) => {
+          const pos = (k - (turn % n) + n) % n // 0 = front
+          const cls = pos === 0 ? 'front' : pos === 1 ? 'right' : pos === n - 1 ? 'left' : 'away'
+          return <div key={id} className={`deck-slot ${cls}`} onClick={() => setTurn(turn + ((pos === 1) ? 1 : pos === n - 1 ? -1 : 0) + n)}><ResultCard id={id} /></div>
+        })}
       </div>
-      {near && <div className="xc-foot">Next closest: {near.ideology.name}</div>}
+      <div className="deck-dots">{EXAMPLES.map((id, k) => <button key={id} aria-label={`Show example ${k + 1}`} className={k === turn % n ? 'on' : ''} onClick={() => setTurn(turn + ((k - turn % n) + n) % n)} />)}</div>
     </div>
   )
 }
 
+// ------------------------------------------------------------------ "what a result looks like", from a real figure's answers
+function ExampleResult() {
+  const f = FIGURES.find((x) => x.id === 'sankara')!
+  const p = refProfile(f)
+  const top = closestIdeologies(p, 1)[0]
+  const sp = spectrumStyle(top.ideology.spectrum)
+  const cty = closest(p, COUNTRIES, 1)[0]
+  const fig = closest(p, FIGURES.filter((x) => x.id !== f.id), 1)[0]
+  const cE = ENTITY_BY_KEY[`c:${cty.ref.id}`], fE = ENTITY_BY_KEY[`f:${fig.ref.id}`]
+  const fr = FIGURES.find((x) => x.id === fig.ref.id)!
+  const cr = COUNTRIES.find((x) => x.id === cty.ref.id)!
+  return (
+    <Reveal as="section" className="ex">
+      <h2 className="big">What a result looks like</h2>
+      <div className="ex-grid">
+        <div className="ex-main" style={{ ['--sp' as string]: sp.c, ['--spbg' as string]: sp.bg }}>
+          <div className="ex-head">
+            <div><span className="pill">{top.ideology.spectrum}</span><h3>{top.ideology.name}</h3></div>
+            <MatchRing pct={top.sim} colour={sp.c} />
+          </div>
+          <div className="ex-body">
+            <p>{describe(top.ideology.id)}</p>
+            {['democracy', 'economy', 'morality'].map((id) => {
+              const x = pctOf(p, id)
+              return (
+                <div key={id} className="ex-bar">
+                  <div><b>{x.g.poles[0]} / {x.g.poles[1]}</b><span className="pill soft">{x.g.poles[x.side]}</span></div>
+                  <div className="ex-track"><span>{x.g.poles[0]} {x.side === 0 ? x.pct : 100 - x.pct}%</span><i><em className="grow" style={{ width: `${x.side === 0 ? x.pct : 100 - x.pct}%` }} /></i><span>{x.side === 1 ? x.pct : 100 - x.pct}% {x.g.poles[1]}</span></div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+        <div className="ex-side">
+          <Link to={cE.url} className="ex-card"><EntityImage e={cE} size={96} /><div><span className="pill soft">Closest country</span> <span className="pill">{cty.sim}% match</span><h4>{cE.name}</h4><p>{cr.note ? `Government: ${cr.note}.` : cE.sub}</p></div></Link>
+          <Link to={fE.url} className="ex-card"><EntityImage e={fE} size={96} /><div><span className="pill soft">Closest figure</span> <span className="pill">{fig.sim}% match</span><h4>{fE.name}</h4><p>{fr.role}{fr.years ? ` · ${fr.years}` : ''}</p></div></Link>
+        </div>
+      </div>
+      <div className="ex-foot"><small>Example built from Thomas Sankara's answers on the site's statements.</small><Link className="btn-dark" to="/test/axes/medium">Show me my result <Icon name="arrow" size={18} /></Link></div>
+    </Reveal>
+  )
+}
+
+const FAQ: [string, string][] = [
+  ['Is the test reliable?', 'Every ideology, country, party and figure is scored on the same 221 statements, and your result is the one whose answers are closest to yours. In a self-check where each ideology takes the test with its own answers, the right one comes first 99 % of the time on the short test with follow-ups.'],
+  ['How long does it take?', 'The ideology test takes about two minutes. The axes tests take about 5, 15 or 40 minutes depending on the depth. The grand test, which runs all three tests in a row, takes 50 to 60 minutes.'],
+  ['Can I stop and come back?', 'Yes. Your answers are saved in this browser after every question, and an unfinished test asks whether you want to carry on.'],
+  ['Is there a right answer?', 'No. Answer what you actually think. "Don\'t know" and "neutral" are fine and do not count against you.'],
+  ['How is my result worked out?', 'For every axis we compare your answer on each statement with an ideology\'s answer on the same statement. Opposite camps come out near 0 %, near-twins near 100 %. The Methodology page has the full formula.'],
+  ['Does the site collect my data?', 'No. There is no account and nothing is sent to a server. Your answers stay in your browser; a share link carries your result only if you choose to share it.'],
+  ['Can I compare myself with others?', 'Yes. Compare puts you next to up to 12 ideologies, countries, parties or figures, and the Map shows everyone on two axes you choose.'],
+]
+
+// ------------------------------------------------------------------ page
 export default function Home() {
   const nav = useNavigate()
   const sorter = linked.sorter(), axes = linked.axes()
   const saved = axes ?? sorter
+  const spCount = (name: string) => IDEOLOGIES.filter((i) => i.spectrum === name).length
   return (
-    <div className="page wide home">
+    <div className="home2">
       {saved && (
-        <TakenBanner which="" name={[sorter?.name, axes?.name].filter(Boolean).join(' · ') || undefined}
-          onView={() => nav(saved.url ?? '/tests', { state: { fromTest: true } })}
-          onRetake={() => nav('/tests')} />
+        <div className="wrap">
+          <TakenBanner which="" name={[sorter?.name, axes?.name].filter(Boolean).join(' · ') || undefined}
+            onView={() => nav(saved.url ?? '/tests', { state: { fromTest: true } })} onRetake={() => nav('/tests')} />
+        </div>
       )}
 
-      <section className="home-hero">
-        <div>
-          <h1>Where do you <em>really</em> stand in politics?</h1>
-          <p className="lede">
-            Answer plain questions, one at a time, and find your ideology, plus the countries, parties and figures, past and present,
-            closest to what you think. Two minutes for the quick test, more if you want the full map of your views.
-          </p>
+      <section className="wrap hero2">
+        <div className="hero-copy">
+          <h1 className="display">Where do you <em>really</em> stand in politics?</h1>
+          <p className="lede">Most people pick a label and never check it. Answer plain statements one at a time and find the ideology, country, party and figure, past and present, that think most like you.</p>
           <div className="home-cta">
-            <Link className="eh-btn" to="/test/ideology">Find my ideology →</Link>
-            <Link className="btn-outline" to="/tests">See all the tests</Link>
+            <Link className="btn-dark lg" to="/test/ideology">Find my ideology <Icon name="arrow" size={20} /></Link>
+            <Link className="btn-ghost lg" to="/tests">See all the tests</Link>
           </div>
-          <ul className="home-points"><li>Free</li><li>No account</li><li>Nothing leaves your browser</li><li>Result right away</li></ul>
+          <ul className="dots"><li>Free</li><li>No account</li><li>Private</li><li>Result right away</li></ul>
         </div>
-        <ExampleStack />
+        <Deck />
       </section>
 
-      <section>
-        <h2>Pick a test</h2>
-        <div className="cards">
-          {TESTS.map((t) => (
-            <Link key={t.to} to={t.to} className="card">
-              <span className="card-kind">{t.kind}</span>
-              <h3>{t.title}</h3>
-              <p>{t.desc}</p>
-              <span className="card-meta">{t.meta}</span>
+      <Reveal as="section" className="wrap portrait">
+        <div className="split-head">
+          <h2 className="big">The full picture of where you stand</h2>
+          <p>Not just left or right: your result shows who, where and how closely people think like you, across {IDEOLOGIES.length} ideologies and more than 700 countries, parties and figures.</p>
+        </div>
+        <div className="feat-grid stagger-kids">
+          {[
+            ['book', 'Your ideology', `Which of ${IDEOLOGIES.length} ideologies matches you, and its place on the spectrum`],
+            ['globe', 'Your country', `Which of ${COUNTRIES.length} countries' laws are closest to your views`],
+            ['party', 'Your party', `The closest of ${PARTIES.filter((x) => !x.historical).length} current parties, in your country or anywhere`],
+            ['person', 'Your figure', `Which of ${FIGURES.length} leaders and thinkers, past and present, you agree with most`],
+            ['card', 'Your profile', '12 summary scales and 28 detailed axes, on a one-page card you can share'],
+            ['percent', 'How close', 'How strongly you match, and the ideologies you are torn between'],
+          ].map(([ic, t, d]) => <div key={t} className="feat"><Icon name={ic} size={30} /><div><h3>{t}</h3><p>{d}</p></div></div>)}
+        </div>
+      </Reveal>
+
+      <ExampleResult />
+
+      <section className="dark-band">
+        <Reveal className="wrap how2" stagger>
+          <h2 className="big">How it works</h2>
+          <p className="lede">Read a statement, say how much you agree, and see where every answer puts you. Nothing more to it.</p>
+          <ol>
+            <li><small>01</small><h3>Answer</h3><p>Statements on the economy, the state, freedom, religion, the nation, war and technology, with "What does this mean?" under each.</p></li>
+            <li><small>02</small><h3>Scored on 28 axes</h3><p>Each answer moves you along its axes, from planning to free market, from secular to religious, from reform to revolution.</p></li>
+            <li><small>03</small><h3>See your matches</h3><p>Your closest ideologies, countries, parties and figures, scored statement by statement, and the books to read next.</p></li>
+          </ol>
+        </Reveal>
+      </section>
+
+      <Reveal as="section" className="wrap axes2">
+        <div className="split-head">
+          <h2 className="big">What the scales measure</h2>
+          <p>Your result is summed up on 12 scales, each made from one or more of the 28 detailed axes.</p>
+        </div>
+        <div className="axis-cards stagger-kids">
+          {GROUPS.map((g, k) => (
+            <div key={g.id} className="axis-card">
+              <h3><small>{String(k + 1).padStart(2, '0')}</small> {g.poles[0]} <span>↔</span> {g.poles[1]}</h3>
+              <div className="ac-poles"><i style={{ background: g.colours[0] }} /><span>{g.words[0][1]}</span><span className="sep">or</span><span>{g.words[1][1]}</span><i style={{ background: g.colours[1] }} /></div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="wrap spectrum2">
+        <h2 className="big">Find your place on the spectrum</h2>
+        <p className="lede">Every ideology also sits somewhere on the spectrum, from radical left to far right, plus the currents that fit neither end.</p>
+        <div className="sp-bar">{SPECTRUM_STYLES.map((s) => <i key={s.name} style={{ background: s.c }} />)}</div>
+        <div className="sp-cards stagger-kids">
+          {SPECTRUM_STYLES.map((s) => (
+            <Link key={s.name} to={`/library?sp=${encodeURIComponent(s.name)}`} className="sp-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
+              <i /><h3>{s.name}</h3><p>{s.desc}</p><small>{spCount(s.name)} ideologies →</small>
             </Link>
           ))}
         </div>
+      </Reveal>
+
+      <section className="dark-band">
+        <Reveal className="wrap depth" stagger>
+          <h2>Choose how deep to go</h2>
+          <p>Start quick or go all the way. Every depth uses the same statements and gives your result straight away.</p>
+          <div className="depth-cards">
+            <Link to="/test/axes/short" className="depth-card"><small>Short</small><b><CountUp to={26} /> <span>statements</span></b><p>A first reading of your views.</p><span className="meta"><Icon name="clock" size={16} /> About 5 min</span><span className="go">Start short <Icon name="arrow" size={16} /></span></Link>
+            <Link to="/test/axes/medium" className="depth-card hi"><small>Medium <em>Recommended</em></small><b><CountUp to={81} /> <span>statements</span></b><p>Much closer to the ideologies you are torn between.</p><span className="meta"><Icon name="clock" size={16} /> About 15 min</span><span className="go">Start medium <Icon name="arrow" size={16} /></span></Link>
+            <Link to="/test/axes/long" className="depth-card"><small>Long</small><b><CountUp to={221} /> <span>statements</span></b><p>Every statement, the most exact result.</p><span className="meta"><Icon name="clock" size={16} /> About 40 min</span><span className="go">Start long <Icon name="arrow" size={16} /></span></Link>
+          </div>
+          <p className="small">Or try the <Link to="/test/ideology">2-minute ideology test</Link>, the <Link to="/test/foreign">foreign policy test</Link>, or the <Link to="/test/grand">grand test</Link> (all of them in a row).</p>
+        </Reveal>
       </section>
 
-      <section className="home-how">
-        <h2>How it works</h2>
-        <ol>
-          <li><b>Answer</b><span>Plain questions, with "What does this mean?" under each one if a word is unclear.</span></li>
-          <li><b>Get your result</b><span>Your ideology, your scores on 12 groups and 28 axes, and a one-page summary you can download or share.</span></li>
-          <li><b>Explore</b><span>140 ideologies, 196 countries, 257 parties and 278 figures, all scored on the same statements. Compare up to 12 at once.</span></li>
-        </ol>
-        <p className="small"><Link to="/methodology">How everything is scored →</Link></p>
-      </section>
-
-      <section className="perspective">
-        <h2>Perspective</h2>
-        <p>{PERSPECTIVE}</p>
-      </section>
+      <Reveal as="section" className="wrap faq">
+        <div><h2 className="big">Questions people ask</h2><p>Everything people usually want to know before they start.</p></div>
+        <div className="faq-list">
+          {FAQ.map(([q, a]) => (
+            <details key={q}><summary>{q}<Icon name="plus" size={18} /></summary><p>{a}</p></details>
+          ))}
+          <details><summary>Whose point of view is the site written from?<Icon name="plus" size={18} /></summary><p>{PERSPECTIVE}</p></details>
+        </div>
+      </Reveal>
     </div>
   )
 }

@@ -21,6 +21,7 @@ import Compare from './pages/Compare'
 import MapPage from './pages/MapPage'
 import Methodology from './pages/Methodology'
 import About from './pages/About'
+import Books from './pages/Books'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -52,15 +53,17 @@ export default function App() {
         <Link to="/" className="brand" aria-label={SITE_NAME}>
           <Logo /> <span className="beta">Beta</span>
         </Link>
-        <nav>
+        <button className="menu-btn" aria-label="Menu" onClick={() => document.body.classList.toggle('nav-open')}>☰</button>
+        <nav onClick={() => document.body.classList.remove('nav-open')}>
+          <NavLink to="/methodology">How it works</NavLink>
           <NavLink to="/tests">Tests</NavLink>
-          <NavLink to="/library">Library</NavLink>
-          <NavLink to="/tree">Family tree</NavLink>
-          <NavLink to="/questions">Question tree</NavLink>
-          <NavLink to="/compare">Compare</NavLink>
-          <NavLink to="/map">Map</NavLink>
-          <NavLink to="/methodology">Method</NavLink>
+          <NavLink to="/library">Ideologies</NavLink>
+          <NavLink to="/figures">Figures</NavLink>
+          <NavLink to="/countries">Countries</NavLink>
+          <NavLink to="/parties">Parties</NavLink>
+          <NavLink to="/books">Books</NavLink>
           <ThemeButton />
+          <Link to="/test/ideology" className="btn-dark start">Start →</Link>
         </nav>
       </header>
       <main>
@@ -92,13 +95,19 @@ export default function App() {
           <Route path="/map" element={<MapPage />} />
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/about" element={<About />} />
+          <Route path="/books" element={<Books />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
-      <footer>
-        <span>{SITE_NAME} · beta</span>
-        <Link to="/methodology">How it's scored</Link>
-        <Link to="/about">About &amp; privacy</Link>
+      <footer className="foot2">
+        <div className="wrap foot-in">
+          <div><Link to="/" className="brand"><Logo /></Link><p>Free, private and open about its perspective. © 2026.</p></div>
+          <div className="foot-cols">
+            <div><small>Project</small><Link to="/about">About &amp; privacy</Link><Link to="/methodology">Methodology</Link><Link to="/questions">Question tree</Link><Link to="/tree">Family tree</Link></div>
+            <div><small>Explore</small><Link to="/library">Ideologies</Link><Link to="/figures">Figures</Link><Link to="/countries">Countries</Link><Link to="/parties">Parties</Link><Link to="/books">Books</Link></div>
+            <div><small>Tools</small><Link to="/tests">All tests</Link><Link to="/compare">Compare</Link><Link to="/map">Map</Link></div>
+          </div>
+        </div>
       </footer>
     </HashRouter>
   )

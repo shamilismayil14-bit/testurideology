@@ -2,12 +2,15 @@ import { useMemo, useState } from 'react'
 import SelfTest from '../components/SelfTest'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
-import { AXES, IDEOLOGY_BY_ID, closestIdeologies } from '../lib/scoring'
+import { AXES, IDEOLOGY_BY_ID, SPECTRA, closestIdeologies } from '../lib/scoring'
+import Icon from '../components/Icons'
+import { Reveal } from '../components/Motion'
+import { spectrumStyle } from '../lib/spectrum'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
-import { AxisBar, FamilyChip, IdeologyChip } from '../components/ui'
+import { AxisBar, IdeologyChip } from '../components/ui'
 import EntityHero from '../components/EntityHero'
 import EntityImage from '../components/EntityImage'
-import { FAMILY_ORDER, tintFor } from '../lib/content'
+import { tintFor } from '../lib/content'
 
 export function LibraryTabs() {
   return (
@@ -22,51 +25,64 @@ export function LibraryTabs() {
 
 const PATH: Record<Kind, string> = { ideology: '/library', figure: '/figures', country: '/countries', party: '/parties' }
 
+const PAGE = 24
+
 export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const [q, setQ] = useState('')
   const [hist, setHist] = useState<'all' | 'modern' | 'historical'>('all')
+  const [sp, setSp] = useState('')
+  const [n, setN] = useState(PAGE)
   const all = byKind(kind)
-  const list = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.toLowerCase()))
-    .filter((e) => hist === 'all' || (kind === 'party' ? (hist === 'historical') === e.sub.includes('historical')
-      : kind === 'figure' ? (hist === 'modern') === e.sub.endsWith(' · modern') : true))
-  const groups = useMemo(() => {
-    const g = new Map<string, Entity[]>()
-    for (const e of list) {
-      const k = kind === 'party' ? e.sub.split(' · ')[0] : kind === 'figure' ? e.family : e.name[0]
-      if (!g.has(k)) g.set(k, [])
-      g.get(k)!.push(e)
-    }
-    const keys = [...g.keys()].sort((a, b) => (kind === 'figure' ? FAMILY_ORDER.indexOf(a) - FAMILY_ORDER.indexOf(b) : a.localeCompare(b)))
-    return keys.map((k) => [k, g.get(k)!] as const)
-  }, [list, kind])
+  const isHist = (e: Entity) => (kind === 'party' ? e.sub.includes('historical') : kind === 'figure' ? !e.sub.endsWith(' · modern') : false)
+  const spOf = (e: Entity) => IDEOLOGY_BY_ID[e.ideologyId ?? '']?.spectrum ?? ''
+  const base = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.toLowerCase()))
+    .filter((e) => hist === 'all' || (hist === 'historical') === isHist(e))
+  const list = useMemo(() => base.filter((e) => !sp || spOf(e) === sp).sort((a, b) => a.name.localeCompare(b.name)), [base, sp])
+  const kicker = (e: Entity) => [kind === 'figure' ? (isHist(e) ? 'Historical figure' : 'Modern figure') : kind === 'country' ? 'Present-day country' : isHist(e) ? 'Historical party' : 'Party', spOf(e)].filter(Boolean).join(' · ')
+  const title = { figure: 'Political figures', country: 'Countries', party: 'Parties' }[kind]
+  const reset = () => setN(PAGE)
   return (
-    <div className="page">
+    <div className="wrap list-page">
       <LibraryTabs />
-      <h1>{KIND_LABEL[kind]}</h1>
+      <h1 className="display">{title}</h1>
       <p className="lede">
-        {kind === 'figure' && `${FIGURES.length} figures: ${FIGURES.filter((f) => !f.modern).length} historical ones (at least one for every ideology) and ${FIGURES.filter((f) => f.modern).length} living leaders, politicians and thinkers. All are scored on the same 221 statements.`}
+        {kind === 'figure' && `${FIGURES.length} leaders, thinkers and activists: ${FIGURES.filter((f) => !f.modern).length} historical (at least one for every ideology) and ${FIGURES.filter((f) => f.modern).length} living. Each is scored on the same 221 statements.`}
         {kind === 'country' && `${COUNTRIES.length} countries, scored on their constitutions and laws (or on practice where the two are far apart).`}
-        {kind === 'party' && `${PARTIES.length} parties: current parties in ${new Set(PARTIES.filter((p) => !p.historical).map((p) => p.iso)).size} countries, plus historical parties.`}
+        {kind === 'party' && `${PARTIES.length} parties: current parties in ${new Set(PARTIES.filter((p) => !p.historical).map((p) => p.iso)).size} countries, plus historical ones.`}
       </p>
-      <div className="filters">
-        <input placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-        {kind !== 'country' && (['all', 'modern', 'historical'] as const).map((h) => (
-          <button key={h} className={hist === h ? 'fbtn on' : 'fbtn'} onClick={() => setHist(h)}>{h === 'all' ? 'All' : h === 'modern' ? (kind === 'figure' ? 'Modern' : 'Current') : 'Historical'}</button>
-        ))}
+      <div className="searchbar"><Icon name="search" size={18} /><input placeholder={kind === 'figure' ? 'Search a name or role' : kind === 'party' ? 'Search a party or country' : 'Search a country'} value={q} onChange={(e) => { setQ(e.target.value); reset() }} aria-label="Search" /></div>
+      {kind !== 'country' && (
+        <div className="chipbar">
+          {(['all', 'modern', 'historical'] as const).map((h) => (
+            <button key={h} className={hist === h ? 'chip on' : 'chip'} onClick={() => { setHist(h); reset() }}>
+              {h === 'all' ? 'All' : h === 'modern' ? (kind === 'figure' ? 'Modern' : 'Current') : 'Historical'}
+              <small>{h === 'all' ? all.length : all.filter((e) => (h === 'historical') === isHist(e)).length}</small>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="chipbar sub">
+        <button className={!sp ? 'chip on' : 'chip'} onClick={() => { setSp(''); reset() }}>Whole spectrum</button>
+        {SPECTRA.map((x) => {
+          const c = base.filter((e) => spOf(e) === x).length
+          return c ? <button key={x} className={sp === x ? 'chip on' : 'chip'} onClick={() => { setSp(sp === x ? '' : x); reset() }}><i style={{ background: spectrumStyle(x).c }} />{x} <small>{c}</small></button> : null
+        })}
       </div>
-      {groups.map(([g, items]) => (
-        <section key={g}>
-          <h2>{kind === 'figure' ? <FamilyChip family={g} /> : g}</h2>
-          <div className="ent-grid">
-            {items.map((e) => (
-              <Link key={e.key} to={e.url} className="ent">
-                <EntityImage e={e} size={40} />
-                <span><b>{e.name}</b><small>{kind === 'party' ? e.short : e.sub}</small></span>
+      <div className="panel">
+        <h2>{sp || `All ${title.toLowerCase()}`}</h2>
+        <small className="muted">Showing {Math.min(n, list.length)} of {list.length}</small>
+        <div className="ecard-grid">
+          {list.slice(0, n).map((e) => (
+            <Reveal key={e.key}>
+              <Link to={e.url} className="ecard">
+                <span className="ecard-img"><EntityImage e={e} size={kind === 'country' ? 58 : 52} /></span>
+                <span><small>{kicker(e)}</small><b>{e.name}</b><em>{kind === 'party' ? e.sub.replace(' · historical', '') : e.sub.replace(' · modern', '')}</em></span>
               </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+            </Reveal>
+          ))}
+        </div>
+        {n < list.length && <button className="btn-ghost more" onClick={() => setN(n + PAGE * 2)}>Show more</button>}
+      </div>
     </div>
   )
 }
