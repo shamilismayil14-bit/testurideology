@@ -117,7 +117,7 @@ export function profileOf(a: AnswerSet): Profile {
   const axes: Record<string, AxisScore> = {}
   for (const ax of AXES) axes[ax.id] = scoreAxis(ax, a)
   const basis = basisOf(a), party = partyOf(a)
-  return { axes, basis, party, regime: regimeName(axes, basis, party) }
+  return { axes, basis, party, regime: regimeName(axes, basis, party), answers: a.statements }
 }
 
 const ideologyProfiles = new Map<string, Profile>()
@@ -129,11 +129,25 @@ export function ideologyProfile(id: string): Profile {
 export const TWO_POLE_AXES = AXES.filter((a) => a.kind === 'two-pole').map((a) => a.id)
 const WEIGHT: Record<AxisScore['confidence'], number> = { high: 1, medium: 0.75, low: 0.5, none: 0 }
 
-/** Similarity 0..100 = 100 x (1 - weighted RMS axis distance / 4), over two-pole axes both sides have. */
+/** Similarity 0..100 = 100 x (1 - RMS distance / 4).
+ *  Statement by statement where both sides' answers are known: on each axis, the average squared difference
+ *  between your answer and theirs on the statements you both answered. Each axis then counts once, so an axis
+ *  with many statements does not outweigh the others. Where there are no shared statements on an axis (a
+ *  shared link holds only scores, or the short test's single-choice questions), the axis scores are compared. */
 export function similarity(p: Profile, q: Profile): number | null {
   let sw = 0, s = 0
-  for (const id of TWO_POLE_AXES) {
-    const x = p.axes[id], y = q.axes[id]
+  for (const ax of AXES) {
+    let n = 0, d = 0
+    if (p.answers && q.answers) {
+      for (const st of ax.statements) {
+        const x = p.answers[st.id], y = q.answers[st.id]
+        if (x == null || y == null) continue
+        n++; d += (x - y) ** 2
+      }
+    }
+    if (n) { sw += 1; s += d / n; continue }
+    if (ax.kind !== 'two-pole') continue
+    const x = p.axes[ax.id], y = q.axes[ax.id]
     if (x?.score == null || y?.score == null) continue
     const w = WEIGHT[x.confidence]
     sw += w; s += w * (x.score - y.score) ** 2

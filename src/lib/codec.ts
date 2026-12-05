@@ -34,6 +34,22 @@ export function decodeAnswers(s: string): AnswerSet {
   return { statements, ladder }
 }
 
+// Packed answers for share links and QR codes: two statements per character (6 states each: -2..2 or blank).
+const ALPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+const DIG = '01234_'
+export function packAnswers(a: AnswerSet): string {
+  const [st, ld = ''] = encodeAnswers(a).split('.')
+  let out = ''
+  for (let i = 0; i < st.length; i += 2) out += ALPH[DIG.indexOf(st[i]) * 6 + DIG.indexOf(st[i + 1] ?? '_')]
+  return `${out}*${ld}`
+}
+export function unpackAnswers(s: string): AnswerSet {
+  const [packed = '', ld = ''] = s.split('*')
+  let st = ''
+  for (const c of packed) { const v = ALPH.indexOf(c); st += DIG[Math.floor(v / 6)] + DIG[v % 6] }
+  return decodeAnswers(`${st}.${ld}`)
+}
+
 export const store = {
   get<T>(k: string): T | null {
     try {

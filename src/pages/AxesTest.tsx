@@ -4,12 +4,13 @@ import { AXES, AXIS_BY_ID, scoreAxis } from '../lib/scoring'
 import { encodeAnswers, linked, store } from '../lib/codec'
 import { ResumePrompt, TakenBanner } from '../components/ui'
 import { ANSWERS } from '../lib/content'
+import { FOLLOWUPS, nextFollowup } from '../lib/followup'
 import type { AnswerSet, Statement } from '../lib/types'
 
 type Mode = 'short' | 'medium' | 'long'
 type Item =
   | { type: 'ladder'; axisId: string }
-  | { type: 'statement'; axisId: string; s: Statement }
+  | { type: 'statement'; axisId: string; s: Statement; followup?: true }
   | { type: 'basis' }
   | { type: 'party' }
 
@@ -54,7 +55,7 @@ function itemsAll(mode: Mode, a: AnswerSet): Item[] {
   return out
 }
 
-interface Saved { answers: AnswerSet; idx: number; skipped: string[]; carried?: string[] }
+interface Saved { answers: AnswerSet; idx: number; skipped: string[]; carried?: string[]; fu?: number }
 interface Carry { mode: Mode; statements: Record<string, number> }
 const EMPTY: Saved = { answers: { statements: {}, ladder: {} }, idx: 0, skipped: [] }
 
@@ -85,14 +86,19 @@ export default function AxesTest() {
     store.set(CARRY, { mode, statements: answers.statements } satisfies Carry)
     nav(`/result/axes?m=${mode}&a=${encodeAnswers(answers)}`, { state: { fromTest: true } })
   }
+  // after the main questions, a few follow-ups between the closest ideologies (see lib/followup.ts)
+  const fuMax = FOLLOWUPS[mode]
   const advance = (answers: AnswerSet, skippedId?: string) => {
     const next = itemsFor(mode, answers, st.carried)
     const idx = st.idx + 1
     const skipped = skippedId ? [...new Set([...st.skipped, skippedId])] : st.skipped
-    if (idx >= next.length) return finish(answers)
-    setSt({ ...st, answers, idx, skipped })
+    const fu = (st.fu ?? 0) + (st.idx >= items.length ? 1 : 0)
+    if (idx >= next.length && !nextFollowup(answers, skipped, fu, fuMax)) return finish(answers)
+    setSt({ ...st, answers, idx, skipped, fu })
   }
-  const item = items[Math.min(st.idx, items.length - 1)]
+  const followup = useMemo(() => (st.idx >= items.length ? nextFollowup(st.answers, st.skipped, st.fu ?? 0, fuMax) : null),
+    [st.idx, items.length, st.answers, st.skipped, st.fu, fuMax])
+  const item: Item | undefined = st.idx < items.length ? items[st.idx] : followup ?? items[items.length - 1]
 
   const answerStatement = (id: string, v: number | null) => {
     const s = { ...st.answers.statements }
@@ -107,7 +113,7 @@ export default function AxesTest() {
     advance({ ...st.answers, statements: s })
   }
   const answerParty = (vals: Record<string, number>) => advance({ ...st.answers, statements: { ...st.answers.statements, ...vals } })
-  const back = () => setSt((x) => ({ ...x, idx: Math.max(0, x.idx - 1) }))
+  const back = () => setSt((x) => ({ ...x, idx: Math.max(0, x.idx - 1), fu: x.idx > items.length ? Math.max(0, (x.fu ?? 0) - 1) : x.fu }))
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -156,14 +162,21 @@ export default function AxesTest() {
   )
   if (!item) return null
   const ax = 'axisId' in item ? AXIS_BY_ID[item.axisId] : AXIS_BY_ID['2b']
-  const pct = Math.round((st.idx / items.length) * 100)
+  const isFu = st.idx >= items.length
+  const pct = isFu ? 100 : Math.round((st.idx / items.length) * 100)
   return (
     <div className="page runner">
       <div className="runner-top">
-        <span className="stage">{item.type === 'party' ? AXIS_BY_ID['2c'].name : ax.name}</span>
-        <span className="count">{st.idx + 1} / {items.length}</span>
+        <span className="stage">{isFu ? 'Follow-up' : item.type === 'party' ? AXIS_BY_ID['2c'].name : ax.name}</span>
+        <span className="count">{isFu ? `${(st.fu ?? 0) + 1} of up to ${fuMax}` : `${st.idx + 1} / ${items.length}`}</span>
       </div>
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
+      {isFu && (st.fu ?? 0) === 0 && (
+        <div className="extras-banner">
+          <span>A few more statements. Your answers so far fit several ideologies almost equally, so these help tell them apart.</span>
+          <button className="link" onClick={() => finish(st.answers)}>Skip to my result →</button>
+        </div>
+      )}
 
       {item.type === 'statement' && (
         <>
@@ -213,7 +226,7 @@ export default function AxesTest() {
       <div className="runner-foot">
         <button className="link" disabled={st.idx === 0} onClick={back}>← Back</button>
         {st.idx > 0 && <button className="link" onClick={() => setSt(EMPTY)}>Start over</button>}
-        {st.idx > 5 && <button className="link" onClick={() => finish(st.answers)}>See results now</button>}
+        {st.idx > 5 && <button className="link" onClick={() => finish(st.answers)}>{isFu ? 'Skip to my result' : 'See results now'}</button>}
       </div>
       <p className="hint">Keys: 1–5 to answer{item.type === 'statement' ? ', 0 for don’t know' : ''}, Backspace to go back. Your progress is saved in this browser.</p>
     </div>

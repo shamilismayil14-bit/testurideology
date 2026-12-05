@@ -1,7 +1,7 @@
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { decodeScores, encodeScores } from '../lib/scorecode'
 import { useMemo } from 'react'
-import { decodeAnswers } from '../lib/codec'
+import { decodeAnswers, packAnswers, unpackAnswers } from '../lib/codec'
 import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { linked } from '../lib/codec'
 import { Flag } from '../components/ui'
@@ -24,8 +24,11 @@ export default function AxesResult() {
   const mode = q.get('m') ?? 'short'
   const enc = q.get('a') ?? ''
   const codeParam = useParams().code
-  const p = useMemo(() => (codeParam && decodeScores(codeParam)) || profileOf(decodeAnswers(enc)), [enc, codeParam])
+  // a share link is the score code, optionally followed by '*' and the packed answers (for statement-by-statement matching)
+  const aset = useMemo(() => (codeParam ? (codeParam.includes('*') ? unpackAnswers(codeParam.slice(codeParam.indexOf('*') + 1)) : null) : decodeAnswers(enc)), [enc, codeParam])
+  const p = useMemo(() => (aset ? profileOf(aset) : decodeScores(codeParam ?? '') ?? profileOf(decodeAnswers(''))), [aset, codeParam])
   const code = useMemo(() => encodeScores(p), [p])
+  const share = useMemo(() => (aset ? `${code}*${packAnswers(aset)}` : code), [aset, code])
   // links to compare and map carry the short score code
   const close = useMemo(() => closestIdeologies(p, 5), [p])
   const top = close[0]?.ideology
@@ -41,13 +44,13 @@ export default function AxesResult() {
   const sorterRank = sorterIdeo ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sorterSim).length : 0
   const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
   const shown = agree ? sorterIdeo : top
-  useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${code}?m=${mode}` }) }, [code, fromTest, shown?.name])
+  useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${share}?m=${mode}` }) }, [code, share, fromTest, shown?.name])
 
 
   return (
     <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
 
-      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={code} />
+      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={share} />
 
       {sorterIdeo && top && (
         <section className="both-tests">

@@ -56,6 +56,7 @@ export default function Methodology() {
         <li><b>Short</b> (about 30): one statement or one multiple-choice question per axis.</li>
         <li><b>Medium</b> (about 80): two to four statements per axis.</li>
         <li><b>Long</b> ({statements}): every statement, with a breakdown inside each axis.</li>
+        <li>The short and medium tests can end with a few <b>follow-up</b> statements (see section 6).</li>
       </ul>
       <p>If you finish a shorter test and start a longer one, you can keep your answers and only answer the new statements. Two axes are not scales but positions: <b>{name('20')}</b> (restore, preserve, change or remake society) and <b>{name('25')}</b> (punishment, rehabilitation or abolition of prisons).</p>
 
@@ -86,10 +87,16 @@ export default function Methodology() {
       </table>
 
       <h2 id="m-matching">6. How matches are worked out</h2>
-      <p>Every ideology, country, party and figure answered the same {statements} statements, so each has scores on the same axes as you. Your match with one of them is:</p>
-      <p className="formula">match = 100 × (1 − √(weighted average of (your score − their score)²) ÷ 4)</p>
-      <p>Only scale axes you both have count. Axes where your score is surer weigh more (high 1, medium 0.75, low 0.5). Squaring the differences means one big disagreement costs more than several small ones.</p>
-      <p className="example"><b>Example.</b> On three axes you score +2, 0 and −1, an ideology scores +1, 0 and +1. The differences squared are 1, 0 and 4, average 1.67, square root 1.29. Match = 100 × (1 − 1.29 ÷ 4) = 68 %.</p>
+      <p>Every ideology, country, party and figure answered the same {statements} statements as you. Your match is worked out <b>statement by statement</b>, not just from the axis scores: two people can both end up in the middle of an axis while disagreeing on every statement in it, and comparing answers catches that.</p>
+      <ol>
+        <li>For each statement you both answered, take the difference between your answer and theirs, and square it.</li>
+        <li>Average those per axis, so an axis with many statements does not outweigh the others.</li>
+        <li>Average over the axes, take the square root, and turn it into a percentage:</li>
+      </ol>
+      <p className="formula">match = 100 × (1 − √(average squared difference) ÷ 4)</p>
+      <p>Squaring means one big disagreement costs more than several small ones. Where there are no shared statements on an axis (for example the short test's multiple-choice questions), the two axis scores are compared instead.</p>
+      <p className="example"><b>Example.</b> On three axes you differ from an ideology by 1, 0 and 2 points on average. Squared: 1, 0 and 4, average 1.67, square root 1.29. Match = 100 × (1 − 1.29 ÷ 4) = 68 %.</p>
+      <p><b>Follow-up questions.</b> At the end of the short and medium tests, if your closest ideologies are within 8 points of each other, the test asks up to 6 (short) or 5 (medium) more statements: the ones you have not answered on which those ideologies disagree most, such as whether one party should lead or whether laws should follow religious law. It stops as soon as one ideology is clearly ahead. You can skip them. In a check where each ideology took the short test with its own answers, the right ideology came first 80 % of the time with axis scores alone, and 91 % with statement-by-statement matching and follow-ups.</p>
 
       <h2 id="m-ideologies">7. How the ideologies were scored</h2>
       <p>Each of the {IDEOLOGIES.length} ideologies has an answer for every statement. Whose answer counts, in this order:</p>

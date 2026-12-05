@@ -55,6 +55,8 @@ export interface Profile {
   basis: string // '' unknown
   party: string // '' unknown
   regime: string
+  /** the raw statement answers (-2..+2), when known; matching compares these statement by statement */
+  answers?: Record<string, number | null>
 }
 export interface FlowOption { label: string; next?: string; result?: string | null; resultName?: string; family?: { family: string; start?: string; modifier?: string } }
 export interface FlowNode { id: string; code: string; question: string; options: FlowOption[] }
