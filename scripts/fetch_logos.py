@@ -17,6 +17,7 @@ and prints every party it could not find a logo for.
 Run from the project folder:   python3 scripts/fetch_logos.py
 Options:  --only AZ,TR   only these countries      --force   download again even if the file exists
           --delay 1.0    seconds between requests  --include-photos   also accept non-logo main images
+          --ids us-gop,au-alp   only fetch these parties again
           --recheck      check every logo already downloaded came from a party of the right country,
                          and fetch it again if not
 Needs only Python 3.8+ (no extra packages).
@@ -232,12 +233,17 @@ def main():
     ap.add_argument('--delay', type=float, default=1.0)
     ap.add_argument('--include-photos', action='store_true')
     ap.add_argument('--recheck', action='store_true')
+    ap.add_argument('--ids', help='comma-separated party ids to fetch again, e.g. us-gop,au-alp')
     args = ap.parse_args()
 
     parties = json.load(open(ROOT / 'src/data/refs.json', encoding='utf-8'))['parties']
     if args.only:
         keep = {c.strip().upper() for c in args.only.split(',')}
         parties = [p for p in parties if p['iso'] in keep]
+    if args.ids:
+        keep = {i.strip() for i in args.ids.split(',')}
+        parties = [p for p in parties if p['id'] in keep]
+        args.force = True
     IMG.mkdir(parents=True, exist_ok=True)
     map_path = OUT / 'logos.json'
     logos = json.load(open(map_path, encoding='utf-8')) if map_path.exists() else {}
