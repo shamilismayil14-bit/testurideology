@@ -1,4 +1,5 @@
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { GrandStart, GrandResult } from './pages/Grand'
 import { useEffect, useState } from 'react'
 import Logo from './components/Logo'
 import { store } from './lib/codec'
@@ -70,6 +71,8 @@ export default function App() {
           <Route path="/test/ideology/:mode" element={<IdeologyTest />} />
           <Route path="/test/axes/:mode" element={<AxesTest />} />
           <Route path="/test/foreign" element={<ForeignTest />} />
+          <Route path="/test/grand" element={<GrandStart />} />
+          <Route path="/result/grand" element={<GrandResult />} />
           <Route path="/result/foreign" element={<ForeignResult />} />
           <Route path="/result/ideology" element={<IdeologyResult />} />
           <Route path="/result/axes" element={<AxesResult />} />

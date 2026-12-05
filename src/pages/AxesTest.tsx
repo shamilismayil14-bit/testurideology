@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { grand } from '../lib/grand'
+import GrandBar from '../components/GrandBar'
 import { AXES, AXIS_BY_ID, scoreAxis } from '../lib/scoring'
 import { encodeAnswers, linked, store } from '../lib/codec'
 import { ResumePrompt, TakenBanner } from '../components/ui'
@@ -74,7 +76,8 @@ export default function AxesTest() {
     const n = ids.filter((id) => asked.has(id)).length
     return n ? { mode: c.mode, n, statements: Object.fromEntries(ids.map((id) => [id, c.statements[id]])) } : null
   }, [mode])
-  const taken = useMemo(() => { const a = linked.axes(); return a && a.mode === mode ? a : null }, [mode])
+  const inGrand = mode === 'long' && grand.on('axes')
+  const taken = useMemo(() => { const a = linked.axes(); return a && a.mode === mode && !inGrand ? a : null }, [mode, inGrand])
   const [asking, setAsking] = useState<'resume' | 'taken' | 'carry' | null>(() =>
     saved && saved.idx > 0 ? 'resume' : taken ? 'taken' : carry ? 'carry' : null)
   const items = useMemo(() => itemsFor(mode, st.answers, st.carried), [mode, st.answers, st.carried])
@@ -84,6 +87,7 @@ export default function AxesTest() {
   const finish = (answers: AnswerSet) => {
     store.del(key)
     store.set(CARRY, { mode, statements: answers.statements } satisfies Carry)
+    if (inGrand) return nav(grand.done({ a: encodeAnswers(answers) }))
     nav(`/result/axes?m=${mode}&a=${encodeAnswers(answers)}`, { state: { fromTest: true } })
   }
   // after the main questions, a few follow-ups between the closest ideologies (see lib/followup.ts)
@@ -166,6 +170,7 @@ export default function AxesTest() {
   const pct = isFu ? 100 : Math.round((st.idx / items.length) * 100)
   return (
     <div className="page runner">
+      {inGrand && <GrandBar stage="axes" />}
       <div className="runner-top">
         <span className="stage">{isFu ? 'Follow-up' : item.type === 'party' ? AXIS_BY_ID['2c'].name : ax.name}</span>
         <span className="count">{isFu ? `${(st.fu ?? 0) + 1} of up to ${fuMax}` : `${st.idx + 1} / ${items.length}`}</span>

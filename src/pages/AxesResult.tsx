@@ -11,7 +11,7 @@ import Matches from '../components/Matches'
 import Poster from '../components/Poster'
 import { tintColour } from '../lib/content'
 
-const GROUPS: [string, string[]][] = [
+export const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
   ['Economy and work', ['3', '10', '18', '21']],
   ['Society and values', ['4', '5', '6', '11', '12', '17', '19']],

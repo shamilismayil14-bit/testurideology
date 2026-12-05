@@ -5,6 +5,8 @@ import { decodeF, encodeF, foreignScores, foreignTypes, type FAnswers } from '..
 import { linked, store } from '../lib/codec'
 import { ANSWERS } from '../lib/content'
 import { Help, ResumePrompt, TakenBanner } from '../components/ui'
+import { grand } from '../lib/grand'
+import GrandBar from '../components/GrandBar'
 
 const KEY = 'tui.foreign'
 interface Saved { a: FAnswers; idx: number }
@@ -12,7 +14,8 @@ interface Saved { a: FAnswers; idx: number }
 export default function ForeignTest() {
   const saved = useMemo(() => store.get<Saved>(KEY), [])
   const [st, setSt] = useState<Saved>(() => saved ?? { a: {}, idx: 0 })
-  const taken = linked.get<{ name: string; url: string }>('tui.lastForeign')
+  const inGrand = grand.on('foreign')
+  const taken = inGrand ? null : linked.get<{ name: string; url: string }>('tui.lastForeign')
   const [asking, setAsking] = useState<'resume' | 'taken' | null>(() => (saved && saved.idx > 0 ? 'resume' : taken ? 'taken' : null))
   const nav = useNavigate()
   useEffect(() => { store.set(KEY, st) }, [st])
@@ -27,6 +30,7 @@ export default function ForeignTest() {
       const top = foreignTypes(foreignScores(a))[0]
       const url = `/result/foreign?a=${encodeF(a)}`
       linked.set('tui.lastForeign', { name: top.type.name, url })
+      if (inGrand) return nav(grand.done({ f: encodeF(a) }))
       return nav(url)
     }
     setSt({ a, idx: st.idx + 1 })
@@ -61,6 +65,7 @@ export default function ForeignTest() {
   const cur = st.a[item.id]
   return (
     <div className="page runner">
+      {inGrand && <GrandBar stage="foreign" />}
       <div className="runner-top">
         <span className="stage">{item.kind === 'statement' ? 'Foreign policy' : `Conflict · ${item.years}`}</span>
         <span className="count">{st.idx + 1} / {ITEMS.length}</span>

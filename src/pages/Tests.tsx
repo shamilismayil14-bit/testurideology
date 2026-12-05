@@ -3,6 +3,7 @@ import { linked } from '../lib/codec'
 import { TakenBanner } from '../components/ui'
 
 export const TESTS = [
+  { kind: 'Everything', title: 'Grand test', desc: 'The ideology test, the long axes test and the foreign policy test in a row, on one result page. The most exact result, and the one that best tells close ideologies, figures and parties apart.', meta: '~270 questions · 50 min', to: '/test/grand' },
   { kind: 'Ideology', title: 'Ideology test', desc: 'Simple questions, one at a time, lead you to your ideology. Then optional extras like "green" or "feminist".', meta: '5–10 questions · 2 min', to: '/test/ideology' },
   { kind: 'Axes', title: 'Short', desc: 'One plain agree/disagree statement per axis. Your scores, regime and matches.', meta: '~30 statements · 4 min', to: '/test/axes/short' },
   { kind: 'Axes', title: 'Medium', desc: 'Two or three statements per axis, with confidence for each score.', meta: '~80 statements · 12 min', to: '/test/axes/medium' },

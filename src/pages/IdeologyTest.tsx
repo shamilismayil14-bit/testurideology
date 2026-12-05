@@ -5,6 +5,8 @@ import { linked, store } from '../lib/codec'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
 import { Help, ResumePrompt, TakenBanner } from '../components/ui'
 import EXPLAIN from '../data/explain.json'
+import { grand } from '../lib/grand'
+import GrandBar from '../components/GrandBar'
 
 const EX = EXPLAIN as Record<string, { about: string; opts: string[] }>
 
@@ -15,7 +17,7 @@ export default function IdeologyTest() {
   // unfinished progress from an earlier visit: ask before carrying on
   // or a finished result: view it or retake (like 12axes)
   const [asking, setAsking] = useState<'resume' | 'taken' | null>(() =>
-    (store.get<number[]>(KEY) ?? []).length > 0 ? 'resume' : linked.sorter() ? 'taken' : null)
+    (store.get<number[]>(KEY) ?? []).length > 0 ? 'resume' : linked.sorter() && !grand.on('ideology') ? 'taken' : null)
   const state = useMemo(() => replay(choices), [choices])
   const nav = useNavigate()
 
@@ -27,6 +29,7 @@ export default function IdeologyTest() {
     if (state.modifiers.length) q.set('mods', state.modifiers.join('|'))
     const id = state.ideologyId
     linked.set('tui.lastSorter', { id, mods: state.modifiers, name: withModifiers(IDEOLOGY_BY_ID[id]?.name ?? '', state.modifiers), url: `/result/ideology?${q}` })
+    if (grand.on('ideology')) { nav(grand.done({ i: id, mods: state.modifiers }), { replace: true }); return }
     nav(`/result/ideology?${q}`, { replace: true, state: { fromTest: true } })
   }, [state, nav])
 
@@ -67,6 +70,7 @@ export default function IdeologyTest() {
   const progress = extras ? 70 + (30 * (q.extraIndex ?? 0)) / (q.extraCount ?? 1) : Math.min(65, state.path.length * 9)
   return (
     <div className="page runner">
+      <GrandBar stage="ideology" />
       <div className="runner-top">
         <span className="stage">{extras ? 'Extras' : 'Ideology test'}</span>
         <span className="count">{extras ? `Extra ${(q.extraIndex ?? 0) + 1} of ${q.extraCount}` : `Question ${state.path.length + 1}`}</span>
