@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { decodeAnswers } from '../lib/codec'
+import { unpackAnswers, decodeAnswers } from '../lib/codec'
 import { decodeScores } from '../lib/scorecode'
 import { AXES, AXIS_BY_ID, TWO_POLE_AXES, pctFirstPole, profileOf, similarity } from '../lib/scoring'
 import { Spider } from '../components/ui'
@@ -22,10 +22,18 @@ export default function Compare() {
     const old = (q.get('i') ?? '').split(',').filter(Boolean).map((s) => `i:${s}`)
     return [...raw, ...old].filter((k) => ENTITY_BY_KEY[k]).slice(0, MAX)
   }, [q])
-  const ys = q.get('ys')
+  const ys = q.get('ys'), ys2 = q.get('ys2'), n2 = q.get('n2') || 'Friend'
   const youP = useMemo(() => (ys ? decodeScores(ys) : you ? profileOf(decodeAnswers(you)) : null), [you, ys])
+  // a friend's result link: the score code, optionally followed by '*' and the packed answers
+  const friendP = useMemo(() => {
+    if (!ys2) return null
+    const [c, packed] = ys2.split('*')
+    if (packed) { try { return profileOf(unpackAnswers(packed)) } catch { /* fall back to the scores */ } }
+    return decodeScores(c)
+  }, [ys2])
   const series: { key: string; name: string; colour: string; p: Profile }[] = [
     ...(youP ? [{ key: 'you', name: 'You', colour: SERIES[0], p: youP }] : []),
+    ...(friendP ? [{ key: 'friend', name: n2, colour: SERIES[SERIES.length - 1], p: friendP }] : []),
     ...keys.map((k, i) => ({ key: k, name: ENTITY_BY_KEY[k].name, colour: SERIES[(i + 1) % SERIES.length], p: ENTITY_BY_KEY[k].profile() })),
   ]
   const setKeys = (list: string[]) => {

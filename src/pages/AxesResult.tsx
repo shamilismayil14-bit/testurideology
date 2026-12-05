@@ -4,12 +4,9 @@ import { useMemo } from 'react'
 import { decodeAnswers, packAnswers, unpackAnswers } from '../lib/codec'
 import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { linked } from '../lib/codec'
-import { Flag, ResultBlurb } from '../components/ui'
+import { Flag } from '../components/ui'
 import { useEffect } from 'react'
-import { AxisBar, IdeologyChip } from '../components/ui'
-import Matches from '../components/Matches'
-import Poster from '../components/Poster'
-import { tintColour } from '../lib/content'
+import ResultView from '../result/ResultView'
 
 export const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -47,49 +44,27 @@ export default function AxesResult() {
   useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${share}?m=${mode}` }) }, [code, share, fromTest, shown?.name])
 
 
+  if (!shown || !close[0]) return <div className="wrap"><p>No answers yet. <Link to="/tests">Take a test</Link></p></div>
+  const extra = sorterIdeo && top ? (
+    <section className="both-tests rv-box">
+      <h2>Your two tests</h2>
+      <div className="bt-row">
+        <div><span className="small">Ideology test</span><b><Flag id={sorterIdeo.id} h={18} /> {sorterIdeo.name}</b><span className="small">{sorterSim}% match with your axes · #{sorterRank} of {IDEOLOGIES.length}</span></div>
+        <div><span className="small">Axes test, closest</span><b><Flag id={top.id} h={18} /> {top.name}</b><span className="small">{close[0].sim}% match</span></div>
+      </div>
+      <p className="small">
+        {sorterIdeo.id === top.id ? 'Both tests give the same result.'
+          : agree ? `Your axes are almost as close to ${sorterIdeo.name} as to ${top.name} (within 5 points), so the ideology test decides: your result is ${sorterIdeo.name}.`
+          : `The tests disagree. The ideology test follows a few key questions; the axes test weighs everything you answered equally. Compare the two below, or retake the ideology test.`}
+      </p>
+      {!agree && <div className="row"><Link className="btn-ghost" to="/test/ideology">Retake the ideology test</Link><Link className="btn-ghost" to={`/compare?ys=${code}&e=i:${sorterIdeo.slug},i:${top.slug}`}>Compare both with me</Link></div>}
+    </section>
+  ) : null
+  const shownSim = shown.id === top?.id ? close[0].sim : sorterSim
   return (
-    <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
-
-      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${shown.spectrum} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={share} />
-      <ResultBlurb ideology={shown} />
-
-      {sorterIdeo && top && (
-        <section className="both-tests">
-          <h2>Your two tests</h2>
-          <div className="bt-row">
-            <div><span className="small">Ideology test</span><b><Flag id={sorterIdeo.id} h={18} /> {sorterIdeo.name}</b><span className="small">{sorterSim}% match with your axes · #{sorterRank} of {IDEOLOGIES.length}</span></div>
-            <div><span className="small">Axes test, closest</span><b><Flag id={top.id} h={18} /> {top.name}</b><span className="small">{close[0].sim}% match</span></div>
-          </div>
-          <p className="small">
-            {sorterIdeo.id === top.id ? 'Both tests give the same result.'
-              : agree ? `Your axes are almost as close to ${sorterIdeo.name} as to ${top.name} (within 5 points), so the ideology test decides: your result is ${sorterIdeo.name}.`
-              : `The tests disagree. The ideology test follows a few key questions; the axes test weighs everything you answered equally. Look at the axes where you differ from ${sorterIdeo.name} below, or retake the ideology test.`}
-          </p>
-          {!agree && <div className="row"><Link className="btn" to="/test/ideology">Retake the ideology test</Link><Link className="btn" to={`/compare?ys=${code}&e=i:${sorterIdeo.slug},i:${top.slug}`}>Compare both with me</Link></div>}
-        </section>
-      )}
-
-      <section>
-        <h2>Closest ideologies</h2>
-        <div className="chips">{close.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
-        <p className="small">Match = how close your answers are to each ideology's, statement by statement (see How it works). {answered} of {AXES.length} axes answered.</p>
-      </section>
-
-      <Matches p={p} mode={mode} />
-
-      {GROUPS.map(([g, ids]) => (
-        <section key={g}>
-          <h2>{g}</h2>
-          {ids.map((id) => <AxisBar key={id} score={p.axes[id]} showFacets={mode === 'long'} />)}
-        </section>
-      ))}
-      {mode === 'medium' && <p className="callout">Take the long test to see the breakdown of each axis.</p>}
-
-      <section className="row">
-        <Link className="btn" to={`/compare?ys=${code}&e=${close.slice(0, 3).map((c) => `i:${c.ideology.slug}`).join(',')}`}>Compare yourself</Link>
-        <Link className="btn" to={`/map?ys=${code}`}>See yourself on the map</Link>
-        {mode !== 'long' && <Link className="btn" to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link>}
-      </section>
+    <div className="wrap">
+      <ResultView p={p} shown={shown} sim={shownSim} share={share} code={code} editTo={`/test/axes/${mode}`} extra={extra} />
+      {mode !== 'long' && <p className="callout">This was the {mode} test ({answered} of {AXES.length} axes answered). <Link to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link> for a sharper result.</p>}
     </div>
   )
 }

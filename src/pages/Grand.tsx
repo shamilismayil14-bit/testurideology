@@ -4,14 +4,11 @@ import { decodeAnswers, linked, packAnswers } from '../lib/codec'
 import { IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { encodeScores } from '../lib/scorecode'
 import { withModifiers } from '../lib/flow'
-import { tintColour } from '../lib/content'
 import { decodeF, foreignScores, foreignTypes } from '../lib/foreign'
 import { DIMS } from '../data/foreign'
 import { GRAND_STAGES, grand } from '../lib/grand'
-import { AxisBar, Flag, IdeologyChip, ResumePrompt, ResultBlurb } from '../components/ui'
-import Matches from '../components/Matches'
-import Poster from '../components/Poster'
-import { GROUPS } from './AxesResult'
+import { Flag, ResumePrompt } from '../components/ui'
+import ResultView from '../result/ResultView'
 
 /** Start page: what the grand test is, and a button to begin (or carry on). */
 export function GrandStart() {
@@ -66,12 +63,10 @@ export function GrandResult() {
   const shown = agree ? sorter! : close[0]?.ideology
   const title = shown ? (agree ? withModifiers(shown.name, mods) : shown.name) : 'My result'
 
-  return (
-    <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
-      <Poster p={p} top={shown ?? null} title={title} kicker={`Grand test · ${shown ? `${shown.family} · ${shown.spectrum}` : ''}`} code={share} />
-      <ResultBlurb ideology={shown} />
-
-      <section className="grand-three">
+  if (!shown) return <div className="wrap"><p>No answers yet. <Link to="/test/grand">Start the grand test</Link></p></div>
+  const extra = (
+    <>
+      <section className="grand-three rv-box">
         <h2>Your three tests</h2>
         <div className="bt-row three">
           <div>
@@ -96,15 +91,7 @@ export function GrandResult() {
             : `The two tests disagree: the ideology test follows a few key questions, the axes weigh all ${Object.keys(aset.statements).length} statements you answered. The headline follows the axes.`}
         </p>
       </section>
-
-      <section>
-        <h2>Closest ideologies</h2>
-        <div className="chips">{close.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>
-      </section>
-
-      <Matches p={p} mode="long" />
-
-      <section>
+      {DIMS.some((d) => fs[d.id] != null) && <section className="rv-box">
         <h2>Foreign policy</h2>
         {DIMS.map((d) => {
           const x = fs[d.id]
@@ -120,20 +107,12 @@ export function GrandResult() {
             </div>
           )
         })}
-      </section>
-
-      {GROUPS.map(([g, ids]) => (
-        <section key={g}>
-          <h2>{g}</h2>
-          {ids.map((id) => <AxisBar key={id} score={p.axes[id]} showFacets />)}
-        </section>
-      ))}
-
-      <section className="row">
-        <Link className="btn" to={`/compare?ys=${code}&e=${close.slice(0, 3).map((c) => `i:${c.ideology.slug}`).join(',')}`}>Compare yourself</Link>
-        <Link className="btn" to={`/map?ys=${code}`}>See yourself on the map</Link>
-        <Link className="btn" to="/test/grand">Retake</Link>
-      </section>
+      </section>}
+    </>
+  )
+  return (
+    <div className="wrap">
+      <ResultView p={p} shown={shown} sim={similarity(p, ideologyProfile(shown.id)) ?? 0} share={share} code={code} editTo="/test/axes/long" extra={extra} name={title} title="Your grand test profile" />
     </div>
   )
 }
