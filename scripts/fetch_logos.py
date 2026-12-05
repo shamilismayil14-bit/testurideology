@@ -32,7 +32,7 @@ WIKI = 'https://en.wikipedia.org/w/api.php'
 WD = 'https://www.wikidata.org/w/api.php'
 FILEPATH = 'https://en.wikipedia.org/wiki/Special:FilePath/'  # finds Commons files and English Wikipedia's own
 # files that are not logos even when Wikidata lists them (election maps, photos of results)
-NOT_LOGO = re.compile(r'election|results|council|map|tropenmuseum|parliament|\bseats?\b', re.I)
+NOT_LOGO = re.compile(r'election|results|council|map|tropenmuseum|parliament|\bseats?\b|commons-logo|wiki|portal|ambox', re.I)
 LOGO_WORDS = re.compile(r'logo|emblem|symbol|flag|insignia|seal|badge|wordmark|banner', re.I)
 
 args = None
@@ -83,6 +83,7 @@ TITLES = {
     'ar-pp-1946': 'Peronist Party',
     'id-pki': 'Communist Party of Indonesia',
     'cn-kmt-1928': 'Kuomintang',
+    'se-s': 'Swedish Social Democratic Party',
 }
 
 
