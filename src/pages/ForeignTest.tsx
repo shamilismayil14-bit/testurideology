@@ -1,10 +1,11 @@
+import Explain, { Gloss } from '../components/Explain'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { DIMS, ITEMS, TYPES } from '../data/foreign'
 import { decodeF, encodeF, foreignScores, foreignTypes, type FAnswers } from '../lib/foreign'
 import { linked, store } from '../lib/codec'
 import { ANSWERS } from '../lib/content'
-import { Help, ResumePrompt, TakenBanner } from '../components/ui'
+import { ResumePrompt, TakenBanner } from '../components/ui'
 import { grand } from '../lib/grand'
 import GrandBar from '../components/GrandBar'
 
@@ -73,8 +74,8 @@ export default function ForeignTest() {
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
       {item.kind === 'statement' ? (
         <>
-          <h2 className="question statement">{item.text}</h2>
-          {item.help && <Help key={item.id} text={item.help} />}
+          <h2 className="question statement"><Gloss text={item.text} /></h2>
+          <Explain key={item.id} id={item.id} />
           <div className="options likert">
             {ANSWERS.map((o, i) => (
               <button key={o.value} className={`opt v${o.value} ${cur === o.value ? 'sel' : ''}`} onClick={() => answer(o.value)}><kbd>{i + 1}</kbd> {o.label}</button>

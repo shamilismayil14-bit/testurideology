@@ -1,0 +1,1207 @@
+{
+ "1.1": {
+  "about": "Asks whether regions (states, provinces, republics) should have their own constitutions and pass their own laws, not just carry out the centre's laws. The United States, Switzerland and Germany work like this; France and China do not.",
+  "agree": "Regions are partly sovereign: they can decide many things differently from the rest of the country.",
+  "disagree": "One national law should apply everywhere, with regions mainly administering it."
+ },
+ "1.2": {
+  "about": "A middle position: regions make important laws of their own, but a higher authority (a federal government or constitution) still stands above them. Spain's autonomous communities and Canada's provinces are examples.",
+  "agree": "You want real regional lawmaking, inside a common framework.",
+  "disagree": "Either regions should be fully self-governing, or lawmaking should stay with the centre."
+ },
+ "1.3": {
+  "about": "Asks whether only the central government should make laws, with regions or cities only carrying them out. This is how a unitary state such as France, Turkey or China is organised.",
+  "agree": "One centre makes the rules, so the law is the same for everyone in the country.",
+  "disagree": "Regions or local communities should be able to make at least some of their own laws."
+ },
+ "1.4": {
+  "about": "Even in many federations the centre can overrule a region on some matters (in Germany, federal law breaks state law). The question is whether that power should exist in general.",
+  "agree": "National law should win when it clashes with regional law.",
+  "disagree": "Regions should be protected from being overruled in their own areas."
+ },
+ "1.5": {
+  "about": "This is about money: taxes collected in a region either stay there or go to the centre, which shares them out. Rich regions such as Catalonia or Bavaria often want to keep more; poorer regions gain from sharing.",
+  "agree": "Each region should mostly spend what it raises.",
+  "disagree": "The centre should collect and redistribute, so poorer regions are not left behind."
+ },
+ "1.6": {
+  "about": "Asks whether governors or regional heads should be appointed from the capital rather than elected locally. Russia, China and pre-1982 France appointed them; federations elect them.",
+  "agree": "The centre should choose who runs the regions.",
+  "disagree": "Regions should elect their own leaders."
+ },
+ "1.7": {
+  "about": "Asks who decides where regional borders run: the national government alone, or the regions and their people too.",
+  "agree": "Borders between regions are the centre's decision.",
+  "disagree": "Regions and their people should have a say over their own borders."
+ },
+ "1.8": {
+  "about": "This is the right of secession: whether a region may leave the country after a referendum, as Scotland was allowed to vote on in 2014. Most constitutions do not allow it.",
+  "agree": "A region's people have the right to leave if a majority wants to.",
+  "disagree": "The country's unity comes first; regions cannot simply leave."
+ },
+ "1.9": {
+  "about": "Asks whether regions where a minority people lives (such as the Basque Country, South Tyrol or Tatarstan) should get extra self-government that other regions do not have.",
+  "agree": "Minority regions should have special autonomy to protect their language and culture.",
+  "disagree": "All regions should have the same status, whoever lives there."
+ },
+ "2a.1": {
+  "about": "Asks whether the people as a whole, not representatives or rulers, should have the final word, for example through referendums or popular assemblies, as in Swiss direct democracy.",
+  "agree": "The people themselves should decide the big questions.",
+  "disagree": "Final decisions are better left to representatives, experts or leaders."
+ },
+ "2a.2": {
+  "about": "An old argument, made by Plato among others: governing needs knowledge and judgement that most people lack, so most people should not rule.",
+  "agree": "Most people should leave governing to those better suited to it.",
+  "disagree": "Ordinary people are capable of governing themselves."
+ },
+ "2a.3": {
+  "about": "Asks whether one leader with wide powers runs a country better than parliaments, parties or collective bodies. Absolute monarchies and personal dictatorships rest on this idea.",
+  "agree": "A single strong leader is the best form of government.",
+  "disagree": "Power should not be concentrated in one person."
+ },
+ "2a.4": {
+  "about": "Asks whether power should be divided among as many people as possible: local councils, assemblies, workers' and citizens' bodies, rather than a few offices at the top.",
+  "agree": "The wider power is spread, the better.",
+  "disagree": "Spreading power too widely makes government slow or weak."
+ },
+ "2a.5": {
+  "about": "Asks whether a select group (an aristocracy, a party, a council of experts or elders) with special qualities should hold the real power.",
+  "agree": "A capable minority should govern.",
+  "disagree": "No group should rule because it claims to be better."
+ },
+ "2a.6": {
+  "about": "Asks whether workers and ordinary citizens should run society directly, through councils, assemblies or self-management, not only by voting every few years.",
+  "agree": "Working people should take part directly in running things.",
+  "disagree": "Running society is a job for elected representatives or professionals."
+ },
+ "2b.1": {
+  "about": "Universal suffrage: every adult citizen can vote for those who govern, whatever their wealth, sex, religion or class.",
+  "agree": "Every adult should have an equal vote in choosing rulers.",
+  "disagree": "Rulers can be chosen in other ways, or not everyone should vote."
+ },
+ "2b.2": {
+  "about": "Asks whether being chosen by the people is the only legitimate source of power, ruling out inheritance, divine right or seizing power.",
+  "agree": "Only the people can give someone the right to rule.",
+  "disagree": "Power can also be legitimate without being chosen by the people."
+ },
+ "2b.3": {
+  "about": "Asks whether some votes should count more than others, for example for the educated, property owners or party members, because they choose better.",
+  "agree": "Some people should have more say than others.",
+  "disagree": "Every vote should count the same."
+ },
+ "2b.4": {
+  "about": "Sortition: choosing officials at random from the citizens, as ancient Athens did and as citizens' assemblies in Ireland do today.",
+  "agree": "Some offices should be filled by lot, so ordinary people govern directly.",
+  "disagree": "Officials should be elected or appointed, not drawn at random."
+ },
+ "2b.R1": {
+  "about": "Hereditary rule: the right to govern passes from parent to child within a royal or noble family.",
+  "agree": "Ruling families should pass power down.",
+  "disagree": "No one should inherit the right to rule."
+ },
+ "2b.R2": {
+  "about": "A property or tax qualification for voting, common in the 18th and 19th centuries: only those with a stake in the country vote.",
+  "agree": "Voting should be limited to people who own property or pay tax.",
+  "disagree": "The right to vote should not depend on wealth."
+ },
+ "2b.R3": {
+  "about": "Plutocracy: rule by the rich or by large companies, openly rather than through influence.",
+  "agree": "Those who own the economy should run the state.",
+  "disagree": "Wealth should not give the right to rule."
+ },
+ "2b.R4": {
+  "about": "Technocracy in its strong form: experts, not voters, pick who governs, on the basis of competence.",
+  "agree": "Experts should select the government.",
+  "disagree": "Voters, not experts, should choose who governs."
+ },
+ "2b.R5": {
+  "about": "Asks whether someone who takes power by force (a coup, a revolution, a conquest) can become a legitimate ruler.",
+  "agree": "Taking power by force can create a legitimate government.",
+  "disagree": "Power taken by force is never legitimate."
+ },
+ "2b.R6": {
+  "about": "Divine right or religious legitimacy: the right to rule comes from God or religious law, as in medieval monarchies or the Iranian system of the jurist's guardianship.",
+  "agree": "Legitimate rule comes from God or religious law.",
+  "disagree": "The right to rule does not come from religion."
+ },
+ "2b.R7": {
+  "about": "The idea that a leader who embodies the nation's will, as fascist and some nationalist movements claimed, needs no elections to be legitimate.",
+  "agree": "A leader who represents the nation does not need to be elected.",
+  "disagree": "Every leader needs to be chosen and confirmed by the people."
+ },
+ "2c.1": {
+  "about": "Recall: voters can remove an official before the end of their term, as the Paris Commune and Soviet theory demanded and as some US states allow.",
+  "agree": "Officials should be removable by voters at any time.",
+  "disagree": "Officials should serve their term without constant threat of recall."
+ },
+ "2c.2": {
+  "about": "The rule of law: leaders can be tried and punished like any citizen, with no immunity.",
+  "agree": "No ruler should be above the law.",
+  "disagree": "Leaders need protection from the ordinary courts to govern."
+ },
+ "2c.3": {
+  "about": "Asks whether the leader should be above the law, beyond the reach of courts, as absolute monarchs claimed.",
+  "agree": "The leader should not be bound by ordinary law.",
+  "disagree": "The leader must obey the law like everyone else."
+ },
+ "2c.4": {
+  "about": "Asks whether rulers answer to something higher than the voters, such as God, the nation's destiny or the course of history, rather than to elections.",
+  "agree": "Rulers answer to a higher principle, not to voters.",
+  "disagree": "Rulers should answer to the people who live under them."
+ },
+ "2c.5": {
+  "about": "Freedom to criticise power: newspapers and citizens can openly attack the government without punishment.",
+  "agree": "Criticism of those in power should be free.",
+  "disagree": "Some criticism of rulers should be limited."
+ },
+ "2c.6": {
+  "about": "Asks whether a government that governs well should be spared the risk of losing an election.",
+  "agree": "A good government should not have to face re-election.",
+  "disagree": "Every government should be open to being voted out."
+ },
+ "2c.R1": {
+  "about": "Multi-party competition: several parties with different programmes compete in elections, and the losers can win next time.",
+  "agree": "Several parties should compete for power.",
+  "disagree": "Party competition is not needed, or is harmful."
+ },
+ "2c.R2": {
+  "about": "A leading party guides the state, as in China, Vietnam, Cuba or the Soviet Union. Marxist-Leninists see this as the vanguard of the working class; critics see a one-party state.",
+  "agree": "One party should lead the state and society.",
+  "disagree": "No single party should have a guaranteed leading role."
+ },
+ "3.1": {
+  "about": "Asks whether prices should be set by buyers and sellers in the market, rather than by the state or by plan.",
+  "agree": "Supply and demand should set prices.",
+  "disagree": "The state or the plan should set or control prices, at least for key goods."
+ },
+ "3.2": {
+  "about": "Central planning: the state decides what big industries produce and how much, as in the Soviet five-year plans.",
+  "agree": "Major industries should follow a plan.",
+  "disagree": "Firms should decide production themselves, guided by the market."
+ },
+ "3.3": {
+  "about": "Each industry is governed by a body of its producers: a medieval guild, a council of workers, or a fascist corporation of workers and owners together.",
+  "agree": "Industries should be run by their own producers' bodies.",
+  "disagree": "Industries should be run by owners and markets, or by the state."
+ },
+ "3.4": {
+  "about": "Asks whether private ownership of businesses (factories, shops, companies) should be legally protected.",
+  "agree": "Private ownership of firms should be protected.",
+  "disagree": "Private ownership of firms should be limited or ended."
+ },
+ "3.5": {
+  "about": "Public ownership of key industries such as energy, railways, banks or mining, by the state, the community or the workers.",
+  "agree": "Key industries should belong to the public.",
+  "disagree": "Key industries should be private."
+ },
+ "3.6": {
+  "about": "Asks whether land should be held in common (by the state, the village or the community) rather than bought and sold privately.",
+  "agree": "Land should be owned in common.",
+  "disagree": "Land should be private property."
+ },
+ "3.7": {
+  "about": "Asks whether wages should be set by the market, without minimum wages or collective bargaining fixing them.",
+  "agree": "Pay should be whatever employers and workers agree.",
+  "disagree": "Wages should be set or protected by law, unions or the plan."
+ },
+ "3.8": {
+  "about": "Many economists say some unemployment is normal because people change jobs and firms rise and fall. Socialists answer that unemployment is a feature of capitalism that a planned economy can end.",
+  "agree": "Some unemployment is a normal part of a healthy economy.",
+  "disagree": "Unemployment is avoidable and should be ended."
+ },
+ "3.9": {
+  "about": "A job guarantee: the state offers work to everyone who wants it, as the Soviet constitution promised and some economists propose today.",
+  "agree": "Everyone who wants a job should be guaranteed one.",
+  "disagree": "Jobs should come from the economy, not a state guarantee."
+ },
+ "3.10": {
+  "about": "Asks whether benefits should be kept low so that people have a strong reason to work.",
+  "agree": "Welfare should be minimal so people rely on work.",
+  "disagree": "Welfare should be generous enough to live on."
+ },
+ "3.11": {
+  "about": "Progressive taxation: the rich pay a much higher share of their income or wealth.",
+  "agree": "The rich should pay much higher taxes.",
+  "disagree": "Taxes should be flat or low for everyone."
+ },
+ "3.12": {
+  "about": "Asks whether healthcare and education should be free at the point of use for everyone, paid for from taxes.",
+  "agree": "Healthcare and education should be free for all.",
+  "disagree": "People should pay for these, at least in part."
+ },
+ "4.1": {
+  "about": "Same-sex marriage: two men or two women can marry with the same legal rights as other couples.",
+  "agree": "Same-sex couples should be able to marry.",
+  "disagree": "Marriage should stay between a man and a woman."
+ },
+ "4.2": {
+  "about": "Asks whether same-sex couples should be able to adopt children on the same terms as other couples.",
+  "agree": "Same-sex couples should be able to adopt.",
+  "disagree": "Adoption should be for a mother and a father."
+ },
+ "4.3": {
+  "about": "Asks whether the sex recorded at birth should always be a person's legal gender, or whether trans people can change it.",
+  "agree": "Legal gender should always follow sex at birth.",
+  "disagree": "People should be able to change their legal gender."
+ },
+ "4.4": {
+  "about": "Asks whether raising children should be shared equally between mothers and fathers.",
+  "agree": "Childcare should be shared equally.",
+  "disagree": "Mothers and fathers have different roles in raising children."
+ },
+ "4.5": {
+  "about": "Asks whether abortion should be legal, at least in the early stage of pregnancy.",
+  "agree": "Abortion should be legal.",
+  "disagree": "Abortion should be banned or strictly limited."
+ },
+ "4.6": {
+  "about": "Asks whether a woman's main role is raising children and keeping the home.",
+  "agree": "A mother's main role is raising children.",
+  "disagree": "Women's roles should not be defined by motherhood."
+ },
+ "4.7": {
+  "about": "Asks whether divorce should be hard to get, to protect marriage and family.",
+  "agree": "Divorce should be difficult.",
+  "disagree": "People should be free to end a marriage."
+ },
+ "4.8": {
+  "about": "Asks whether customs should be dropped when they no longer fit modern life.",
+  "agree": "Outdated customs should go.",
+  "disagree": "Customs should be kept even when they seem out of date."
+ },
+ "4.9": {
+  "about": "Asks whether traditions should be passed on even when no one remembers why they exist. Conservatives like Burke argue that traditions hold wisdom we cannot always explain.",
+  "agree": "Traditions are worth keeping for their own sake.",
+  "disagree": "A tradition should have a reason to survive."
+ },
+ "4.10": {
+  "about": "Asks whether older family members should have authority over important family decisions.",
+  "agree": "Elders' authority should be respected.",
+  "disagree": "Each adult should decide for themselves."
+ },
+ "4.11": {
+  "about": "Asks whether schools should teach the dark sides of the nation's past, such as colonialism, slavery or massacres, alongside its achievements.",
+  "agree": "Schools should teach the injustices too.",
+  "disagree": "Schools should focus on what the nation can be proud of."
+ },
+ "4.12": {
+  "about": "Asks whether historical heroes should be judged by the standards of their own time rather than today's.",
+  "agree": "National heroes should not be judged by today's values.",
+  "disagree": "Historical figures can and should be judged by today's standards."
+ },
+ "5.1": {
+  "about": "Asks whether adults should be free to use drugs such as cannabis or harder drugs, as in Portugal's decriminalisation or legal cannabis in Canada.",
+  "agree": "Adults should be free to use drugs.",
+  "disagree": "Drug use should stay illegal."
+ },
+ "5.2": {
+  "about": "Asks whether selling sex between consenting adults should be legal, as in Germany or New Zealand.",
+  "agree": "Sex work between adults should be legal.",
+  "disagree": "Sex work should be banned."
+ },
+ "5.3": {
+  "about": "Asks whether the state should limit alcohol because drinking is morally wrong, not only for health, as in prohibition or Islamic law.",
+  "agree": "The state should restrict alcohol for moral reasons.",
+  "disagree": "Alcohol is a personal choice."
+ },
+ "5.4": {
+  "about": "Censorship on moral grounds: banning films, books or websites the state considers immoral.",
+  "agree": "The state should ban immoral media.",
+  "disagree": "Adults should decide what to watch and read."
+ },
+ "5.5": {
+  "about": "Blasphemy laws: insulting a religion is punished, as in Pakistan, Iran and until recently some European countries.",
+  "agree": "Insulting religion should be a crime.",
+  "disagree": "Criticising or mocking religion should be legal."
+ },
+ "5.6": {
+  "about": "Asks whether adults should be free to read and watch what they choose, without state control.",
+  "agree": "Adults should choose for themselves.",
+  "disagree": "The state should control some content."
+ },
+ "5.7": {
+  "about": "Asks whether schools should teach one official moral outlook, religious or secular, rather than leaving morals to families.",
+  "agree": "Schools should teach one official moral outlook.",
+  "disagree": "Schools should not impose one moral outlook."
+ },
+ "5.8": {
+  "about": "Asks whether the state should actively form citizens' character and values (patriotism, faith, collectivism, virtue), not just keep order.",
+  "agree": "The state should shape character and values.",
+  "disagree": "Values are for individuals and families, not the state."
+ },
+ "5.9": {
+  "about": "State neutrality: the state does not favour one way of life, religion or idea of the good life over another.",
+  "agree": "The state should stay neutral between ways of life.",
+  "disagree": "The state should promote the right way of life."
+ },
+ "5.10": {
+  "about": "Asks whether the state should set rules about clothing and modesty in public, such as headscarf laws or bans on revealing dress.",
+  "agree": "The state should set dress and modesty rules.",
+  "disagree": "People should dress as they choose."
+ },
+ "5.11": {
+  "about": "Assisted dying: a terminally ill adult can choose to end their life with medical help, as in the Netherlands or Canada.",
+  "agree": "Adults should be able to choose assisted dying.",
+  "disagree": "Assisted dying should be illegal."
+ },
+ "6.1": {
+  "about": "Secularism: laws are made on non-religious grounds, whatever the lawmakers' own faith. You can be a believer and still agree.",
+  "agree": "Religion should have no role in making laws.",
+  "disagree": "Religion should shape the law."
+ },
+ "6.2": {
+  "about": "Asks whether the country's laws should follow religious law, such as sharia, halakha or canon law.",
+  "agree": "Laws should follow religious law.",
+  "disagree": "Laws should be made by people, not taken from religion."
+ },
+ "6.3": {
+  "about": "Asks whether clerics should have an official say in government, as bishops sit in the UK House of Lords or clerics oversee the state in Iran.",
+  "agree": "Religious leaders should have a say in government.",
+  "disagree": "Religious leaders should have no official political role."
+ },
+ "6.4": {
+  "about": "An official state religion, as in England (Church of England), Saudi Arabia or Thailand.",
+  "agree": "The state should have an official religion.",
+  "disagree": "The state should not favour any religion."
+ },
+ "6.5": {
+  "about": "Asks whether crosses, crescents and other religious symbols should be kept out of courts, schools and government buildings, as in French laïcité.",
+  "agree": "Public institutions should show no religious symbols.",
+  "disagree": "Religious symbols can be displayed in public institutions."
+ },
+ "6.6": {
+  "about": "Asks whether schools run by religious groups should receive public money.",
+  "agree": "Religious schools should not get state funding.",
+  "disagree": "Religious schools can be publicly funded."
+ },
+ "7.1": {
+  "about": "Asks whether growth should be slowed or stopped when it damages nature, for example by blocking a mine, a motorway or a factory.",
+  "agree": "The environment should come before growth.",
+  "disagree": "Growth should not be held back for environmental reasons."
+ },
+ "7.2": {
+  "about": "Degrowth: rich countries consume far more resources per person than the planet can sustain, so they should consume less.",
+  "agree": "Rich countries should consume less.",
+  "disagree": "Consumption does not need to fall; technology or growth will solve it."
+ },
+ "7.3": {
+  "about": "A trade-off often seen in coal and oil regions: closing them meets climate goals but costs jobs.",
+  "agree": "Jobs matter more than climate targets.",
+  "disagree": "Climate targets should be met even if some jobs are lost."
+ },
+ "7.4": {
+  "about": "Asks whether coal, oil and gas should be replaced even if energy becomes more expensive.",
+  "agree": "Fossil fuels should be phased out even at a cost.",
+  "disagree": "Cheap energy matters more than phasing out fossil fuels."
+ },
+ "7.5": {
+  "about": "Asks whether a country should extract all the coal, oil and gas it has, for independence and income.",
+  "agree": "Countries should use all their own fossil fuels.",
+  "disagree": "Some fossil fuels should stay in the ground."
+ },
+ "7.6": {
+  "about": "Asks whether nature has value in itself, not only as a resource for people. This is the core idea of deep ecology.",
+  "agree": "Nature has value of its own.",
+  "disagree": "Nature matters because of what it gives people."
+ },
+ "7.7": {
+  "about": "Asks whether large areas should be protected from any development, like national parks or wilderness reserves.",
+  "agree": "Large areas should be closed to development.",
+  "disagree": "Land should be available for use."
+ },
+ "7.8": {
+  "about": "Asks whether land should go to whatever use produces the most: farming, mining, building.",
+  "agree": "Land should be used for whatever produces the most.",
+  "disagree": "Some land should be protected even if it produces less."
+ },
+ "7.9": {
+  "about": "Poor countries argue that rich countries got rich by polluting, so poor countries should not be held to the same limits now.",
+  "agree": "Development of poor countries comes first.",
+  "disagree": "Environmental rules should apply to everyone."
+ },
+ "7.10": {
+  "about": "Techno-optimism about the environment: clean energy, carbon capture and innovation will fix the problems without limiting growth.",
+  "agree": "Technology will solve environmental problems.",
+  "disagree": "Growth itself will have to be limited."
+ },
+ "8.1": {
+  "about": "A world government: humanity united under one political authority, as some liberals, socialists and federalists have hoped.",
+  "agree": "Humanity should one day have one government.",
+  "disagree": "Separate nations should remain."
+ },
+ "8.2": {
+  "about": "Asks whether borders will one day disappear, as many communists and anarchists expect.",
+  "agree": "Borders will one day be unnecessary.",
+  "disagree": "Nations and borders will always be needed."
+ },
+ "8.3": {
+  "about": "Asks whether bodies like the UN, the EU or international courts should be able to force states to obey the law.",
+  "agree": "International institutions should enforce laws on states.",
+  "disagree": "States should not be bound against their will."
+ },
+ "8.4": {
+  "about": "Sovereignty: a country's right to make its own decisions. Asks whether it should ever be given to the EU, the WTO or other international bodies.",
+  "agree": "Sovereignty should never be given up.",
+  "disagree": "Some sovereignty can be shared for common goals."
+ },
+ "8.5": {
+  "about": "Self-determination without outside interference: no foreign governments, sanctions or international bodies deciding a nation's course.",
+  "agree": "Each nation should decide its own future.",
+  "disagree": "Outside pressure is sometimes justified."
+ },
+ "8.6": {
+  "about": "Cosmopolitanism: your first loyalty is to humanity as a whole.",
+  "agree": "Humanity comes before the nation.",
+  "disagree": "Your own nation comes first."
+ },
+ "8.7": {
+  "about": "Patriotism or nationalism: your first loyalty is to your own nation.",
+  "agree": "The nation comes before humanity.",
+  "disagree": "Humanity comes before the nation."
+ },
+ "9.1": {
+  "about": "Asks whether movements resisting Western political, economic or military domination should be supported, such as national liberation struggles or anti-Western governments.",
+  "agree": "Resistance to Western domination should be supported.",
+  "disagree": "Such movements should not be supported just for being anti-Western."
+ },
+ "9.2": {
+  "about": "Asks whether armed groups fighting foreign occupation are legitimate. International law recognises a right to resist occupation; how far it extends is disputed.",
+  "agree": "Armed resistance to occupation is legitimate.",
+  "disagree": "Armed groups are not legitimate, whatever they resist."
+ },
+ "9.3": {
+  "about": "Asks whether anti-Western movements are mostly a danger to world peace.",
+  "agree": "Most anti-Western movements are dangerous.",
+  "disagree": "Anti-Western movements are not mainly a danger."
+ },
+ "9.4": {
+  "about": "Poor countries owe large debts to rich governments, banks and the IMF; repaying them can cost more than health and education budgets.",
+  "agree": "These debts should be cancelled.",
+  "disagree": "Debts should be repaid."
+ },
+ "9.5": {
+  "about": "Asks whether foreign companies should freely mine, drill and farm in poorer countries.",
+  "agree": "Foreign firms should be free to extract resources.",
+  "disagree": "Poorer countries should control their own resources."
+ },
+ "9.6": {
+  "about": "The IMF and World Bank lend to poorer countries, often on condition of cuts, privatisation and open markets.",
+  "agree": "These institutions help developing countries.",
+  "disagree": "They mostly serve rich countries and harm the poor ones."
+ },
+ "9.7": {
+  "about": "Asks whether military bases on other countries' soil (the US has around 750, Russia and others far fewer) should be closed.",
+  "agree": "Foreign bases should be closed.",
+  "disagree": "Foreign bases can stay."
+ },
+ "9.8": {
+  "about": "Asks whether Western bases abroad keep the world stable, by deterring wars and protecting allies.",
+  "agree": "Western bases keep the world stable.",
+  "disagree": "They do not keep the world stable."
+ },
+ "9.9": {
+  "about": "Reparations: former colonial powers paying compensation for slavery, plunder and colonial rule, as Caribbean and African states demand.",
+  "agree": "Former colonial powers owe reparations.",
+  "disagree": "No reparations are owed."
+ },
+ "9.10": {
+  "about": "Asks whether colonialism did more good (railways, schools, institutions) than harm (conquest, exploitation, famines).",
+  "agree": "Colonialism brought more good than harm.",
+  "disagree": "Colonialism did more harm than good."
+ },
+ "10.1": {
+  "about": "Tariffs are taxes on imports that make foreign goods more expensive, protecting local producers.",
+  "agree": "Tariffs should protect domestic industry.",
+  "disagree": "Imports should not be taxed to protect local firms."
+ },
+ "10.2": {
+  "about": "Asks whether strategic industries such as steel, chips, medicine and food should be kept at home for security, even if imports are cheaper.",
+  "agree": "Strategic industries should stay at home.",
+  "disagree": "Buy wherever it is cheapest."
+ },
+ "10.3": {
+  "about": "Free trade in its pure form: no tariffs and no quotas at the border.",
+  "agree": "Goods should cross borders freely.",
+  "disagree": "Trade should be managed."
+ },
+ "10.4": {
+  "about": "Comparative advantage: each country produces what it is best at and trades for the rest.",
+  "agree": "Countries should specialise and trade.",
+  "disagree": "Countries should produce more for themselves."
+ },
+ "10.5": {
+  "about": "Asks whether foreigners should be limited in buying the country's companies, land or infrastructure.",
+  "agree": "Foreign takeovers should be limited.",
+  "disagree": "Foreign investment should be open."
+ },
+ "10.6": {
+  "about": "Asks whether agreements like NAFTA or EU trade deals benefit most people, or mainly companies.",
+  "agree": "Free trade agreements benefit most people.",
+  "disagree": "They benefit some and hurt many."
+ },
+ "11.1": {
+  "about": "Asks whether politics should be based on evidence and research rather than tradition, ideology or gut feeling.",
+  "agree": "Decisions should rest on evidence.",
+  "disagree": "Other things should matter as much as evidence."
+ },
+ "11.2": {
+  "about": "Asks whether policy should follow the scientific consensus, the shared view of most researchers, as on vaccines or climate change.",
+  "agree": "Scientific consensus should guide policy.",
+  "disagree": "Scientific consensus should not decide policy."
+ },
+ "11.3": {
+  "about": "Asks whether you would change your beliefs if the evidence went against them.",
+  "agree": "Beliefs should follow evidence.",
+  "disagree": "Some beliefs should not depend on evidence."
+ },
+ "11.4": {
+  "about": "Asks whether faith should be the basis of political decisions.",
+  "agree": "Faith should be the foundation of politics.",
+  "disagree": "Politics should rest on reason and evidence."
+ },
+ "11.5": {
+  "about": "Asks whether some political truths are revealed by faith and need no proof.",
+  "agree": "Some truths are known by faith.",
+  "disagree": "Political claims need evidence."
+ },
+ "11.6": {
+  "about": "Asks whether major events are often secretly planned by hidden groups.",
+  "agree": "Hidden groups often plan major events.",
+  "disagree": "Events usually have ordinary, visible causes."
+ },
+ "11.7": {
+  "about": "Asks whether official explanations (from governments, mainstream media, institutions) should be distrusted by default.",
+  "agree": "Official explanations should be distrusted.",
+  "disagree": "Official explanations are usually reliable, though not always."
+ },
+ "11.8": {
+  "about": "Asks whether most conspiracy theories collapse once the facts are checked.",
+  "agree": "Most conspiracy theories fall apart.",
+  "disagree": "Many conspiracy theories hold up."
+ },
+ "12.1": {
+  "about": "Transhumanism: using technology to extend life, defeat ageing and enhance the body and mind.",
+  "agree": "Humans should use technology to go beyond biology.",
+  "disagree": "Human biological limits should be accepted."
+ },
+ "12.2": {
+  "about": "Asks whether genetic modification of humans (editing embryos' genes) should be banned.",
+  "agree": "It should be banned.",
+  "disagree": "It should be allowed, at least to prevent disease."
+ },
+ "12.3": {
+  "about": "Asks whether automation and AI should be developed as fast as possible, even if they replace jobs.",
+  "agree": "Develop automation and AI as fast as possible.",
+  "disagree": "Slow down or control automation and AI."
+ },
+ "12.4": {
+  "about": "Asks whether some technologies, such as certain weapons, surveillance tools or genetic techniques, should be stopped even if they would make money.",
+  "agree": "Some technologies should be stopped.",
+  "disagree": "Profitable technology should not be blocked."
+ },
+ "12.5": {
+  "about": "Asks whether technological progress is the main thing that has made people freer.",
+  "agree": "Technology is the main driver of freedom.",
+  "disagree": "Freedom comes mainly from other things."
+ },
+ "12.6": {
+  "about": "Asks whether modern technology has made life worse in important ways, such as isolation, surveillance, pollution or loss of skills.",
+  "agree": "Technology has made life worse in key ways.",
+  "disagree": "Technology has mostly made life better."
+ },
+ "12.7": {
+  "about": "Asks whether society should return to simpler, more natural ways of living, with less technology.",
+  "agree": "Society should return to simpler living.",
+  "disagree": "Society should not go back."
+ },
+ "13.1": {
+  "about": "Asks whether a nation needs a strong military to be strong.",
+  "agree": "A strong military is necessary.",
+  "disagree": "Strength does not depend on the army."
+ },
+ "13.2": {
+  "about": "Asks whether most military spending worldwide should be cut and spent on health, housing and education.",
+  "agree": "Military spending should be cut for social needs.",
+  "disagree": "Military spending should not be cut."
+ },
+ "13.3": {
+  "about": "Asks whether force abroad is sometimes needed to defend one's values, for example to stop genocide.",
+  "agree": "Force is sometimes needed to defend values abroad.",
+  "disagree": "Values should not be defended with force abroad."
+ },
+ "13.4": {
+  "about": "Strict pacifism: war between states is never justified, even in self-defence.",
+  "agree": "War is never justified.",
+  "disagree": "War can sometimes be justified."
+ },
+ "13.5": {
+  "about": "Asks whether conflicts between states should be settled only by talks.",
+  "agree": "Only negotiation.",
+  "disagree": "Sometimes force is needed."
+ },
+ "13.6": {
+  "about": "Conscription: every young person, or every young man, must do military service.",
+  "agree": "Military service should be compulsory.",
+  "disagree": "Military service should be voluntary."
+ },
+ "13.7": {
+  "about": "Asks whether children should be taught to honour soldiers, through school ceremonies, songs or holidays.",
+  "agree": "Children should honour soldiers.",
+  "disagree": "Schools should not teach honour for soldiers."
+ },
+ "13.8": {
+  "about": "Abolishing the army entirely, as Costa Rica did in 1948.",
+  "agree": "Countries should abolish their armies.",
+  "disagree": "Countries need armies."
+ },
+ "14.1": {
+  "about": "A warrant is a judge's permission for police to search or monitor someone; it protects against the state spying freely.",
+  "agree": "Police should always need a warrant.",
+  "disagree": "Police should be able to search or monitor without one."
+ },
+ "14.2": {
+  "about": "Asks whether watching everyone's communications and movements is acceptable if it prevents crime or terrorism.",
+  "agree": "Mass surveillance is acceptable.",
+  "disagree": "Mass surveillance is not acceptable."
+ },
+ "14.3": {
+  "about": "Asks whether free speech should protect views most people find offensive, not only popular ones.",
+  "agree": "Offensive views should be protected too.",
+  "disagree": "Some offensive speech should be banned."
+ },
+ "14.4": {
+  "about": "Asks whether protests should be allowed even when they block roads or disrupt daily life.",
+  "agree": "Disruptive protest should be allowed.",
+  "disagree": "Protests should not disrupt daily life."
+ },
+ "14.5": {
+  "about": "Asks whether groups that threaten the state (extremist parties, separatists, armed movements) should be banned.",
+  "agree": "Groups that threaten the state should be banned.",
+  "disagree": "Groups should not be banned for their views."
+ },
+ "14.6": {
+  "about": "Habeas corpus: nobody can be held for long without being charged with a crime before a court.",
+  "agree": "Suspects should never be held without charge.",
+  "disagree": "Some suspects may be held without charge."
+ },
+ "14.7": {
+  "about": "Asks whether police and security services should have wide powers to arrest and hold suspects.",
+  "agree": "Security forces need wide powers.",
+  "disagree": "Their powers should be tightly limited."
+ },
+ "14.8": {
+  "about": "Asks whether the government should be able to suspend rights (assembly, movement, press) in an emergency.",
+  "agree": "Rights can be suspended in an emergency.",
+  "disagree": "Rights should hold even in emergencies."
+ },
+ "14.9": {
+  "about": "Asks whether rights should stay in force in wartime, when governments often restrict them.",
+  "agree": "Rights should hold even in war.",
+  "disagree": "Rights can be limited in wartime."
+ },
+ "15.1": {
+  "about": "Asks whether deep change to the system can be won through elections.",
+  "agree": "Fundamental change can come through elections.",
+  "disagree": "Elections cannot change the system itself."
+ },
+ "15.2": {
+  "about": "Asks whether the system must be overthrown rather than reformed from within.",
+  "agree": "The system must be overthrown.",
+  "disagree": "The system can be reformed."
+ },
+ "15.3": {
+  "about": "Asks whether armed struggle can be legitimate against an unjust order, as in anti-colonial wars or revolutions.",
+  "agree": "Armed struggle can be legitimate.",
+  "disagree": "Armed struggle is never legitimate."
+ },
+ "15.4": {
+  "about": "Asks whether revolutions usually do more harm than good.",
+  "agree": "Revolutions usually cause more harm.",
+  "disagree": "Revolutions often bring necessary change."
+ },
+ "15.5": {
+  "about": "Asks whether working inside existing institutions (parliament, courts, parties) is a waste of time.",
+  "agree": "Working within institutions is a waste of time.",
+  "disagree": "Working within institutions can bring change."
+ },
+ "15.6": {
+  "about": "Gradualism: step-by-step improvement rather than a sudden break.",
+  "agree": "Gradual change is better.",
+  "disagree": "Sudden change is sometimes needed."
+ },
+ "16.1": {
+  "about": "Civic nationalism: belonging comes from accepting the country's laws and values, not from origin.",
+  "agree": "Anyone who accepts the laws and values can belong fully.",
+  "disagree": "Belonging needs more than accepting the laws."
+ },
+ "16.2": {
+  "about": "Birthright citizenship (jus soli): anyone born on the country's soil is a citizen, as in the US and most of the Americas.",
+  "agree": "Everyone born in the country should be a citizen.",
+  "disagree": "Citizenship should depend on parents or other conditions."
+ },
+ "16.3": {
+  "about": "Ethnic nationalism: the nation is defined by shared ancestry.",
+  "agree": "The nation is defined by ancestry.",
+  "disagree": "The nation is not a matter of blood."
+ },
+ "16.4": {
+  "about": "Asks whether minorities can keep their own languages and cultures and still be full members.",
+  "agree": "Minorities can keep their cultures.",
+  "disagree": "Minorities should assimilate."
+ },
+ "16.5": {
+  "about": "Asks whether the state should belong to its majority ethnic group, as an ethnic nation-state.",
+  "agree": "The state belongs to the majority group.",
+  "disagree": "The state belongs to all its citizens."
+ },
+ "16.6": {
+  "about": "Asks whether members of the nation abroad belong more than immigrants living in the country.",
+  "agree": "Kin abroad belong more than immigrants.",
+  "disagree": "Those who live in the country belong."
+ },
+ "16.7": {
+  "about": "Jus sanguinis: citizenship passed down by descent, as in Germany before 2000 or Israel's Law of Return.",
+  "agree": "Descent should give citizenship.",
+  "disagree": "Descent should not give citizenship."
+ },
+ "17.1": {
+  "about": "Methodological individualism: society is nothing more than the individuals in it. Margaret Thatcher put it as 'there is no such thing as society'.",
+  "agree": "Society is a collection of individuals.",
+  "disagree": "Society is more than the sum of its members."
+ },
+ "17.2": {
+  "about": "Asks whether people's interests come mainly from the groups they belong to (class, nation, community) rather than from themselves.",
+  "agree": "Interests are shaped by class, nation or community.",
+  "disagree": "Each person's interests are their own."
+ },
+ "17.3": {
+  "about": "Asks whether success comes mainly from personal effort.",
+  "agree": "Success comes mainly from effort.",
+  "disagree": "Success depends mainly on circumstances."
+ },
+ "17.4": {
+  "about": "Asks whether people's lives are mostly decided by things they did not choose: family, class, country, luck.",
+  "agree": "Lives are mostly decided by circumstances.",
+  "disagree": "People mostly make their own lives."
+ },
+ "17.5": {
+  "about": "Asks whether rights belong only to individuals, or also to groups such as nations, peoples, classes or minorities.",
+  "agree": "Rights belong to individuals only.",
+  "disagree": "Groups have rights too."
+ },
+ "17.6": {
+  "about": "Asks whether individuals should give up their own interests for the common good.",
+  "agree": "Individuals should sacrifice for the common good.",
+  "disagree": "No one should be required to sacrifice for others."
+ },
+ "17.7": {
+  "about": "Asks whether the needs of the community come before personal freedom.",
+  "agree": "The community comes first.",
+  "disagree": "Personal freedom comes first."
+ },
+ "18.1": {
+  "about": "Asks whether workers and employers basically want the same things: a successful business, good jobs.",
+  "agree": "Workers and employers share the same interests.",
+  "disagree": "Their interests are opposed."
+ },
+ "18.2": {
+  "about": "Historical materialism, the core of Marxism: history moves forward through struggles between classes, such as slaves and masters or workers and capitalists.",
+  "agree": "History is driven by class struggle.",
+  "disagree": "History is driven by other forces."
+ },
+ "18.3": {
+  "about": "Asks whether profit is a fair reward for taking risks and organising production.",
+  "agree": "Profit is a fair reward.",
+  "disagree": "Profit is not a fair reward."
+ },
+ "18.4": {
+  "about": "Marx's theory of surplus value: workers produce more value than they are paid, and the employer keeps the difference as profit.",
+  "agree": "Employers profit from workers' unpaid labour.",
+  "disagree": "Profit does not come from unpaid labour."
+ },
+ "18.5": {
+  "about": "Tripartism or corporatism: unions, employers and the state set wages together, as in Scandinavian or fascist corporative systems in very different ways.",
+  "agree": "Wages should be agreed by unions, employers and state together.",
+  "disagree": "Wages should be set by the market, or by the workers."
+ },
+ "18.6": {
+  "about": "Asks whether strikes harm the nation by stopping production.",
+  "agree": "Strikes harm the nation.",
+  "disagree": "Strikes are a legitimate weapon of workers."
+ },
+ "18.7": {
+  "about": "Asks whether the working class must take state power from the owners, the aim of Marxist revolution.",
+  "agree": "The working class must take power.",
+  "disagree": "No class should take power from another."
+ },
+ "19.1": {
+  "about": "Political equality: everyone has the same say.",
+  "agree": "All should have equal political power.",
+  "disagree": "Political power should not be equal."
+ },
+ "19.2": {
+  "about": "Asks whether some people are naturally suited to rule over others.",
+  "agree": "Some are naturally fit to rule.",
+  "disagree": "Nobody is born to rule."
+ },
+ "19.3": {
+  "about": "Asks whether big gaps between rich and poor are unjust in themselves.",
+  "agree": "Large wealth gaps are unjust.",
+  "disagree": "Wealth gaps are not unjust in themselves."
+ },
+ "19.4": {
+  "about": "Equality of opportunity versus equality of outcome: is it enough that everyone gets the same chance, however unequal the results?",
+  "agree": "Equal chances are enough.",
+  "disagree": "Results matter too, not only chances."
+ },
+ "19.5": {
+  "about": "Asks whether inequality is the natural result of people having different talents.",
+  "agree": "Inequality comes from different talents.",
+  "disagree": "Inequality comes mainly from the system."
+ },
+ "19.6": {
+  "about": "Asks whether inherited advantages (titles, inherited wealth, castes) should be removed.",
+  "agree": "Inherited privileges should go.",
+  "disagree": "Inheritance is legitimate."
+ },
+ "19.7": {
+  "about": "Asks whether social ranks (nobles and commoners, castes, orders) are natural and necessary.",
+  "agree": "Social ranks are natural and necessary.",
+  "disagree": "Ranks are man-made and unnecessary."
+ },
+ "19.8": {
+  "about": "Asks whether equality goes against human nature.",
+  "agree": "Equality is against human nature.",
+  "disagree": "Equality is possible and natural."
+ },
+ "19.R1": {
+  "about": "Affirmative action by race: universities reserve places to correct past discrimination, as India does by caste and US universities did by race.",
+  "agree": "Race-based quotas are justified.",
+  "disagree": "Admission should not depend on race."
+ },
+ "19.R2": {
+  "about": "Asks whether help for the disadvantaged should be based on class (income, background) rather than race or sex.",
+  "agree": "Help should be based on class.",
+  "disagree": "Race and sex should also count."
+ },
+ "20.1": {
+  "about": "Restoration: an earlier age was better and society should go back to it.",
+  "agree": "Society should return to an earlier age.",
+  "disagree": "There is no going back."
+ },
+ "20.2": {
+  "about": "Asks whether today's society has lost something essential, such as faith, community or meaning, that must be restored.",
+  "agree": "Something essential has been lost.",
+  "disagree": "Nothing essential has been lost."
+ },
+ "20.3": {
+  "about": "Classic conservatism: keep existing institutions and change them only slowly.",
+  "agree": "Change institutions slowly, if at all.",
+  "disagree": "Institutions should be changed more boldly."
+ },
+ "20.4": {
+  "about": "Asks whether what has worked for generations should be risked for something new.",
+  "agree": "Do not risk what has worked.",
+  "disagree": "Proven ways can still be improved or replaced."
+ },
+ "20.5": {
+  "about": "Reformism: steady, step-by-step improvement of institutions.",
+  "agree": "Improve institutions step by step.",
+  "disagree": "Step-by-step is too slow, or change is not needed."
+ },
+ "20.6": {
+  "about": "Asks whether each generation should reform what it inherits.",
+  "agree": "Each generation should reform its inheritance.",
+  "disagree": "Inherited institutions should be kept."
+ },
+ "20.7": {
+  "about": "Asks whether the old society must be swept away entirely.",
+  "agree": "The old society must go entirely.",
+  "disagree": "Parts of the old society are worth keeping."
+ },
+ "20.8": {
+  "about": "Asks whether a new society must be built on completely new foundations, as revolutionary movements proposed.",
+  "agree": "Build on completely new foundations.",
+  "disagree": "Build on what already exists."
+ },
+ "21.1": {
+  "about": "Asks whether owners should decide how their companies are run.",
+  "agree": "Owners should decide.",
+  "disagree": "Workers should also decide."
+ },
+ "21.2": {
+  "about": "Asks whether efficient production needs strong management from above.",
+  "agree": "Strong management is needed.",
+  "disagree": "Workers can organise production themselves."
+ },
+ "21.3": {
+  "about": "Asks whether workers should elect their own managers, as in Yugoslav self-management or many cooperatives.",
+  "agree": "Workers should elect managers.",
+  "disagree": "Owners or the state should choose managers."
+ },
+ "21.4": {
+  "about": "Worker ownership: each firm belongs to those who work in it, not to private owners or to the state, as in the Mondragon cooperatives.",
+  "agree": "Each firm should belong to its workers.",
+  "disagree": "Firms should be owned privately or by the state."
+ },
+ "21.5": {
+  "about": "Codetermination: workers elect representatives to company boards, as in Germany.",
+  "agree": "Workers should sit on company boards.",
+  "disagree": "Boards should represent owners."
+ },
+ "21.6": {
+  "about": "Asks whether state-owned enterprises should be run by managers the state appoints, as in the Soviet model.",
+  "agree": "The state should appoint managers.",
+  "disagree": "Public enterprises should be run another way."
+ },
+ "21.7": {
+  "about": "Asks whether public enterprises should be run by workers' councils, as council communists and syndicalists propose.",
+  "agree": "Workers' councils should run public firms.",
+  "disagree": "Managers should run them."
+ },
+ "22.1": {
+  "about": "Asks whether a king, queen or emperor should be head of state.",
+  "agree": "A hereditary monarch should be head of state.",
+  "disagree": "The head of state should not inherit the post."
+ },
+ "22.2": {
+  "about": "Asks whether a monarch can stand above party politics and unite the nation.",
+  "agree": "A monarch can unite the nation.",
+  "disagree": "A monarch does not unite the nation."
+ },
+ "22.3": {
+  "about": "Asks whether the head of state should be elected, or whether there should be no head of state at all.",
+  "agree": "Elect the head of state, or have none.",
+  "disagree": "The head of state can be hereditary."
+ },
+ "22.4": {
+  "about": "Asks whether any office should be held by birth.",
+  "agree": "No one should hold office by birth.",
+  "disagree": "Some offices can pass by birth."
+ },
+ "23.1": {
+  "about": "Freedom of movement: anyone may live in any country.",
+  "agree": "People should be free to move anywhere.",
+  "disagree": "Countries should control who comes in."
+ },
+ "23.2": {
+  "about": "Asks whether immigration should be strictly limited.",
+  "agree": "Immigration should be strictly limited.",
+  "disagree": "Immigration should not be strictly limited."
+ },
+ "23.3": {
+  "about": "Asks whether people fleeing war or persecution should always be accepted.",
+  "agree": "Refugees should always be accepted.",
+  "disagree": "Countries can refuse refugees."
+ },
+ "23.4": {
+  "about": "Asks whether refugees should be sent home once their country is safe again.",
+  "agree": "Refugees should return when it is safe.",
+  "disagree": "Refugees should be able to stay."
+ },
+ "23.5": {
+  "about": "Asks whether people living in the country without papers should be able to become citizens.",
+  "agree": "Give them a path to citizenship.",
+  "disagree": "They should not get citizenship."
+ },
+ "23.6": {
+  "about": "Asks whether people living in the country without papers should be deported.",
+  "agree": "Undocumented migrants should be deported.",
+  "disagree": "They should not be deported."
+ },
+ "24.1": {
+  "about": "Asks whether important decisions should be left to experienced leaders rather than the public.",
+  "agree": "Leave them to experienced leaders.",
+  "disagree": "The people should decide."
+ },
+ "24.2": {
+  "about": "Populism's core claim: ordinary people know better than politicians what the country needs.",
+  "agree": "Ordinary people know better.",
+  "disagree": "Politicians and experts often know better."
+ },
+ "24.3": {
+  "about": "Asks whether compromise between leaders is the best way to govern.",
+  "agree": "Compromise is the best way to govern.",
+  "disagree": "Compromise betrays what voters want."
+ },
+ "24.4": {
+  "about": "Populism divides society into an honest people and a corrupt elite.",
+  "agree": "Society is divided this way.",
+  "disagree": "Society is not divided this way."
+ },
+ "24.5": {
+  "about": "Asks whether referendums are dangerous because voters lack information.",
+  "agree": "Referendums are dangerous.",
+  "disagree": "Referendums are a good way to decide."
+ },
+ "24.6": {
+  "about": "Asks whether politicians should follow the will of the people even against expert advice.",
+  "agree": "Follow the people's will.",
+  "disagree": "Expert advice should sometimes win."
+ },
+ "25.1": {
+  "about": "Retributive justice: punishment should fit the crime.",
+  "agree": "Punish in proportion to the crime.",
+  "disagree": "Punishment is not the main aim of justice."
+ },
+ "25.2": {
+  "about": "The death penalty for the most serious crimes, still used in the US, China, Iran and others.",
+  "agree": "Allow the death penalty.",
+  "disagree": "Abolish the death penalty."
+ },
+ "25.3": {
+  "about": "Deterrence: heavy sentences scare people away from crime.",
+  "agree": "Harsh sentences deter crime.",
+  "disagree": "Harsh sentences do not deter crime much."
+ },
+ "25.4": {
+  "about": "Rehabilitation: prison should mainly change offenders so they do not reoffend, as in Norway.",
+  "agree": "Prisons should mainly rehabilitate.",
+  "disagree": "Prisons should mainly punish."
+ },
+ "25.5": {
+  "about": "Asks whether prisoners should be prepared for life after release, with education, work and housing.",
+  "agree": "Prepare prisoners for release.",
+  "disagree": "That is not prison's job."
+ },
+ "25.6": {
+  "about": "Penal abolitionism: replace prisons and police with community-based ways of preventing and resolving harm.",
+  "agree": "Replace prisons and police.",
+  "disagree": "Prisons and police are needed."
+ },
+ "25.7": {
+  "about": "Asks whether crime would largely disappear if poverty, inequality and other social causes were removed.",
+  "agree": "Crime will mostly disappear once its causes are removed.",
+  "disagree": "Crime has other causes too."
+ },
+ "26.1": {
+  "about": "Judicial independence: courts are not controlled by the government.",
+  "agree": "Courts should be independent.",
+  "disagree": "Courts should answer to the government or the people."
+ },
+ "26.2": {
+  "about": "Asks whether the elected assembly should be able to remove judges.",
+  "agree": "The assembly should be able to remove judges.",
+  "disagree": "Judges should be protected from removal."
+ },
+ "26.3": {
+  "about": "Checks and balances: the legislature, the executive and the courts limit each other, as in Montesquieu's theory and the US constitution.",
+  "agree": "Powers should check each other.",
+  "disagree": "Power should not be divided against itself."
+ },
+ "26.4": {
+  "about": "Unity of powers: one elected body both makes and carries out the laws, as in the Paris Commune or the Soviet idea of a working body.",
+  "agree": "One body should make and carry out laws.",
+  "disagree": "Making and carrying out laws should be separate."
+ },
+ "26.5": {
+  "about": "Constitutionalism: a constitution limits what even an elected majority may do.",
+  "agree": "A constitution should limit any majority.",
+  "disagree": "The majority should not be limited."
+ },
+ "26.6": {
+  "about": "Asks whether dividing power blocks the people's will from being carried out.",
+  "agree": "Dividing power blocks the people's will.",
+  "disagree": "Dividing power protects against abuse."
+ },
+ "d1": {
+  "about": "Military alliances like NATO commit members to defend each other if one is attacked. Supporters say they deter war; critics say they draw countries into wars and blocs.",
+  "agree": "Your country should be in military alliances.",
+  "disagree": "Your country should stay out of military blocs."
+ },
+ "d2": {
+  "about": "Under the UN Charter, force is legal only in self-defence or with Security Council approval. Some argue the Council's vetoes make this unworkable.",
+  "agree": "Force abroad needs UN approval.",
+  "disagree": "Force can be used without UN approval."
+ },
+ "d3": {
+  "about": "Asks whether war to bring democracy to another country can be worth it, as was argued for Iraq in 2003.",
+  "agree": "Spreading democracy can justify war.",
+  "disagree": "Democracy cannot be brought by war."
+ },
+ "d4": {
+  "about": "Realism in foreign policy: states should pursue their own security and wealth, not ideals such as human rights.",
+  "agree": "National interest comes first.",
+  "disagree": "Foreign policy should serve moral ideals too."
+ },
+ "d5": {
+  "about": "Sanctions limit trade, money or travel to pressure a government, for example over human rights abuses.",
+  "agree": "Sanctions are justified for serious abuses.",
+  "disagree": "Sanctions are not justified."
+ },
+ "d6": {
+  "about": "Neutrality: no troops, no weapons and no taking sides in other countries' wars, as Switzerland does.",
+  "agree": "Stay out of other countries' wars.",
+  "disagree": "Sometimes your country should take part."
+ },
+ "d7": {
+  "about": "Strict pacifism: no war is justified, even to defend yourself.",
+  "agree": "War is never justified.",
+  "disagree": "Self-defence can justify war."
+ },
+ "d8": {
+  "about": "Deterrence: a strong army prevents war because no one attacks a country that can hit back.",
+  "agree": "A strong army keeps the peace.",
+  "disagree": "Armies make war more likely."
+ },
+ "d9": {
+  "about": "Asks whether the United States, with the world's largest military and many wars and interventions, is the main threat to peace.",
+  "agree": "The US is the main threat.",
+  "disagree": "The US is not the main threat."
+ },
+ "d10": {
+  "about": "Asks whether Russia and China are the main threats to peace.",
+  "agree": "Russia and China are the main threats.",
+  "disagree": "They are not the main threats."
+ },
+ "d11": {
+  "about": "A sphere of influence is a region where one great power expects others to stay out, such as Russia in the former Soviet Union or the US in Latin America.",
+  "agree": "Great powers should respect each other's spheres.",
+  "disagree": "Small countries should be free to choose their own alliances."
+ },
+ "d12": {
+  "about": "'Neither Washington nor Moscow': opposing domination by any great power equally.",
+  "agree": "Oppose all great-power domination equally.",
+  "disagree": "Some great powers are worse than others."
+ },
+ "d13": {
+  "about": "International law recognises a right of peoples under occupation to resist; whether that includes armed resistance, and against whom, is disputed.",
+  "agree": "Occupied peoples may resist by arms.",
+  "disagree": "Armed resistance is not a right."
+ },
+ "d14": {
+  "about": "The International Criminal Court can try individuals, including leaders, for war crimes and genocide.",
+  "agree": "International courts should try heads of state.",
+  "disagree": "Leaders should answer only to their own courts."
+ },
+ "d15": {
+  "about": "Critics say sanctions mostly hurt ordinary people, as in Iraq in the 1990s, while leaders are unaffected.",
+  "agree": "Sanctions mostly hurt ordinary people.",
+  "disagree": "Sanctions are a useful tool."
+ },
+ "d16": {
+  "about": "Asks whether countries defending themselves from invasion should be armed by others.",
+  "agree": "Send them weapons.",
+  "disagree": "Do not send weapons."
+ },
+ "d17": {
+  "about": "Asks whether nuclear weapons should be abolished everywhere, as the UN Treaty on the Prohibition of Nuclear Weapons aims.",
+  "agree": "Abolish nuclear weapons.",
+  "disagree": "Nuclear weapons should be kept, at least for deterrence."
+ },
+ "d18": {
+  "about": "Foreign aid: rich countries give money, food and expertise to poorer ones.",
+  "agree": "Rich countries have a duty to give aid.",
+  "disagree": "Aid is not a duty."
+ },
+ "d19": {
+  "about": "Non-alignment: refusing to join either side in a great-power rivalry, as India, Indonesia and Yugoslavia did in the Cold War.",
+  "agree": "Do not take sides between the US and China.",
+  "disagree": "Your country should take a side."
+ },
+ "d20": {
+  "about": "Asks whether military bases on other countries' territory should be closed, such as US bases in Europe and Asia or Russian bases abroad.",
+  "agree": "Foreign bases should be closed.",
+  "disagree": "Foreign bases can stay."
+ }
+}

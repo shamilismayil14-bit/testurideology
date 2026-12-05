@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import SelfTest from '../components/SelfTest'
-import ValuesBlock from '../result/ValuesBlock'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
 import { AXES, IDEOLOGY_BY_ID, SPECTRA, closestIdeologies } from '../lib/scoring'
@@ -20,6 +19,7 @@ export function LibraryTabs() {
       <NavLink to="/figures">Figures</NavLink>
       <NavLink to="/countries">Countries</NavLink>
       <NavLink to="/parties">Parties</NavLink>
+      <NavLink to="/values">Values</NavLink>
     </nav>
   )
 }
@@ -129,7 +129,6 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
         ]}
         compare={`/compare?e=${encodeURIComponent(e.key)}`} />
       <SelfTest p={p} entryKey={e.key} name={e.name} />
-      <section className="panel"><h2>Values</h2><p className="small muted">Held at 80% or more, from the answers. <Link to="/values">What are values?</Link></p><ValuesBlock p={p} limit={12} /></section>
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{ideos.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>

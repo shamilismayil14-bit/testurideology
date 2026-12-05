@@ -1,6 +1,3 @@
-import Cube from '../components/Cube'
-import IdeoGrid from '../components/IdeoGrid'
-import { nearest, type P3 } from '../lib/cube'
 import { FAMILIES, FAMILY_ORDER } from '../lib/content'
 import { AXIS_BY_ID } from '../lib/scoring'
 import { AxisIcon } from '../components/ui'
@@ -170,8 +167,6 @@ export default function Home() {
         <Deck />
       </section>
 
-      <TryCube />
-
       <Reveal as="section" className="wrap portrait">
         <div className="split-head">
           <h2 className="big">The full picture of where you stand</h2>
@@ -218,13 +213,6 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="wrap">
-        <div className="split-head">
-          <h2 className="big">The map of ideologies</h2>
-          <p>All {IDEOLOGIES.length} ideologies placed by economy (left to right) and authority (top to bottom), with a figure who stands in the middle of each square.</p>
-        </div>
-        <IdeoGrid />
-      </Reveal>
 
       <Reveal as="section" className="wrap spectrum2">
         <h2 className="big">Six families, eight places on the spectrum</h2>
@@ -283,28 +271,3 @@ export default function Home() {
   )
 }
 
-function TryCube() {
-  const [x, setX] = useState(-60), [y, setY] = useState(15), [z, setZ] = useState(-45)
-  const you: P3 = [x / 100, y / 100, z / 100]
-  const near = nearest(you)
-  const row = (label: [string, string], v: number, set: (n: number) => void) => (
-    <label className="tc-row"><span>{label[0]}</span>
-      <input type="range" min={-100} max={100} value={v} onChange={(e) => set(Number(e.target.value))} style={{ ['--v' as string]: `${(v + 100) / 2}%` }} />
-      <span>{label[1]}</span></label>
-  )
-  return (
-    <Reveal as="section" className="wrap trycube">
-      <div className="tc-copy">
-        <h2 className="big">Try it in ten seconds</h2>
-        <p className="lede">Move the sliders to place yourself, and watch the closest of {IDEOLOGIES.length} ideologies change. The test does the same thing properly, on 28 axes.</p>
-        {row(['Left', 'Right'], x, setX)}
-        {row(['Libertarian', 'Authoritarian'], y, setY)}
-        {row(['Progressive', 'Traditional'], z, setZ)}
-        <p className="tc-near">Right now you'd be closest to <Link to={`/library/${near.i.slug}`}><b>{near.i.name}</b></Link>.</p>
-        <p className="small muted">{near.i.family} · {near.i.spectrum}</p>
-        <Link className="btn-dark lg" to="/test/axes/medium">Take the real test <Icon name="arrow" size={20} /></Link>
-      </div>
-      <div className="tc-cube"><Cube you={you} highlight={near.i.id} /><small className="muted">Drag the cube to turn it. Each dot is an ideology.</small></div>
-    </Reveal>
-  )
-}

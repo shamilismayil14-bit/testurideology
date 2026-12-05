@@ -135,3 +135,22 @@ export function valueHolders(): Record<string, { id: string; s: number }[]> {
   for (const k in cache) cache[k].sort((a, b) => b.s - a.s)
   return cache
 }
+
+export const CAT_COLOUR: Record<string, string> = {
+  government: '#2D4C86', economy: '#B33A1E', society: '#A23C77', freedom: '#A86A00', world: '#1C6FC0', nature: '#2B8A3E', method: '#5F3DC4',
+}
+
+/** How a value is measured, in words: each statement or axis that goes into it. */
+export function valueParts(v: Value): { text: string; agree: boolean }[] {
+  return v.terms.map((raw) => {
+    const neg = raw.startsWith('-'), t = neg ? raw.slice(1) : raw
+    const kind = t[0], rest = t.slice(2)
+    if (kind === 's') {
+      const ax = AXIS_BY_ID[rest.split('.')[0]]
+      const st = ax?.statements.find((x) => x.id === rest)
+      return { text: st ? `“${st.text}”` : rest, agree: !neg }
+    }
+    if (kind === 'a') { const ax = AXIS_BY_ID[rest]; return { text: `${ax.name} axis, toward ${ax.poles![neg ? 1 : 0].toLowerCase()}`, agree: true } }
+    const [ax, pos] = rest.split('='); return { text: `${AXIS_BY_ID[ax].name} axis: “${pos}”`, agree: !neg }
+  })
+}

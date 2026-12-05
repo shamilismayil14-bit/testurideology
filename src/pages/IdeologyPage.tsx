@@ -4,7 +4,6 @@ import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../l
 import { AxisBar, IdeologyChip, describe } from '../components/ui'
 import EntityHero from '../components/EntityHero'
 import SelfTest from '../components/SelfTest'
-import ValuesBlock from '../result/ValuesBlock'
 import THINKERS from '../data/thinkers.json'
 
 const TH = THINKERS as Record<string, { thinkers: string; texts: string }>
@@ -36,7 +35,6 @@ export default function IdeologyPage() {
         ]}
         compare={`/compare?e=i:${i.slug}`} />
       <SelfTest p={p} entryKey={`i:${i.slug}`} name={i.name} />
-      <section className="panel"><h2>Values</h2><p className="small muted">Held at 80% or more, from the answers. <Link to="/values">What are values?</Link></p><ValuesBlock p={p} limit={12} /></section>
       <section>
         <h2>Closest ideologies</h2>
         <div className="chips">{near.map((c) => <IdeologyChip key={c.ideology.id} ideology={c.ideology} sim={c.sim} />)}</div>

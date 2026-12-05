@@ -6,7 +6,7 @@ export const SPECTRUM_STYLES: SpectrumStyle[] = [
   { name: 'Centre', c: '#4A505A', bg: '#E1E3E6', desc: 'Looks for balance between market and state, reform and stability, and judges each issue on its own.' },
   { name: 'Right', c: '#2D4C86', bg: '#DAE2F2', desc: 'Values free enterprise, tradition, order and the nation, within parliamentary democracy.' },
   { name: 'Far right', c: '#101C3D', bg: '#D7DBE7', desc: 'Puts the nation, ethnicity or faith above equal rights, and distrusts or rejects liberal democracy.' },
-  { name: 'Third Position', c: '#53296F', bg: '#E6D9EF', desc: 'Rejects both liberal capitalism and Marxism and looks for a national "third way" between them.' },
+  { name: 'Third Position', c: '#53296F', bg: '#E6D9EF', desc: 'Joins anti-liberal or socialist economics with the nation or faith, and sets itself apart from both liberal capitalism and internationalist Marxism.' },
   { name: 'Libertarian', c: '#986400', bg: '#F2E5C6', desc: 'Wants the smallest possible state, or none: free markets, private property and personal freedom.' },
   { name: 'Anarchist', c: '#2B2B2B', bg: '#E5E2DC', desc: 'Rejects the state and every unchosen authority, for free and self-managed communities.' },
 ]

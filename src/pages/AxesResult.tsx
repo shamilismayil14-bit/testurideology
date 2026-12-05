@@ -1,11 +1,13 @@
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { decodeScores, encodeScores } from '../lib/scorecode'
 import { useMemo } from 'react'
 import { decodeAnswers, packAnswers, unpackAnswers } from '../lib/codec'
 import { AXES, IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { linked } from '../lib/codec'
 import { Flag } from '../components/ui'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import EditAnswers from '../result/EditAnswers'
+import { encodeAnswers } from '../lib/codec'
 import ResultView from '../result/ResultView'
 
 export const GROUPS: [string, string[]][] = [
@@ -41,6 +43,8 @@ export default function AxesResult() {
   const sorterRank = sorterIdeo ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sorterSim).length : 0
   const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
   const shown = agree ? sorterIdeo : top
+  const nav = useNavigate()
+  const [editing, setEditing] = useState(false)
   useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${share}?m=${mode}` }) }, [code, share, fromTest, shown?.name])
 
 
@@ -63,7 +67,9 @@ export default function AxesResult() {
   const shownSim = shown.id === top?.id ? close[0].sim : sorterSim
   return (
     <div className="wrap">
-      <ResultView p={p} shown={shown} sim={shownSim} share={share} code={code} editTo={`/test/axes/${mode}`} extra={extra} />
+      <ResultView p={p} shown={shown} sim={shownSim} share={share} code={code} editTo={`/test/axes/${mode}`} extra={extra} onEdit={aset ? () => setEditing(true) : undefined} />
+      {editing && aset && <EditAnswers aset={aset} mode={mode} onClose={() => setEditing(false)}
+        onSave={(a) => { setEditing(false); nav(`/result/axes?m=${mode}&a=${encodeURIComponent(encodeAnswers(a))}`, { state: { fromTest: true } }); window.scrollTo({ top: 0 }) }} />}
       {mode !== 'long' && <p className="callout">This was the {mode} test ({answered} of {AXES.length} axes answered). <Link to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link> for a sharper result.</p>}
     </div>
   )

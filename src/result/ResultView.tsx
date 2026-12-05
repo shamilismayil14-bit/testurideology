@@ -3,11 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import type { Ideology, Profile } from '../lib/types'
 import { AXES, AXIS_BY_ID, IDEOLOGIES, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { GROUPS, groupWord } from '../lib/groups'
-import ValuesBlock from './ValuesBlock'
 import Labels from '../components/Labels'
-import Cube from '../components/Cube'
-import IdeoGrid from '../components/IdeoGrid'
-import { cell, coords } from '../lib/cube'
 import { COUNTRIES, FIGURES, PARTIES, closest, refProfile, type Figure } from '../lib/refs'
 import { ENTITIES, ENTITY_BY_KEY } from '../lib/entities'
 import { AXIS_STYLE, AxisIcon, axisWord, describe } from '../components/ui'
@@ -24,7 +20,7 @@ type Ref = { id: string; name: string; a: string }
 const ref2e = (prefix: string, id: string) => ENTITY_BY_KEY[`${prefix}:${id}`]
 
 const SECTIONS: [string, string][] = [
-  ['axes', '28 axes'], ['apart', 'What sets you apart'], ['compass', 'Where you sit'], ['figures', 'Figures'], ['countries', 'Countries'],
+  ['axes', '28 axes'], ['apart', 'What sets you apart'], ['compass', 'Compass'], ['figures', 'Figures'], ['countries', 'Countries'],
   ['map', 'Map'], ['books', 'Books'], ['parties', 'Parties'], ['values', 'Values'], ['ideologies', 'Ideologies'],
   ['analysis', 'Axis by axis'], ['disagree', 'Disagreements'], ['government', 'Ideal government'], ['timeline', 'Timeline'],
   ['live', '10 countries'], ['card', 'Result card'], ['compare', 'Compare'],
@@ -64,7 +60,7 @@ function AxisSlider({ p, id }: { p: Profile; id: string }) {
   if (axis.kind === 'position') {
     return (
       <div className="sl sl-pos">
-        <div className="sl-top"><b>{axis.name}</b>{sc?.position && <span style={{ color: st?.colour }}>{sc.position}</span>}</div>
+        <div className="sl-top"><b><AxisIcon id={id} size={26} /> {axis.name}</b>{sc?.position && <span style={{ color: st?.colour }}>{sc.position}</span>}</div>
         <div className="sl-steps">{axis.positions!.map((x) => <span key={x} className={x === sc?.position ? 'on' : ''} style={{ ['--c' as string]: st?.colour }}>{x}</span>)}</div>
       </div>
     )
@@ -77,14 +73,14 @@ function AxisSlider({ p, id }: { p: Profile; id: string }) {
   const word = axisWord(id, s)
   return (
     <div className="sl">
-      <div className="sl-top"><b>{axis.name}</b><span style={{ color: col }}>{pct}% {axis.poles![side]}{word ? ` · ${word}` : ''}</span></div>
+      <div className="sl-top"><b><AxisIcon id={id} side={side as 0 | 1} size={26} /> {axis.name}</b><span style={{ color: col }}>{pct}% {axis.poles![side]}{word ? ` · ${word}` : ''}</span></div>
       <div className="sl-track">
         <i className="sl-mid" />
         <em className="sl-fill" style={{ left: `${a >= 50 ? 100 - a : 50}%`, width: `${Math.abs(50 - a)}%`, background: col }} />
         <span className="sl-dot" style={{ left: `${100 - a}%`, borderColor: col }} />
       </div>
       <div className="sl-poles">
-        {[0, 1].map((k) => <span key={k} className={side === k && pct >= 55 ? 'won' : ''} style={{ ['--c' as string]: k === 0 ? st?.colour : st?.colour2 }}><AxisIcon id={id} side={k as 0 | 1} size={18} /> {axis.poles![k]}</span>)}
+        {[0, 1].map((k) => <span key={k} className={side === k && pct >= 55 ? 'won' : ''} style={{ ['--c' as string]: k === 0 ? st?.colour : st?.colour2 }}><AxisIcon id={id} side={k as 0 | 1} size={26} /> {axis.poles![k]}</span>)}
       </div>
     </div>
   )
@@ -171,13 +167,21 @@ function Apart({ p }: { p: Profile }) {
 // ------------------------------------------------------------------ compass
 function Compass({ p, top }: { p: Profile; top: Ideology }) {
   const eco = lean(p, GROUPS.find((g) => g.id === 'economy')!)
+  const sec = lean(p, GROUPS.find((g) => g.id === 'security')!)
+  const dem = lean(p, GROUPS.find((g) => g.id === 'democracy')!)
   const mor = lean(p, GROUPS.find((g) => g.id === 'morality')!)
+  const x = eco ? 100 - eco.a : 50 // planning = left
+  const auth = ((sec ? sec.a : 50) + (dem ? 100 - dem.a : 50)) / 2 // 100 = authoritarian
+  const y = 100 - auth
   const sp = spectrumStyle(top.spectrum)
   const ecoWord = groupWord(GROUPS.find((g) => g.id === 'economy')!, eco ? (eco.a / 100) * 4 - 2 : null)?.word ?? 'Mixed economy'
   const morWord = mor ? `${mor.pct >= 75 ? 'Strongly ' : ''}${mor.side === 0 ? 'progressive' : 'traditional'}` : 'In between'
   return (
     <div className="cp">
-      <div className="cp-plot"><Cube you={coords(p)} highlight={top.id} size={340} /><small className="muted">Drag to turn. Each dot is an ideology; the red one is you.</small></div>
+      <div className="cp-plot">
+        <span className="cp-l c-t">Authoritarian</span><span className="cp-l c-b">Libertarian</span><span className="cp-l c-l">Left</span><span className="cp-l c-r">Right</span>
+        <div className="cp-grid"><i className="h" /><i className="v" /><span className="cp-you" style={{ left: `${x}%`, top: `${y}%`, background: sp.c }}>✕</span></div>
+      </div>
       <div className="cp-tiles">
         {[['Politically', `${top.spectrum} · ${top.family}`, sp.c], ['Economically', ecoWord, '#B33A1E'], ['Socially', morWord, '#A23C77']].map(([k, v, c]) => (
           <div key={k} className="cp-tile" style={{ ['--c' as string]: c }}><span className="cp-ic"><Icon name="compass" size={22} /></span><div><small>{k}</small><b>{v}</b></div></div>
@@ -392,13 +396,15 @@ function CompareBoxes({ code }: { code: string }) {
 }
 
 // ------------------------------------------------------------------ page
-export default function ResultView({ p, shown, sim, share, code, editTo, extra, title = 'Your ideological profile', name }:
-  { p: Profile; shown: Ideology; sim: number; share: string; code: string; editTo: string; extra?: ReactNode; title?: string; name?: string }) {
+export default function ResultView({ p, shown, sim, share, code, editTo, extra, title = 'Your ideological profile', name, onEdit }:
+  { p: Profile; shown: Ideology; sim: number; share: string; code: string; editTo: string; extra?: ReactNode; title?: string; name?: string; onEdit?: () => void }) {
+  const editLink = onEdit ? <button className="link" onClick={onEdit}>✎ Edit answers</button> : <Link to={editTo}>✎ Edit answers (retake)</Link>
   const sp = spectrumStyle(shown.spectrum)
   const [aboutOpen, setAboutOpen] = useState(false)
   const close = closestIdeologies(p, 4).filter((c) => c.ideology.id !== shown.id).slice(0, 3)
   const far = closestIdeologies(p, IDEOLOGIES.length).at(-1)
   const fig = closest(p, FIGURES, 1)[0]?.ref as Figure | undefined
+  const values = GROUPS.map((g) => { const l = lean(p, g); const w = l ? groupWord(g, (l.a / 100) * 4 - 2) : null; return { g, l, w } }).filter((v) => v.w)
   const disFig = useMemo(() => closest(p, FIGURES, 6).map((x) => x.ref as Figure).find((f) => {
     const q = refProfile(f)
     return Object.entries(p.answers ?? {}).some(([k, v]) => v != null && q.answers?.[k] != null && Math.abs(v - q.answers[k]!) >= 2)
@@ -416,6 +422,7 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
         <div className="rv-hero">
           <div className="rv-hero-top"><div><Labels i={shown} /><h2>{name || shown.name}</h2></div><MatchRing pct={sim} colour={sp.c} size={112} /></div>
           <blockquote>{describe(shown.id)}</blockquote>
+          <div className="rv-hero-actions">{onEdit && <button className="btn-ghost sm" onClick={onEdit}>✎ Edit answers</button>}</div>
           <button className="rv-about" onClick={() => setAboutOpen(!aboutOpen)}><Icon name="plus" size={14} /> About {shown.name}</button>
           {aboutOpen && <div className="rv-about-body"><p>{shown.family} · {shown.spectrum}. Represented today by {shown.panel || '—'}.</p><Link to={`/library/${shown.slug}`}>Open the full page on {shown.name} →</Link></div>}
         </div>
@@ -423,11 +430,11 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
 
         <Box id="axes" title="Your 28 axes" aside={<p className="muted">Grouped under 12 themes; the theme score is the average of its axes.</p>}>
           <AxesBlock p={p} />
-          <div className="rv-edit"><Link to={editTo}>✎ Edit answers</Link></div>
+          <div className="rv-edit">{editLink}</div>
         </Box>
 
         <Box id="apart" title="What sets you apart"><Apart p={p} /></Box>
-        <Box id="compass" title="Where you sit"><Compass p={p} top={shown} /><h3 className="rv-sub">On the map of ideologies</h3><IdeoGrid you={cell(coords(p))} /></Box>
+        <Box id="compass" title="Political compass"><Compass p={p} top={shown} /></Box>
 
         <Box id="figures" title="Figures closest to you">
           <Closest p={p} prefix="f" list={FIGURES} sub={figSub} tabs={[['All', () => true], ['Historical', (r) => !(r as Figure).modern], ['Living', (r) => !!(r as Figure).modern]]} />
@@ -462,7 +469,16 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
             tabs={[['Active parties', (r) => !PARTIES.find((y) => y.id === r.id)!.historical], ['Historical parties', (r) => PARTIES.find((y) => y.id === r.id)!.historical]]} />
         </Box>
 
-        <Box id="values" title="Your values" aside={<Link to="/values" className="muted">All values →</Link>}><ValuesBlock p={p} /></Box>
+        <Box id="values" title="Your values">
+          <div className="val-grid stagger-kids">
+            {values.map(({ g, l, w }) => (
+              <div key={g.id} className="val" style={{ ['--c' as string]: g.colours[l!.side] }}>
+                <AxisIcon id={g.icons[l!.side][0]} side={g.icons[l!.side][1]} size={44} />
+                <div><small>{GROUP_NAME[g.id]}</small><b>{w!.word}</b></div>
+              </div>
+            ))}
+          </div>
+        </Box>
 
         <Box id="ideologies" title="Other ideologies close to you">
           <div className="oi">

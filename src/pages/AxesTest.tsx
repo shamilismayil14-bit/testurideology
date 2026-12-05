@@ -1,3 +1,4 @@
+import Explain, { Gloss } from '../components/Explain'
 import AnswerSlider from '../components/AnswerSlider'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -5,7 +6,7 @@ import { grand } from '../lib/grand'
 import GrandBar from '../components/GrandBar'
 import { AXES, AXIS_BY_ID, scoreAxis } from '../lib/scoring'
 import { encodeAnswers, linked, store } from '../lib/codec'
-import { ResumePrompt, TakenBanner } from '../components/ui'
+import { AxisIcon, ResumePrompt, TakenBanner } from '../components/ui'
 import { ANSWERS } from '../lib/content'
 import { FOLLOWUPS, nextFollowup } from '../lib/followup'
 import type { AnswerSet, Statement } from '../lib/types'
@@ -175,7 +176,7 @@ export default function AxesTest() {
     <div className="page runner">
       {inGrand && <GrandBar stage="axes" />}
       <div className="runner-top">
-        <span className="stage">{isFu ? 'Follow-up' : item.type === 'party' ? AXIS_BY_ID['2c'].name : ax.name}</span>
+        <span className="stage">{!isFu && <AxisIcon id={item.type === 'party' ? '2c' : ax.id} size={24} />} {isFu ? 'Follow-up' : item.type === 'party' ? AXIS_BY_ID['2c'].name : ax.name}</span>
         <span className="count">{isFu ? `${(st.fu ?? 0) + 1} of up to ${fuMax}` : `${st.idx + 1} / ${items.length}`}</span>
       </div>
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
@@ -188,7 +189,8 @@ export default function AxesTest() {
 
       {item.type === 'statement' && (
         <>
-          <h2 className="question statement">{item.s.text}</h2>
+          <h2 className="question statement"><Gloss text={item.s.text} /></h2>
+          <Explain id={item.s.id} />
           <div className="ans-style"><button className={style === 'buttons' ? 'on' : ''} onClick={() => setStyle('buttons')}>Buttons</button><button className={style === 'slider' ? 'on' : ''} onClick={() => setStyle('slider')}>Slider</button></div>
           {style === 'slider'
             ? <AnswerSlider s={item.s} axis={AXIS_BY_ID[item.s.id.split('.')[0]] ?? ax} value={st.answers.statements[item.s.id]} onAnswer={(v) => answerStatement(item.s.id, v)} />

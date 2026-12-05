@@ -22,7 +22,8 @@ import MapPage from './pages/MapPage'
 import Methodology from './pages/Methodology'
 import About from './pages/About'
 import Books from './pages/Books'
-import Values from './pages/Values'
+import Values, { ValuePage } from './pages/Values'
+import CompassTest, { CompassResult } from './pages/CompassTest'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -76,6 +77,8 @@ export default function App() {
           <Route path="/test/ideology/:mode" element={<IdeologyTest />} />
           <Route path="/test/axes/:mode" element={<AxesTest />} />
           <Route path="/test/foreign" element={<ForeignTest />} />
+          <Route path="/test/compass" element={<CompassTest />} />
+          <Route path="/result/compass" element={<CompassResult />} />
           <Route path="/test/grand" element={<GrandStart />} />
           <Route path="/result/grand" element={<GrandResult />} />
           <Route path="/result/foreign" element={<ForeignResult />} />
@@ -99,6 +102,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/books" element={<Books />} />
           <Route path="/values" element={<Values />} />
+          <Route path="/values/:id" element={<ValuePage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
