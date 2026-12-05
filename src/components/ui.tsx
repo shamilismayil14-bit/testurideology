@@ -60,19 +60,16 @@ export function IdeologyChip({ ideology, sim }: { ideology: Ideology; sim?: numb
 }
 
 /** Two-sided bar: both poles named, both percentages shown (plan section 8). */
+/** One compact row per axis (like 12axes): pole, bar, pole. The winning side is bold and carries the axis's nickname. */
 export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: boolean }) {
   const axis = AXIS_BY_ID[score.axisId]
+  const st = AXIS_STYLE[axis.id]
   if (axis.kind === 'position') {
     return (
-      <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour }}>
-        <div className="axis-head">
-          <span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span>
-          <span className="axis-pos">{score.position ?? 'not enough answers'}</span>
-        </div>
+      <div className="axr axr-pos" style={{ ['--ac' as string]: st?.colour }} title={axis.name}>
+        <div className="axr-l"><AxisIcon id={axis.id} size={20} /><span><b>{axis.name}</b></span></div>
         <div className="positions">
-          {axis.positions!.map((p) => (
-            <span key={p} className={p === score.position ? 'pos on' : 'pos'}>{p}</span>
-          ))}
+          {axis.positions!.map((p) => <span key={p} className={p === score.position ? 'pos on' : 'pos'}>{p}</span>)}
         </div>
       </div>
     )
@@ -80,39 +77,42 @@ export function AxisBar({ score, showFacets }: { score: AxisScore; showFacets?: 
   const [a, b] = axis.poles!
   if (score.score == null) {
     return (
-      <div className="axis muted">
-        <div className="axis-head"><span className="axis-name"><AxisIcon id={axis.id} size={22} /> {axis.name}</span><span>not answered</span></div>
+      <div className="axr muted" title={axis.name}>
+        <div className="axr-l"><AxisIcon id={axis.id} size={20} /><span>{a}</span></div>
+        <div className="axr-bar empty"><span>not answered</span></div>
+        <div className="axr-r"><span>{b}</span><AxisIcon id={axis.id} size={20} side={1} /></div>
       </div>
     )
   }
   const pa = pctFirstPole(score.score)
+  const word = axisWord(axis.id, score.score)
+  const win = pa >= 50 ? 0 : 1
+  const facets = showFacets && score.facets.length > 1
   return (
-    <div className="axis" style={{ ['--ac' as string]: AXIS_STYLE[axis.id]?.colour, ['--ac2' as string]: AXIS_STYLE[axis.id]?.colour2 }}>
-      <div className="axis-head">
-        <span className="axis-name"><AxisIcon id={axis.id} size={22} side={pa >= 50 ? 0 : 1} /> {axis.name}{axisWord(axis.id, score.score) && <em className="axis-word" style={{ background: pa >= 50 ? AXIS_STYLE[axis.id]?.colour : AXIS_STYLE[axis.id]?.colour2 }}>{axisWord(axis.id, score.score)}</em>}</span>
-        <span className={`conf conf-${score.confidence}`}>{score.confidence === 'none' ? '' : `${score.confidence} confidence`}</span>
+    <div className="axr-wrap" style={{ ['--ac' as string]: st?.colour, ['--ac2' as string]: st?.colour2 }}>
+      <div className="axr"
+        title={`${axis.name}${score.confidence !== 'none' ? ` · ${score.confidence} confidence` : ''}`}>
+        <div className={`axr-l ${win === 0 ? 'win' : ''}`}><AxisIcon id={axis.id} size={20} /><span>{a}{win === 0 && word && <em>{word}</em>}</span></div>
+        <div className="axr-bar" role="img" aria-label={`${axis.name}: ${a} ${pa}%, ${b} ${100 - pa}%`}>
+          <i style={{ width: `${pa}%` }}>{pa >= 14 ? `${pa}%` : ''}</i>
+          <i style={{ width: `${100 - pa}%` }}>{100 - pa >= 14 ? `${100 - pa}%` : ''}</i>
+        </div>
+        <div className={`axr-r ${win === 1 ? 'win' : ''}`}><span>{b}{win === 1 && word && <em>{word}</em>}</span><AxisIcon id={axis.id} size={20} side={1} /></div>
       </div>
-      <div className="bar" role="img" aria-label={`${a} ${pa}%, ${b} ${100 - pa}%`}>
-        <div className="bar-a" style={{ width: `${pa}%` }}><span>{pa >= 12 ? `${pa}%` : ''}</span></div>
-        <div className="bar-b" style={{ width: `${100 - pa}%` }}><span>{100 - pa >= 12 ? `${100 - pa}%` : ''}</span></div>
-      </div>
-      <div className="poles"><span>{a}</span><span>{b}</span></div>
-      {showFacets && score.facets.length > 1 && (
-        <div className="facets">
+      {facets && (
+        <details className="axr-facets">
+          <summary>{axis.name}: breakdown</summary>
           {score.facets.map((f) => {
             const p = f.score == null ? null : pctFirstPole(f.score)
             return (
               <div className="facet" key={f.name}>
                 <span className="facet-name">{f.name}</span>
-                {f.n < 2 || p == null ? (
-                  <span className="facet-na">not enough answers</span>
-                ) : (
-                  <div className="fbar"><div style={{ width: `${p}%` }} /><span>{p}% / {100 - p}%</span></div>
-                )}
+                {f.n < 2 || p == null ? <span className="facet-na">not enough answers</span>
+                  : <div className="fbar"><div style={{ width: `${p}%` }} /><span>{p}% / {100 - p}%</span></div>}
               </div>
             )
           })}
-        </div>
+        </details>
       )}
     </div>
   )
