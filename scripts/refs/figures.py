@@ -199,4 +199,5 @@ F = [
     ('shakur', 'Assata Shakur', '1947–2025', 'United States / Cuba', 'Black Liberation Army member, exile in Cuba', 'I051:.6,I060:.4', 2025, {}, 'Assata: An Autobiography (1987)'),
     ('hooks', 'bell hooks', '1952–2021', 'United States', 'Feminist writer and teacher', 'I042', 2021, {}, 'Ain\'t I a Woman? (1981); Feminism Is for Everybody (2000)'),
     ('shiva', 'Vandana Shiva', '1952–', 'India', 'Ecofeminist and anti-globalisation activist', 'I133:.5,I042:.3,I093:.2', 2026, {}, 'Staying Alive (1988); Earth Democracy (2005)'),
+    ('milosevic', 'Slobodan Milošević', '1941–2006', 'Serbia / Yugoslavia', 'Founder of the Socialist Party of Serbia; President of Serbia 1989–97 and of Yugoslavia 1997–2000', 'I140', 2006, {}, 'SPS programme (1990)'),
 ]

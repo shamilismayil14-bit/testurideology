@@ -46,7 +46,7 @@ function ExampleCard({ id, className }: { id: string; className: string }) {
   return (
     <div className={`xcard ${className}`} style={{ background: fam.colour === '#FFFFFF' ? '#8A6D3B' : fam.colour, color: fam.ink === '#1a1a1a' ? '#fff' : fam.ink }}>
       <div className="xc-top"><b>testur<span>ideology</span></b><small>Example result</small></div>
-      <span className="xc-kicker">{i.family}</span>
+      <span className="xc-kicker">{i.family} · {i.spectrum}</span>
       <h3>{i.name}</h3>
       <div className="xc-body">
         <div className="xc-fig">
@@ -120,7 +120,7 @@ export default function Home() {
         <ol>
           <li><b>Answer</b><span>Plain questions, with "What does this mean?" under each one if a word is unclear.</span></li>
           <li><b>Get your result</b><span>Your ideology, your scores on 12 groups and 28 axes, and a one-page summary you can download or share.</span></li>
-          <li><b>Explore</b><span>139 ideologies, 196 countries, 257 parties and 278 figures, all scored on the same statements. Compare up to 12 at once.</span></li>
+          <li><b>Explore</b><span>140 ideologies, 196 countries, 257 parties and 278 figures, all scored on the same statements. Compare up to 12 at once.</span></li>
         </ol>
         <p className="small"><Link to="/methodology">How everything is scored →</Link></p>
       </section>

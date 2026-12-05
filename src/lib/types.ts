@@ -27,6 +27,8 @@ export interface Ideology {
   slug: string
   name: string
   family: string
+  /** Radical left, Left, Centre, Right, Far right, Third Position, Libertarian or Anarchist */
+  spectrum: string
   branch: string
   colourFamily: string
   religiousTint: boolean

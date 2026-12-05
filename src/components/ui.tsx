@@ -65,7 +65,7 @@ export function ResultBlurb({ ideology }: { ideology?: Ideology | null }) {
 
 export function IdeologyChip({ ideology, sim }: { ideology: Ideology; sim?: number }) {
   return (
-    <Link to={`/library/${ideology.slug}`} className="ichip" title={describe(ideology.id)} style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
+    <Link to={`/library/${ideology.slug}`} className="ichip" title={`${ideology.family} · ${ideology.spectrum}. ${describe(ideology.id)}`} style={{ background: ideology.colour, color: inkFor(ideology.colour) }}>
       <Flag id={ideology.id} h={16} />
       <span>{ideology.name}</span>
       {sim !== undefined && <b>{sim}%</b>}

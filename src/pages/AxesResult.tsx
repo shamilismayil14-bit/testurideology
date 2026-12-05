@@ -50,7 +50,7 @@ export default function AxesResult() {
   return (
     <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
 
-      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={share} />
+      <Poster p={p} top={shown ?? null} title={shown ? shown.name : 'My axes'} kicker={shown ? `${shown.family} · ${shown.spectrum} · ${agree ? 'both tests' : 'closest ideology'}` : 'Axes test'} code={share} />
       <ResultBlurb ideology={shown} />
 
       {sorterIdeo && top && (

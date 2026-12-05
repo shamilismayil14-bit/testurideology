@@ -1,9 +1,14 @@
 import type { AnswerSet, Axis, AxisScore, FacetScore, Ideology, Profile } from './types'
 import axesData from '../data/axes.json'
 import ideologiesData from '../data/ideologies.json'
+import spectrumData from '../data/spectrum.json'
 
 export const AXES = axesData as Axis[]
-export const IDEOLOGIES = ideologiesData as Ideology[]
+const SPECTRUM = spectrumData as Record<string, string>
+export const IDEOLOGIES = (ideologiesData as Omit<Ideology, 'spectrum'>[]).map((i) => ({ ...i, spectrum: SPECTRUM[i.id] ?? '' })) as Ideology[]
+export const SPECTRA = ['Radical left', 'Left', 'Centre', 'Right', 'Far right', 'Third Position', 'Libertarian', 'Anarchist']
+/** "Socialism · Radical left" */
+export const familyLabel = (i: Ideology) => (i.spectrum ? `${i.family} · ${i.spectrum}` : i.family)
 export const AXIS_BY_ID: Record<string, Axis> = Object.fromEntries(AXES.map((a) => [a.id, a]))
 export const IDEOLOGY_BY_ID: Record<string, Ideology> = Object.fromEntries(IDEOLOGIES.map((i) => [i.id, i]))
 export const IDEOLOGY_BY_SLUG: Record<string, Ideology> = Object.fromEntries(IDEOLOGIES.map((i) => [i.slug, i]))

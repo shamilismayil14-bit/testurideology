@@ -74,7 +74,7 @@ P = [
     ('DE', 'Social Democratic Party', 'SPD', 'I015', L + ' mig=0 mkt=1 align=2 sov=2', {}, ''),
     ('DE', 'Alliance 90/The Greens', 'GRÜNE', 'I002:.6,I015:.4', L + ' mkt=1 align=2 sov=2 drugs=2', {}, ''),
     ('DE', 'The Left', 'LINKE', 'I042:.7,I051:.3', L + ' mkt=-1 align=-1 sov=1 drugs=2', {}, ''),
-    ('DE', 'Sahra Wagenknecht Alliance', 'BSW', 'I042:.5,I034:.5', 'ssm=1 ab=1 mig=-2 mkt=0 wel=2 align=-1 sov=-1', {}, ''),
+    ('DE', 'Sahra Wagenknecht Alliance', 'BSW', 'I140', 'ssm=1 ab=1 mig=-2 mkt=0 wel=2 align=-1 sov=-1', {}, ''),
     # Italy
     ('IT', 'Brothers of Italy', 'FdI', 'I034:.6,I005:.4', R + ' ssm=0 ab=1 mkt=1 align=2 sov=0', {}, 'Meloni'),
     ('IT', 'Democratic Party', 'PD', 'I015:.6,I002:.4', L + ' mkt=1 sov=2', {}, ''),
@@ -168,10 +168,10 @@ P = [
     ('RU', 'United Russia', 'ER', 'I034:.5,I029:.5', R + ' ssm=-1 trans=0 ab=1 dp=1 mkt=1 align=-2 sov=-2 rel=3', {}, 'Putin\'s party'),
     ('RU', 'Communist Party of the Russian Federation', 'KPRF', 'I051:.6,I034:.4', R + ' ssm=-1 ab=1 mkt=-1 wel=2 align=-2 sov=-2 dp=2', {}, 'Zyuganov'),
     ('RU', 'Liberal Democratic Party of Russia', 'LDPR', 'I034:.6,I111:.4', R + ' ssm=-1 ab=0 dp=2 align=-2 sov=-2', {}, ''),
-    ('RU', 'A Just Russia – For Truth', 'SRZP', 'I015:.4,I034:.6', R + ' ssm=-1 wel=2 align=-2', {}, ''),
+    ('RU', 'A Just Russia – For Truth', 'SRZP', 'I140:.7,I034:.3', R + ' ssm=-1 wel=2 align=-2', {}, ''),
     ('RU', 'New People', 'NL', 'I005:.6,I002:.4', 'ssm=0 ab=2 mkt=2 align=-1', {}, ''),
     ('RS', 'Serbian Progressive Party', 'SNS', 'I034:.5,I005:.5', R + ' ssm=0 ab=2 mkt=1 align=0', {}, 'Vučić'),
-    ('RS', 'Socialist Party of Serbia', 'SPS', 'I015:.5,I034:.5', R + ' ssm=0 ab=2 align=-1', {}, ''),
+    ('RS', 'Socialist Party of Serbia', 'SPS', 'I140:.6,I015:.4', R + ' ssm=0 ab=2 align=-1', {}, ''),
     # Caucasus and Turkey
     ('TR', 'Justice and Development Party', 'AKP', 'I122:.5,I034:.5', R + ' ssm=0 ab=1 mkt=1 wel=1 rel=2 align=0 sov=-1', {}, 'Erdoğan'),
     ('TR', 'Republican People\'s Party', 'CHP', 'I015:.6,I034:.4', 'ssm=1 ab=2 mig=-1 mkt=1 wel=2 rel=1 sov=0', {}, 'Kemalist, social democratic'),

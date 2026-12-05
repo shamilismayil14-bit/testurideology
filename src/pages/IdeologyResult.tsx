@@ -36,7 +36,7 @@ export default function IdeologyResult() {
         <h1>{title}</h1>
         <div className="result-meta"><FamilyChip family={ideology?.family ?? family} />{prof?.regime && <span className="tag">Favours: {prof.regime}</span>}</div>
       </div>
-      {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ideology test`} code={encodeScores(prof)} />}
+      {ideology && prof && <Poster p={prof} top={ideology} title={title} kicker={`${ideology.family} · ${ideology.spectrum} · ideology test`} code={encodeScores(prof)} />}
       {ideology && axesTop && (
         <section className="both-tests">
           <h2>Your two tests</h2>
@@ -50,7 +50,7 @@ export default function IdeologyResult() {
         <section>
           <p>
             {describe(ideology.id) && <>{describe(ideology.id)}<br /><br /></>}
-            <b>{ideology.name}</b> belongs to the {ideology.family.toLowerCase()} family{ideology.branch && ideology.branch !== ideology.family ? ` (branch: ${ideology.branch})` : ''}.
+            <b>{ideology.name}</b> belongs to the {ideology.family.toLowerCase()} family ({ideology.spectrum.toLowerCase()}){ideology.branch && ideology.branch !== ideology.family ? ` (branch: ${ideology.branch})` : ''}.
             {ideology.panel && <> Today it is represented by: {ideology.panel}.</>}
             {ideology.texts && <> Key texts and thinkers: {ideology.texts}.</>}
           </p>

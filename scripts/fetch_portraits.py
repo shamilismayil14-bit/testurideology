@@ -41,7 +41,7 @@ TITLES = {
     'fanon': 'Frantz Fanon', 'mandela': 'Nelson Mandela', 'machel': 'Samora Machel', 'ransomekuti': 'Funmilayo Ransome-Kuti',
     'saadawi': 'Nawal El Saadawi', 'castro': 'Fidel Castro', 'allende': 'Salvador Allende', 'menchu': 'Rigoberta Menchú',
     'ho': 'Ho Chi Minh', 'ambedkar': 'B. R. Ambedkar', 'cjones': 'Claudia Jones', 'shakur': 'Assata Shakur',
-    'hooks': 'Bell hooks', 'shiva': 'Vandana Shiva',
+    'hooks': 'Bell hooks', 'shiva': 'Vandana Shiva', 'milosevic': 'Slobodan Milošević',
 }
 
 

@@ -68,7 +68,7 @@ export function GrandResult() {
 
   return (
     <div className="page result tinted strong" style={tintColour(shown?.colour, shown?.family) as React.CSSProperties}>
-      <Poster p={p} top={shown ?? null} title={title} kicker={`Grand test · ${shown?.family ?? ''}`} code={share} />
+      <Poster p={p} top={shown ?? null} title={title} kicker={`Grand test · ${shown ? `${shown.family} · ${shown.spectrum}` : ''}`} code={share} />
       <ResultBlurb ideology={shown} />
 
       <section className="grand-three">

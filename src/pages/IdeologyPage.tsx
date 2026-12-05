@@ -18,7 +18,7 @@ export default function IdeologyPage() {
   return (
     <div className="page wide result tinted" style={tintFor(i.family) as React.CSSProperties}>
       <EntityHero e={ENTITY_BY_KEY[`i:${i.slug}`]}
-        pills={[i.family, i.branch && i.branch !== i.family ? i.branch : '', p.regime ? `Favours: ${p.regime}` : '']}
+        pills={[i.family, i.spectrum, i.branch && i.branch !== i.family ? i.branch : '', p.regime ? `Favours: ${p.regime}` : '']}
         desc={<>
           {describe(i.id) && <p className="lead-desc">{describe(i.id)}</p>}
           {TH[i.id] && <p><b>Key thinkers:</b> {TH[i.id].thinkers}</p>}
