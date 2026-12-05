@@ -11,6 +11,7 @@ from countries_law import C
 from figures import F
 from parties import P, HIST_COUNTRY
 from modern import M
+from key_answers import K as KEY_ROWS, KEY as KEY_STATEMENTS
 
 
 def enc(ans):
@@ -62,6 +63,16 @@ for fid, name, years, country, role, base, ov, src in M:
         ans = build(base, '', ov, active_until=None)
         ibase = base.split(',')[0].split(':')[0]
     figures.append(dict(id=fid, name=name, years=years, country=country, role=role, base=ibase, src=src, modern=True, **({'party': base[6:]} if base.startswith('party:') else {}), a=enc(ans), _ans=ans))
+
+# each figure's own answers on the 42 statements that separate ideologies most (scripts/refs/key_answers.py)
+assert set(KEY_STATEMENTS) <= set(STATEMENTS)
+for f in figures:
+    row = KEY_ROWS.get(f['id'], '').replace(' ', '')
+    for sid, ch in zip(KEY_STATEMENTS, row):
+        if ch != '.': f['_ans'][sid] = int(ch) - 2
+    f['a'] = enc(f['_ans'])
+no_key = [f['id'] for f in figures if f['id'] not in KEY_ROWS]
+if no_key: print('figures without key answers:', ', '.join(no_key))
 
 out = dict(statements=STATEMENTS,
            countries=[{k: v for k, v in c.items() if not k.startswith('_')} for c in countries],
