@@ -22,3 +22,16 @@ describe('share links and follow-ups', () => {
     expect(nextFollowup(a, [], 6, 6)).toBeNull()
   })
 })
+
+import { decodeAnswers as dA, encodeAnswers as eA, packAnswers as pA, unpackAnswers as uA } from './codec'
+it('exact slider answers survive links and packing', () => {
+  const a = { statements: { '1.1': 0.56, '3.2': -1.92, '4.1': 2, '6.1': -2 }, ladder: {} }
+  const back = dA(eA(a))
+  expect(back.statements['1.1']).toBeCloseTo(0.56, 5)
+  expect(back.statements['3.2']).toBeCloseTo(-1.92, 5)
+  expect(back.statements['4.1']).toBe(2)
+  expect(Object.keys(back.statements).length).toBe(4)
+  const p = uA(pA(a))
+  expect(p.statements['1.1']).toBeCloseTo(0.56, 5)
+  expect(eA({ statements: { '1.1': 1 }, ladder: {} }).startsWith('~')).toBe(false)
+})

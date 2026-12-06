@@ -5,9 +5,18 @@ import { AXES } from './scoring'
 export const ALL_STATEMENTS = AXES.flatMap((a) => a.statements.map((s) => s.id))
 const LADDER_AXES = AXES.map((a) => a.id)
 
-// statement answers: '0'..'4' = -2..2, '_' = not answered / don't know
+// statement answers: '0'..'4' = -2..2, '_' = not answered / don't know.
+// Answers given on the slider can be any percentage (0..100 = -2..2); then the statements part starts with '~'
+// and each answer takes two characters (0..100, or '__' for blank). Old links keep the one-character form.
+const exact = (v: number) => Math.abs(v * 2 - Math.round(v * 2)) > 1e-9 || !Number.isInteger(v)
+export const pctOf = (v: number) => Math.round((v + 2) * 25)
+export const valOf = (pct: number) => pct / 25 - 2
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 export function encodeAnswers(a: AnswerSet): string {
-  const st = ALL_STATEMENTS.map((id) => (a.statements[id] === undefined ? '_' : String(a.statements[id] + 2))).join('').replace(/_+$/, '')
+  const anyExact = ALL_STATEMENTS.some((id) => a.statements[id] !== undefined && exact(a.statements[id]))
+  const st = anyExact
+    ? '~' + ALL_STATEMENTS.map((id) => { const v = a.statements[id]; if (v === undefined) return '..'; const n = pctOf(v); return B64[Math.floor(n / 64)] + B64[n % 64] }).join('').replace(/(\.\.)+$/, '')
+    : ALL_STATEMENTS.map((id) => (a.statements[id] === undefined ? '_' : String(a.statements[id] + 2))).join('').replace(/_+$/, '')
   const ld = LADDER_AXES.map((id) => {
     const v = a.ladder[id]
     if (v === undefined) return '_'
@@ -19,11 +28,21 @@ export function encodeAnswers(a: AnswerSet): string {
 }
 
 export function decodeAnswers(s: string): AnswerSet {
-  const [st = '', ld = ''] = s.split('.')
+  const cut = s.startsWith('~') ? s.lastIndexOf('.') : s.indexOf('.')
+  const st = cut < 0 ? s : s.slice(0, cut), ld = cut < 0 ? '' : s.slice(cut + 1)
   const statements: Record<string, number> = {}
-  ;[...st].forEach((c, i) => {
-    if (c !== '_' && ALL_STATEMENTS[i]) statements[ALL_STATEMENTS[i]] = Number(c) - 2
-  })
+  if (st.startsWith('~')) {
+    const body = st.slice(1)
+    for (let i = 0; i * 2 < body.length; i++) {
+      const pair = body.slice(i * 2, i * 2 + 2)
+      if (pair === '..' || !ALL_STATEMENTS[i]) continue
+      statements[ALL_STATEMENTS[i]] = valOf(B64.indexOf(pair[0]) * 64 + B64.indexOf(pair[1]))
+    }
+  } else {
+    ;[...st].forEach((c, i) => {
+      if (c !== '_' && ALL_STATEMENTS[i]) statements[ALL_STATEMENTS[i]] = Number(c) - 2
+    })
+  }
   const ladder: Record<string, number | string> = {}
   ;[...ld].forEach((c, i) => {
     if (c === '_' || !LADDER_AXES[i]) return
@@ -38,13 +57,16 @@ export function decodeAnswers(s: string): AnswerSet {
 const ALPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const DIG = '01234_'
 export function packAnswers(a: AnswerSet): string {
-  const [st, ld = ''] = encodeAnswers(a).split('.')
+  const enc = encodeAnswers(a)
+  if (enc.startsWith('~')) { const i = enc.lastIndexOf('.'); return `${enc.slice(0, i)}*${enc.slice(i + 1)}` }
+  const [st, ld = ''] = enc.split('.')
   let out = ''
   for (let i = 0; i < st.length; i += 2) out += ALPH[DIG.indexOf(st[i]) * 6 + DIG.indexOf(st[i + 1] ?? '_')]
   return `${out}*${ld}`
 }
 export function unpackAnswers(s: string): AnswerSet {
   const [packed = '', ld = ''] = s.split('*')
+  if (packed.startsWith('~')) return decodeAnswers(`${packed}.${ld}`)
   let st = ''
   for (const c of packed) { const v = ALPH.indexOf(c); st += DIG[Math.floor(v / 6)] + DIG[v % 6] }
   return decodeAnswers(`${st}.${ld}`)

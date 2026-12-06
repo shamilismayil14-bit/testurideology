@@ -302,7 +302,7 @@ function Disagree({ p, fig }: { p: Profile; fig: Figure }) {
           <div key={r.st.id} className="dg-row">
             <small>{r.a.name}</small>
             <p>“{r.st.text}”</p>
-            <div className="dg-ans"><span><i className="me" /> You: {LAB[r.me! + 2]}</span><span><i className="them" /> {fe.name.split(' ').slice(-1)[0]}: {LAB[r.them! + 2]}</span></div>
+            <div className="dg-ans"><span><i className="me" /> You: {LAB[Math.round(r.me!) + 2]}</span><span><i className="them" /> {fe.name.split(' ').slice(-1)[0]}: {LAB[Math.round(r.them!) + 2]}</span></div>
             <div className="dg-track"><i style={{ left: `${((r.them! + 2) / 4) * 100}%` }} className="them" /><i style={{ left: `${((r.me! + 2) / 4) * 100}%` }} className="me" /></div>
           </div>
         ))}
