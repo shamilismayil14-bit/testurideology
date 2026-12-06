@@ -9,7 +9,8 @@ const socCol = (z: number) => (z < 0 ? '#5FDB7E' : '#3B49B8')
 type Rot = { yaw: number; pitch: number }
 
 /** A cube you can turn by dragging: economy left–right, authority down–up, social progressive–conservative. */
-export default function Cube3D({ you, size = 460 }: { you: P3; size?: number }) {
+export type CubePoint = { id: string; p: P3; label: string; title?: string; colour: string; strong?: boolean }
+export default function Cube3D({ you, size = 460, points = [] }: { you: P3; size?: number; points?: CubePoint[] }) {
   const [rot, setRot] = useState<Rot>({ yaw: -0.55, pitch: 0.32 })
   const spin = useRef(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const last = useRef<{ x: number; y: number } | null>(null)
@@ -59,6 +60,12 @@ export default function Cube3D({ you, size = 460 }: { you: P3; size?: number }) 
       {back.flatMap((f, i) => f.tiles.map((t, j) => <polygon key={`${i}${j}`} points={poly(t.pts)} fill={t.col} opacity={f.n[2] !== 0 ? 0.55 : 0.3} />))}
       {edges.map(([a, b], k) => line(a, b, 'c3-edge', 'e' + k))}
       {axes.map(([a, b], k) => line(a, b, 'c3-axis', 'a' + k))}
+      {points.map((pt) => ({ pt, q: proj(pt.p) })).sort((a, b) => a.q.d - b.q.d).map(({ pt, q }) => (
+        <g key={pt.id} className={'c3-pt' + (pt.strong ? ' strong' : '')}>
+          <circle cx={q.X} cy={q.Y} r={pt.strong ? 11 : 6.5} fill={pt.colour}><title>{pt.title ?? pt.label}</title></circle>
+          {pt.strong && <text x={q.X} y={q.Y + 4} className="num">{pt.label}</text>}
+        </g>
+      ))}
       <line x1={Y.X} y1={Y.Y} x2={floor.X} y2={floor.Y} className="c3-drop" />
       <ellipse cx={floor.X} cy={floor.Y} rx={9} ry={4} className="c3-shadow" />
       <circle cx={Y.X} cy={Y.Y} r={20} className="c3-halo" />
