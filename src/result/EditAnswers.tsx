@@ -74,7 +74,7 @@ export default function EditAnswers({ aset, mode, onClose, onSave }: { aset: Ans
                 <>
                   <h3><Gloss text={it.text} /></h3>
                   <Explain id={it.id} />
-                  {a.statements[it.id] !== undefined && !Number.isInteger(a.statements[it.id]) && <p className="small muted">Your slider answer: {answerWord(Math.round((a.statements[it.id] + 2) * 25))} · {Math.round((a.statements[it.id] + 2) * 25)}%. Pick an option to replace it.</p>}
+                  {a.statements[it.id] !== undefined && !Number.isInteger(a.statements[it.id]) && <p className="small muted">Your slider answer: {answerWord(Math.round((a.statements[it.id] + 2) * 25))}. Pick an option to replace it.</p>}
                   <div className="ea-opts">
                     {OPTS.map(([v, label, mark]) => (
                       <button key={v} className={'ea-opt v' + v + (a.statements[it.id] === v ? ' sel' : '')} onClick={() => pick(() => setA((x) => ({ ...x, statements: { ...x.statements, [it.id]: v } })))}>

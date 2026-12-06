@@ -1230,7 +1230,7 @@ footer.foot2 { display: block; background: #121212; color: #C9C9C9; margin-top: 
 .as-ic { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-weight: 800; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
 .as-ic:hover, .as-ic.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .as-info { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .8rem 1rem; color: var(--muted); display: flex; gap: .5rem; align-items: flex-start; animation: rise .3s both; margin: 0 0 1rem; }
-.as-pill b { font-weight: 800; } .as-pill { position: relative; display: block; width: max-content; margin: 0 auto 1rem; background: var(--bg); border: 1px solid var(--line); color: var(--muted); font-weight: 700; padding: .5rem 1.2rem; border-radius: 999px; transition: background .2s, color .2s; }
+.as-pill { position: relative; display: block; width: max-content; margin: 0 auto 1rem; background: var(--bg); border: 1px solid var(--line); color: var(--muted); font-weight: 700; padding: .5rem 1.2rem; border-radius: 999px; transition: background .2s, color .2s; }
 .as-pill.on { background: color-mix(in srgb, var(--red) 12%, var(--surface)); color: var(--red); border-color: transparent; }
 .as-ends { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-bottom: .7rem; }
 .as-track { position: relative; height: 10px; border-radius: 10px; background: var(--line); cursor: pointer; touch-action: none; margin: 0 12px; outline: none; }
@@ -1390,3 +1390,6 @@ footer.foot2 { display: block; background: #121212; color: #C9C9C9; margin-top: 
 .cr-ax.al::after { content: ' ◀'; font-size: .8rem; } .cr-ax.ar::before { content: '▶ '; font-size: .8rem; }
 .cr-lines { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 5%), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 1px, transparent 1px 5%); }
 .cr-2d .cr-box { outline: 1px solid rgba(0,0,0,.35); }
+.as-pill.on.yes { background: #D7EDE2; color: #0F5E3C; }
+.as-fill.yes { background: #0F7A4C; }
+.as-ends span:nth-child(2) { color: var(--muted); opacity: .7; }

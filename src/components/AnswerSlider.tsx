@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { Axis, Statement } from '../lib/types'
 import { AxisIcon } from './ui'
 
-/** The word for an answer given as a percentage of agreement (0 = strongly disagree, 100 = strongly agree). */
-export function answerWord(pct: number) {
-  return pct < 20 ? 'Strongly disagree' : pct < 40 ? 'Disagree' : pct <= 60 ? 'Neutral' : pct <= 80 ? 'Agree' : 'Strongly agree'
+/** How an answer reads, from its slider position (0 = far left, 100 = far right):
+ *  100% disagree on the left, neutral in the middle, 100% agree on the right. */
+export function answerWord(pos: number) {
+  const n = Math.round(Math.abs(pos - 50) * 2)
+  if (n === 0) return 'Neutral'
+  return `${n}% ${pos > 50 ? 'agree' : 'disagree'}`
 }
 const toPct = (v: number) => Math.round((v + 2) * 25)
 
@@ -38,16 +41,16 @@ export default function AnswerSlider({ s, axis, value, onAnswer }: { s: Statemen
       {info && (
         <p className="as-info"><AxisIcon id={axis.id} size={18} /> This statement is on the <b>{axis.name}</b> axis{axis.poles ? <> ({axis.poles[0]} ↔ {axis.poles[1]})</> : null}.{pole ? <> Agreeing moves you toward <b>{pole.toLowerCase()}</b>; disagreeing moves you the other way. The further you slide, the more it counts.</> : null}</p>
       )}
-      <span className={'as-pill' + (touched ? ' on' : '')}>{touched ? <>{answerWord(pct)} <b>· {pct}%</b></> : 'Slide to answer'}</span>
-      <div className="as-ends"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      <span className={'as-pill' + (touched ? ' on' : '') + (touched && pct > 50 ? ' yes' : '')}>{touched ? answerWord(pct) : 'Slide to answer'}</span>
+      <div className="as-ends"><span>100% disagree</span><span>Neutral</span><span>100% agree</span></div>
       <div className="as-track" ref={track} onPointerDown={down} onPointerMove={move} onKeyDown={key} role="slider" tabIndex={0}
-        aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${answerWord(pct)}, ${pct}%`}>
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={answerWord(pct)}>
         {[0, 25, 50, 75, 100].map((x) => <i key={x} className="as-stop" style={{ left: `${x}%` }} />)}
-        <em className="as-fill" style={{ left: `${Math.min(50, pct)}%`, width: `${Math.abs(pct - 50)}%`, opacity: touched ? 1 : 0 }} />
+        <em className={'as-fill' + (pct > 50 ? ' yes' : '')} style={{ left: `${Math.min(50, pct)}%`, width: `${Math.abs(pct - 50)}%`, opacity: touched ? 1 : 0 }} />
         <span className="as-dot" style={{ left: `${pct}%` }} />
       </div>
       <button className="btn-dark as-next" disabled={!touched} onClick={confirm}>Next →</button>
-      <p className="hint">Drag, or use the arrow keys (Shift for 10%). Enter to confirm.</p>
+      <p className="hint">Drag, or use the arrow keys (Shift for bigger steps). Enter to confirm.</p>
     </div>
   )
 }
