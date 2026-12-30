@@ -1,15 +1,17 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import SelfTest from '../components/SelfTest'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
 import { AXES, IDEOLOGY_BY_ID, SPECTRA, closestIdeologies } from '../lib/scoring'
 import Band, { BandSearch, SideFilter } from '../components/Band'
 import { spectrumStyle } from '../lib/spectrum'
+import { familyStyle } from '../lib/family'
+import { StandsEntity } from '../components/Sides'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { AxisBar, IdeologyChip } from '../components/ui'
 import EntityHero from '../components/EntityHero'
 import EntityImage from '../components/EntityImage'
-import { tintFor } from '../lib/content'
+import { FAMILIES, FAMILY_ORDER, tintFor } from '../lib/content'
 
 export function LibraryTabs() {
   return (
@@ -25,21 +27,23 @@ export function LibraryTabs() {
 
 const PATH: Record<Kind, string> = { ideology: '/library', figure: '/figures', country: '/countries', party: '/parties' }
 
-const PAGE = 24
+const PAGE = 12
 
 export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const [q, setQ] = useState('')
   const [hist, setHist] = useState<'all' | 'modern' | 'historical'>('all')
   const [sp, setSp] = useState('')
-  const [n, setN] = useState(PAGE)
+  const [fam, setFam] = useState('')
+  const [more, setMore] = useState<Record<string, boolean>>({})
   const all = byKind(kind)
   const isHist = (e: Entity) => (kind === 'party' ? e.sub.includes('historical') : kind === 'figure' ? !e.sub.endsWith(' · modern') : false)
   const spOf = (e: Entity) => IDEOLOGY_BY_ID[e.ideologyId ?? '']?.spectrum ?? ''
   const found = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.trim().toLowerCase()))
   const base = found.filter((e) => hist === 'all' || (hist === 'historical') === isHist(e))
-  const list = useMemo(() => base.filter((e) => !sp || spOf(e) === sp).sort((a, b) => a.name.localeCompare(b.name)), [base, sp])
+  const order = (e: Entity) => SPECTRA.indexOf(spOf(e))
+  const list = base.filter((e) => (!fam || e.family === fam) && (!sp || spOf(e) === sp)).sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name))
   const title = { figure: 'Political figures', country: 'Countries', party: 'Parties' }[kind]
-  const reset = () => setN(PAGE)
+  const reset = () => setMore({})
   const intro = kind === 'figure'
     ? `${FIGURES.length} leaders, thinkers and activists: ${FIGURES.filter((f) => !f.modern).length} historical and ${FIGURES.filter((f) => f.modern).length} living, all scored on the same 221 statements.`
     : kind === 'country' ? `${COUNTRIES.length} countries, scored on their constitutions and laws, or on practice where the two are far apart.`
@@ -50,21 +54,33 @@ export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
       <Band tabs title={title} side={<BandSearch value={q} onChange={(v) => { setQ(v); reset() }} placeholder={kind === 'figure' ? 'Search a name or role' : kind === 'party' ? 'Search a party or country' : 'Search a country'} />}>{intro}</Band>
       <div className="wrap cat">
         <aside className="cat-side">
+          <SideFilter label="Family" all="Every family" value={fam} onPick={(v) => { setFam(v); reset() }} items={FAMILY_ORDER.map((x) => ({ id: x, colour: familyStyle(x).c, n: base.filter((e) => e.family === x && (!sp || spOf(e) === sp)).length }))} />
           {kind !== 'country' && <SideFilter label="Time" all="All" value={hist === 'all' ? '' : hist} onPick={(v) => { setHist((v || 'all') as typeof hist); reset() }} items={eras.map((x) => ({ ...x, n: found.filter((e) => (x.id === 'historical') === isHist(e)).length }))} />}
-          <SideFilter label="Spectrum" all="Whole spectrum" value={sp} onPick={(v) => { setSp(v); reset() }} items={SPECTRA.map((x) => ({ id: x, colour: spectrumStyle(x).c, n: base.filter((e) => spOf(e) === x).length }))} />
+          <SideFilter fold label="Spectrum" all="Whole spectrum" value={sp} onPick={(v) => { setSp(v); reset() }} items={SPECTRA.map((x) => ({ id: x, colour: spectrumStyle(x).c, n: base.filter((e) => spOf(e) === x && (!fam || e.family === fam)).length }))} />
         </aside>
         <div className="cat-main">
-          <div className="cat-bar"><span className="muted">Showing {Math.min(n, list.length)} of {list.length}</span></div>
+          <div className="cat-bar"><span className="muted">{list.length} {KIND_LABEL[kind].toLowerCase()}, by family</span></div>
           {!list.length && <p className="cat-empty">Nothing matches. Clear the search or a filter to see more.</p>}
-          <div className="ecard-grid">
-            {list.slice(0, n).map((e) => (
-              <Link key={e.key} to={e.url} className="ecard" style={{ ['--sp' as string]: spectrumStyle(spOf(e)).c }}>
-                <span className="ecard-img"><EntityImage e={e} size={kind === 'country' ? 64 : 60} /></span>
-                <span><b>{e.name}</b><em>{kind === 'party' ? e.sub.replace(' · historical', '') : e.sub.replace(' · modern', '')}</em><small><i />{spOf(e)}{kind !== 'country' && isHist(e) ? ' · historical' : ''}</small></span>
-              </Link>
-            ))}
-          </div>
-          {n < list.length && <button className="btn-ghost more" onClick={() => setN(n + PAGE * 2)}>Show more</button>}
+          {FAMILY_ORDER.map((g) => {
+            const xs = list.filter((e) => e.family === g)
+            if (!xs.length) return null
+            const show = more[g] || fam ? xs : xs.slice(0, PAGE)
+            return (
+              <section key={g} className="cat-sec" style={{ ['--gc' as string]: familyStyle(g).c }}>
+                <h2>{g} <small>{xs.length}</small></h2>
+                <p>{FAMILIES[g].core}.</p>
+                <div className="ecard-grid">
+                  {show.map((e) => (
+                    <Link key={e.key} to={e.url} className="ecard" style={{ ['--sp' as string]: familyStyle(g).c }}>
+                      <span className="ecard-img"><EntityImage e={e} size={kind === 'country' ? 64 : 60} /></span>
+                      <span><b>{e.name}</b><em>{kind === 'party' ? e.sub.replace(' · historical', '') : e.sub.replace(' · modern', '')}</em><small><i />{IDEOLOGY_BY_ID[e.ideologyId ?? '']?.name}{kind !== 'country' && isHist(e) ? ' · historical' : ''}</small></span>
+                    </Link>
+                  ))}
+                </div>
+                {show.length < xs.length && <button className="btn-ghost more" onClick={() => setMore({ ...more, [g]: true })}>Show all {xs.length}</button>}
+              </section>
+            )
+          })}
         </div>
       </div>
     </>
@@ -88,9 +104,9 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
     <div className="page wide result tinted" style={tintFor(e.family) as React.CSSProperties}>
       <LibraryTabs />
       <EntityHero e={e}
-        pills={kind === 'figure' ? [fig?.role.split(',')[0] ?? 'Figure', fig?.country ?? '', fig?.years ?? '']
-          : kind === 'country' ? [p.regime || 'Country', 'Present-day country']
-          : [party?.historical ? 'Historical party' : 'Party', party?.country ?? '', party?.short ?? '']}
+        pills={kind === 'figure' ? [e.family, fig?.role.split(',')[0] ?? 'Figure', fig?.country ?? '', fig?.years ?? '']
+          : kind === 'country' ? [e.family, p.regime || 'Country', 'Present-day country']
+          : [e.family, party?.historical ? 'Historical party' : 'Party', party?.country ?? '', party?.short ?? '']}
         desc={<>
           {kind === 'figure' && <p>{fig?.role}.</p>}
           {kind === 'country' && cty?.note && <p>Government: {cty.note}.</p>}
@@ -134,6 +150,7 @@ export function EntityPage({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
         <h2>Axes</h2>
         {AXES.map((a) => <AxisBar key={a.id} score={p.axes[a.id]} />)}
       </section>
+      <StandsEntity known={p.known} answers={p.answers} name={e.name} />
     </div>
   )
 }

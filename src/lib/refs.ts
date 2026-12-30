@@ -1,6 +1,7 @@
 import refsData from '../data/refs.json'
 import type { Profile } from './types'
 import { profileOf, similarity } from './scoring'
+import { knownOf } from './stances'
 
 interface RefBase { id: string; name: string; a: string }
 export interface Country extends RefBase { iso: string; base: string; note: string }
@@ -24,7 +25,7 @@ export function decodeRef(a: string): Record<string, number> {
 
 const cache = new Map<string, Profile>()
 export function refProfile(r: RefBase): Profile {
-  if (!cache.has(r.id)) cache.set(r.id, profileOf({ statements: decodeRef(r.a), ladder: {} }))
+  if (!cache.has(r.id)) cache.set(r.id, { ...profileOf({ statements: decodeRef(r.a), ladder: {} }), known: knownOf(`${'years' in r ? 'f' : 'historical' in r ? 'p' : 'c'}:${r.id}`, 1) })
   return cache.get(r.id)!
 }
 

@@ -4,7 +4,7 @@ import { CATEGORIES, C_ANSWERS, QUESTIONS, compassScore, quadrant, socialWord } 
 import Cube3D from '../components/Cube3D'
 import { closestGroups, placedGroups } from '../lib/compassPlace'
 import { IDEOLOGY_BY_ID } from '../lib/scoring'
-import { spectrumStyle } from '../lib/spectrum'
+import { familyStyle } from '../lib/family'
 import { store } from '../lib/codec'
 import { Reveal } from '../components/Motion'
 
@@ -67,9 +67,9 @@ export function CompassResult() {
   const [hover, setHover] = useState<string | null>(null)
   const groups = useMemo(() => placedGroups().map((g) => {
     const count: Record<string, number> = {}
-    for (const m of g.members) { const sp = IDEOLOGY_BY_ID[m].spectrum; count[sp] = (count[sp] ?? 0) + 1 }
+    for (const m of g.members) { const sp = IDEOLOGY_BY_ID[m].family; count[sp] = (count[sp] ?? 0) + 1 }
     const sp = Object.entries(count).sort((p, q) => q[1] - p[1])[0][0]
-    return { ...g, colour: spectrumStyle(sp).c }
+    return { ...g, colour: familyStyle(sp).c }
   }), [])
   const near = closestGroups({ econ, auth, social }, 3)
   const nearIds = new Set(near.map((x) => x.g.id))

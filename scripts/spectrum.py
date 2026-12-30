@@ -1,6 +1,6 @@
 """Where each ideology sits, as a second label next to its family. Writes src/data/spectrum.json."""
 import json, pathlib
-RL, L, C, R, FR, TP, LIB, AN = 'Radical left', 'Left', 'Centre', 'Right', 'Far right', 'Third Position', 'Libertarian', 'Anarchist'
+RL, L, CL, C, CR, R, FR, TP, LIB, AN = 'Radical left', 'Left', 'Centre-left', 'Centre', 'Centre-right', 'Right', 'Far right', 'Third Position', 'Libertarian', 'Anarchist'
 S = {}
 def put(label, ids): S.update({f'I{i:03d}': label for i in ids})
 # liberalism
@@ -17,6 +17,8 @@ put(FR, [105, 110, 111, 112]); put(TP, [97, 98, 99, 100, 101, 102, 103, 104, 106
 # religious politics
 put(C, [113, 118, 121, 133]); put(R, [114, 115, 116, 120, 122, 123, 124, 126, 128, 129, 130, 132, 135])
 put(FR, [127, 131]); put(L, [117, 119, 134, 136, 137, 138, 139]); put(TP, [125])
+# between left and centre, and between centre and right (30 Dec 2026)
+put(CL, [2, 15, 16]); put(CR, [4, 5, 28, 30, 113, 122])
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ids = [i['id'] for i in json.loads((ROOT / 'src/data/ideologies.json').read_text())]
 assert not [i for i in ids if i not in S], [i for i in ids if i not in S]

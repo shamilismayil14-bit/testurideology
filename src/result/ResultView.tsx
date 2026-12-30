@@ -10,7 +10,10 @@ import { AXIS_STYLE, AxisIcon, axisWord, describe } from '../components/ui'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
 import { MatchRing, Reveal } from '../components/Motion'
-import { spectrumStyle } from '../lib/spectrum'
+import { familyStyle } from '../lib/family'
+import { inRegions, regionName } from '../lib/regions'
+import { StandsResult } from '../components/Sides'
+import type { AnswerSet } from '../lib/types'
 import { allBooks } from '../lib/books'
 import Poster from '../components/Poster'
 import { DIMENSIONS, GROUP_NAME, THEME_AXES, ideologyGroups, lean, median, startYear, subSim } from './util'
@@ -20,7 +23,7 @@ type Ref = { id: string; name: string; a: string }
 const ref2e = (prefix: string, id: string) => ENTITY_BY_KEY[`${prefix}:${id}`]
 
 const SECTIONS: [string, string][] = [
-  ['axes', '28 axes'], ['apart', 'What sets you apart'], ['compass', 'Compass'], ['figures', 'Figures'], ['countries', 'Countries'],
+  ['axes', '28 axes'], ['stands', 'Conflicts and issues'], ['apart', 'What sets you apart'], ['compass', 'Compass'], ['figures', 'Figures'], ['countries', 'Countries'],
   ['map', 'Map'], ['books', 'Books'], ['parties', 'Parties'], ['values', 'Values'], ['ideologies', 'Ideologies'],
   ['analysis', 'Axis by axis'], ['disagree', 'Disagreements'], ['government', 'Ideal government'], ['timeline', 'Timeline'],
   ['live', '10 countries'], ['card', 'Result card'], ['compare', 'Compare'],
@@ -173,7 +176,7 @@ function Compass({ p, top }: { p: Profile; top: Ideology }) {
   const x = eco ? 100 - eco.a : 50 // planning = left
   const auth = ((sec ? sec.a : 50) + (dem ? 100 - dem.a : 50)) / 2 // 100 = authoritarian
   const y = 100 - auth
-  const sp = spectrumStyle(top.spectrum)
+  const sp = familyStyle(top.family)
   const ecoWord = groupWord(GROUPS.find((g) => g.id === 'economy')!, eco ? (eco.a / 100) * 4 - 2 : null)?.word ?? 'Mixed economy'
   const morWord = mor ? `${mor.pct >= 75 ? 'Strongly ' : ''}${mor.side === 0 ? 'progressive' : 'traditional'}` : 'In between'
   return (
@@ -183,7 +186,7 @@ function Compass({ p, top }: { p: Profile; top: Ideology }) {
         <div className="cp-grid"><i className="h" /><i className="v" /><span className="cp-you" style={{ left: `${x}%`, top: `${y}%`, background: sp.c }}>✕</span></div>
       </div>
       <div className="cp-tiles">
-        {[['Politically', `${top.spectrum} · ${top.family}`, sp.c], ['Economically', ecoWord, '#B33A1E'], ['Socially', morWord, '#A23C77']].map(([k, v, c]) => (
+        {[['Politically', `${top.family} · ${top.spectrum}`, sp.c], ['Economically', ecoWord, '#B33A1E'], ['Socially', morWord, '#A23C77']].map(([k, v, c]) => (
           <div key={k} className="cp-tile" style={{ ['--c' as string]: c }}><span className="cp-ic"><Icon name="compass" size={22} /></span><div><small>{k}</small><b>{v}</b></div></div>
         ))}
       </div>
@@ -194,7 +197,10 @@ function Compass({ p, top }: { p: Profile; top: Ideology }) {
 // ------------------------------------------------------------------ closest figure / country / party block
 function Closest({ p, prefix, list, tabs, sub }: { p: Profile; prefix: 'f' | 'c' | 'p'; list: Ref[]; tabs?: [string, (r: Ref) => boolean][]; sub: (r: Ref) => string }) {
   const [t, setT] = useState(0)
-  const pool = tabs ? list.filter(tabs[t][1]) : list
+  // people who picked regions see those first; the percentages stay the same, only the list is narrower
+  const mine: [string, (r: Ref) => boolean] | null = p.regions?.length && list.some((r) => inRegions(`${prefix}:${r.id}`, p.regions)) ? [p.regions.length === 1 ? regionName(p.regions[0]) : 'Your regions', (r) => inRegions(`${prefix}:${r.id}`, p.regions)] : null
+  if (mine) tabs = [mine, ...(tabs ?? [['Whole world', () => true]])]
+  const pool = tabs ? list.filter((tabs[t] ?? tabs[0])[1]) : list
   const ranked = useMemo(() => closest(p, pool, pool.length), [p, pool])
   const top = ranked[0]
   if (!top) return null
@@ -396,10 +402,10 @@ function CompareBoxes({ code }: { code: string }) {
 }
 
 // ------------------------------------------------------------------ page
-export default function ResultView({ p, shown, sim, share, code, editTo, extra, title = 'Your ideological profile', name, onEdit }:
-  { p: Profile; shown: Ideology; sim: number; share: string; code: string; editTo: string; extra?: ReactNode; title?: string; name?: string; onEdit?: () => void }) {
+export default function ResultView({ p, shown, sim, share, code, editTo, extra, title = 'Your ideological profile', name, onEdit, aset, onAnswers }:
+  { p: Profile; shown: Ideology; sim: number; share: string; code: string; editTo: string; extra?: ReactNode; title?: string; name?: string; onEdit?: () => void; aset?: AnswerSet; onAnswers?: (a: AnswerSet) => void }) {
   const editLink = onEdit ? <button className="link" onClick={onEdit}>✎ Edit answers</button> : <Link to={editTo}>✎ Edit answers (retake)</Link>
-  const sp = spectrumStyle(shown.spectrum)
+  const sp = familyStyle(shown.family)
   const [aboutOpen, setAboutOpen] = useState(false)
   const close = closestIdeologies(p, 4).filter((c) => c.ideology.id !== shown.id).slice(0, 3)
   const far = closestIdeologies(p, IDEOLOGIES.length).at(-1)
@@ -432,6 +438,8 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
           <AxesBlock p={p} />
           <div className="rv-edit">{editLink}</div>
         </Box>
+
+        {aset && <Box id="stands" title="Conflicts and issues"><StandsResult a={aset} onSave={onAnswers} /></Box>}
 
         <Box id="apart" title="What sets you apart"><Apart p={p} /></Box>
         <Box id="compass" title="Political compass"><Compass p={p} top={shown} /></Box>
@@ -482,13 +490,13 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
 
         <Box id="ideologies" title="Other ideologies close to you">
           <div className="oi">
-            {close.map((c) => { const s = spectrumStyle(c.ideology.spectrum); return (
+            {close.map((c) => { const s = familyStyle(c.ideology.family); return (
               <Link key={c.ideology.id} to={`/library/${c.ideology.slug}`} className="oi-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
                 <Labels i={c.ideology} /><h3>{c.ideology.name}</h3><em>{c.sim}% match</em>
                 <span className="cl-more"><Icon name="plus" size={14} /> Learn more about {c.ideology.name}</span>
               </Link>) })}
           </div>
-          {far && <div className="oi-far"><small className="kick">The ideology furthest from you</small><Link to={`/library/${far.ideology.slug}`}><b>{far.ideology.name}</b></Link><span style={{ ['--sp' as string]: spectrumStyle(far.ideology.spectrum).c }}><Labels i={far.ideology} soft /></span><em className="muted">{far.sim}%</em></div>}
+          {far && <div className="oi-far"><small className="kick">The ideology furthest from you</small><Link to={`/library/${far.ideology.slug}`}><b>{far.ideology.name}</b></Link><span style={{ ['--sp' as string]: familyStyle(far.ideology.family).c }}><Labels i={far.ideology} soft /></span><em className="muted">{far.sim}%</em></div>}
         </Box>
 
         <Box id="analysis" title="Full analysis, axis by axis" aside={<div className="ap-legend">{fig && <span><EntityImage e={ref2e('f', fig.id)} size={18} /> {fig.name}</span>}{cty && <span><EntityImage e={ref2e('c', cty.id)} size={18} /> {cty.name}</span>}</div>}>
@@ -501,7 +509,7 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
 
         <Reveal as="section" id="card" className="rv-box rv-card">
           <h2>Your result card</h2>
-          <Poster p={p} top={shown} title={shown.name} kicker={`${shown.spectrum} · ${shown.family}`} code={share} />
+          <Poster p={p} top={shown} title={shown.name} kicker={`${shown.family} · ${shown.spectrum}`} code={share} />
         </Reveal>
 
         <section id="compare"><CompareBoxes code={code} /></section>

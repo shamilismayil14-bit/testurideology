@@ -10,6 +10,8 @@ import { AxisIcon, ResumePrompt, TakenBanner } from '../components/ui'
 import { ANSWERS } from '../lib/content'
 import { FOLLOWUPS, nextFollowup } from '../lib/followup'
 import type { AnswerSet, Statement } from '../lib/types'
+import { TOPICS, sideOf } from '../lib/stances'
+import { FaithStep, RegionStep, SideStep, clearSide } from '../components/Sides'
 
 type Mode = 'short' | 'medium' | 'long'
 type Item =
@@ -59,8 +61,13 @@ function itemsAll(mode: Mode, a: AnswerSet): Item[] {
   return out
 }
 
-interface Saved { answers: AnswerSet; idx: number; skipped: string[]; carried?: string[]; fu?: number }
-interface Carry { mode: Mode; statements: Record<string, number> }
+/** `pre` = steps before the statements done; `post` = step after them, once they are finished */
+interface Saved { answers: AnswerSet; idx: number; skipped: string[]; carried?: string[]; fu?: number; pre?: number; post?: number }
+interface Carry { mode: Mode; statements: Record<string, number>; pos?: AnswerSet['pos']; faith?: string; regions?: string[] }
+type Step = 'faith' | 'issue' | 'now' | 'past' | 'region'
+const PRE: Step[] = ['faith', 'issue']
+/** statements answered with a slider in the issues step, so not asked again */
+const ISSUE_IDS = TOPICS.filter((t) => t.statement).map((t) => t.statement!)
 const EMPTY: Saved = { answers: { statements: {}, ladder: {} }, idx: 0, skipped: [] }
 
 export default function AxesTest() {
@@ -76,7 +83,7 @@ export default function AxesTest() {
     const asked = new Set(itemsAll(mode, { statements: {}, ladder: {} }).flatMap((it) => (it.type === 'statement' ? [it.s.id] : [])))
     const ids = Object.keys(c.statements).filter((id) => asked.has(id) || BASIS_IDS.includes(id))
     const n = ids.filter((id) => asked.has(id)).length
-    return n ? { mode: c.mode, n, statements: Object.fromEntries(ids.map((id) => [id, c.statements[id]])) } : null
+    return n ? { ...c, n, statements: Object.fromEntries(ids.map((id) => [id, c.statements[id]])) } : null
   }, [mode])
   const inGrand = mode === 'long' && grand.on('axes')
   const taken = useMemo(() => { const a = linked.axes(); return a && a.mode === mode && !inGrand ? a : null }, [mode, inGrand])
@@ -86,9 +93,16 @@ export default function AxesTest() {
   const nav = useNavigate()
   useEffect(() => { store.set(key, st) }, [key, st])
 
+  // after the statements come the conflicts and the regions; the grand test asks about today's conflicts in its foreign policy part
+  const POST: Step[] = inGrand ? ['past', 'region'] : ['now', 'past', 'region']
   const finish = (answers: AnswerSet) => {
+    if (answers.pos && TOPICS.some((t) => t.set !== 'issue' && answers.pos![t.id] !== undefined)) return done(answers)
+    setSt({ ...st, answers, post: 0 })
+    window.scrollTo({ top: 0 })
+  }
+  const done = (answers: AnswerSet) => {
     store.del(key)
-    store.set(CARRY, { mode, statements: answers.statements } satisfies Carry)
+    store.set(CARRY, { mode, statements: answers.statements, pos: answers.pos, faith: answers.faith, regions: answers.regions } satisfies Carry)
     if (inGrand) return nav(grand.done({ a: encodeAnswers(answers) }))
     nav(`/result/axes?m=${mode}&a=${encodeAnswers(answers)}`, { state: { fromTest: true } })
   }
@@ -121,9 +135,25 @@ export default function AxesTest() {
   const answerParty = (vals: Record<string, number>) => advance({ ...st.answers, statements: { ...st.answers.statements, ...vals } })
   const back = () => setSt((x) => ({ ...x, idx: Math.max(0, x.idx - 1), fu: x.idx > items.length ? Math.max(0, (x.fu ?? 0) - 1) : x.fu }))
 
+  const pre = st.pre ?? (st.idx > 0 ? PRE.length : 0)
+  const step: Step | null = pre < PRE.length ? PRE[pre] : st.post !== undefined ? POST[Math.min(st.post, POST.length - 1)] : null
+  const setAnswers = (answers: AnswerSet) => setSt((x) => ({ ...x, answers }))
+  const nextStep = (answers = st.answers) => {
+    window.scrollTo({ top: 0 })
+    if (st.post !== undefined) return st.post + 1 >= POST.length ? done(answers) : setSt({ ...st, answers, post: st.post + 1 })
+    // issues answered with a slider count as answered statements
+    const carried = [...(st.carried ?? []).filter((id) => !ISSUE_IDS.includes(id)), ...ISSUE_IDS.filter((id) => answers.statements[id] !== undefined)]
+    setSt({ ...st, answers, pre: pre + 1, carried })
+  }
+  const prevStep = () => {
+    window.scrollTo({ top: 0 })
+    if (st.post !== undefined) return setSt({ ...st, post: st.post > 0 ? st.post - 1 : undefined })
+    setSt({ ...st, pre: Math.max(0, pre - 1) })
+  }
+
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (asking || !item) return
+      if (asking || !item || step) return
       if (e.key === 'Backspace') return back()
       const n = Number(e.key)
       if (Number.isNaN(n)) return
@@ -165,9 +195,25 @@ export default function AxesTest() {
     <ResumePrompt title="Skip what you've already answered?"
       detail={`You finished the ${NAMES[carry.mode]} test, and ${carry.n} of its answers are also in this one. Keep them and only answer the new statements, or answer everything again.`}
       resumeLabel={`Keep my ${carry.n} answers`} freshLabel="Answer everything"
-      onResume={() => { setSt({ ...EMPTY, answers: { statements: { ...carry.statements }, ladder: {} }, carried: Object.keys(carry.statements) }); setAsking(null) }}
+      onResume={() => { setSt({ ...EMPTY, pre: PRE.length, answers: { statements: { ...carry.statements }, ladder: {}, pos: carry.pos, faith: carry.faith, regions: carry.regions }, carried: Object.keys(carry.statements) }); setAsking(null) }}
       onFresh={() => { setSt(EMPTY); setAsking(null) }} />
   )
+  if (step) {
+    const at = st.post === undefined ? pre + 1 : st.post + 1, of = st.post === undefined ? PRE.length : POST.length
+    const shell = { a: st.answers, onChange: setAnswers, onNext: () => nextStep(), onBack: at > 1 || st.post !== undefined ? prevStep : undefined, kicker: `${st.post === undefined ? 'Before the statements' : 'After the statements'} · ${at} of ${of}`, last: st.post !== undefined && at === of }
+    return (
+      <div className="page runner side-step" key={step}>
+        {inGrand && <GrandBar stage="axes" />}
+        {step === 'faith' ? <FaithStep {...shell} /> : step === 'region' ? <RegionStep {...shell} /> : (
+          <SideStep {...shell} set={step} onSkip={() => {
+            let a = st.answers
+            for (const t of TOPICS.filter((x) => x.set === step && sideOf(a, x) !== undefined)) a = clearSide(a, t)
+            nextStep(a)
+          }} />
+        )}
+      </div>
+    )
+  }
   if (!item) return null
   const ax = 'axisId' in item ? AXIS_BY_ID[item.axisId] : AXIS_BY_ID['2b']
   const isFu = st.idx >= items.length
@@ -239,9 +285,9 @@ export default function AxesTest() {
         </>
       )}
       <div className="runner-foot">
-        <button className="link" disabled={st.idx === 0} onClick={back}>← Back</button>
+        <button className="link" onClick={() => (st.idx === 0 ? setSt({ ...st, pre: PRE.length - 1 }) : back())}>← Back</button>
         {st.idx > 0 && <button className="link" onClick={() => setSt(EMPTY)}>Start over</button>}
-        {st.idx > 5 && <button className="link" onClick={() => finish(st.answers)}>{isFu ? 'Skip to my result' : 'See results now'}</button>}
+        {st.idx > 5 && <button className="link" onClick={() => done(st.answers)}>{isFu ? 'Skip to my result' : 'See results now'}</button>}
       </div>
       <p className="hint">Keys: 1–5 to answer{item.type === 'statement' ? ', 0 for don’t know' : ''}, Backspace to go back. Your progress is saved in this browser.</p>
     </div>

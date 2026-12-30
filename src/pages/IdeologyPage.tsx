@@ -1,3 +1,4 @@
+import { StandsEntity } from '../components/Sides'
 import { Link, useParams } from 'react-router-dom'
 import { ATLAS_PUBLIC, ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
@@ -44,6 +45,7 @@ export default function IdeologyPage() {
         <h2>Axes</h2>
         {AXES.map((a) => <AxisBar key={a.id} score={p.axes[a.id]} />)}
       </section>
+      <StandsEntity known={p.known} answers={p.answers} name={i.name} />
       <section>
         <h2>How to get this result in the ideology test</h2>
         <ol className="path">

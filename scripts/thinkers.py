@@ -59,7 +59,7 @@ T = {
  'I047': ("Michael Albert, Robin Hahnel", "Parecon: Life After Capitalism (Albert, 2003)"),
  'I049': ("Karl Kautsky, August Bebel, Georgi Plekhanov", "The Class Struggle (Erfurt Programme, 1892); The Road to Power (1909)"),
  'I050': ("Otto Bauer, Max Adler, Rudolf Hilferding, Karl Renner", "The Question of Nationalities and Social Democracy (Bauer, 1907); Finance Capital (Hilferding, 1910)"),
- 'I051': ("Vladimir Lenin, Joseph Stalin; later Fidel Castro, Ho Chi Minh; today Madeline Pendleton", "What Is to Be Done? (1902); Imperialism (1917); The State and Revolution (1917); Foundations of Leninism (1924)"),
+ 'I051': ("Karl Marx, Friedrich Engels, Vladimir Lenin, Joseph Stalin; later Fidel Castro, Ho Chi Minh; today Madeline Pendleton", "Manifesto of the Communist Party (1848); Capital (1867); What Is to Be Done? (1902); Imperialism (1917); The State and Revolution (1917); Foundations of Leninism (1924)"),
  'I052': ("Joseph Stalin, Mao Zedong, Enver Hoxha", "Economic Problems of Socialism in the USSR (1952); A Proposal Concerning the General Line (1963)"),
  'I053': ("Enver Hoxha", "Imperialism and the Revolution (1978); With Stalin (1979)"),
  'I054': ("Mao Zedong, Lin Biao", "On Practice; On Contradiction (1937); On New Democracy (1940); Quotations from Chairman Mao (1964)"),

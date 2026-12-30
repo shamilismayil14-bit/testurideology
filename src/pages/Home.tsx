@@ -12,7 +12,7 @@ import { TakenBanner, describe } from '../components/ui'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
 import { MatchRing, Reveal } from '../components/Motion'
-import { spectrumStyle } from '../lib/spectrum'
+import { familyStyle } from '../lib/family'
 import type { Profile } from '../lib/types'
 
 const pctOf = (p: Profile, id: string) => {
@@ -28,14 +28,14 @@ const EXAMPLES = ['I051', 'I034', 'I006', 'I083', 'I015', 'I097', 'I042', 'I113'
 function ResultCard({ id }: { id: string }) {
   const i = IDEOLOGY_BY_ID[id]
   const p = ideologyProfile(id)
-  const sp = spectrumStyle(i.spectrum)
+  const sp = familyStyle(i.family)
   const fig = closest(p, FIGURES, 1)[0]
   const figE = fig ? ENTITY_BY_KEY[`f:${fig.ref.id}`] : null
   const cty = closest(p, COUNTRIES, 2)
   return (
     <div className="rcard" style={{ ['--sp' as string]: sp.c }}>
       <div className="rc-top"><b>testur<span>ideology</span></b><small>Example result</small></div>
-      <span className="rc-kicker">{i.spectrum}</span>
+      <span className="rc-kicker">{i.family}</span>
       <h3>{i.name}</h3>
       <div className="rc-grid">
         <div className="rc-fig">
@@ -88,7 +88,7 @@ function ExampleResult() {
   const f = FIGURES.find((x) => x.id === 'sankara')!
   const p = refProfile(f)
   const top = closestIdeologies(p, 1)[0]
-  const sp = spectrumStyle(top.ideology.spectrum)
+  const sp = familyStyle(top.ideology.family)
   const cty = closest(p, COUNTRIES, 1)[0]
   const fig = closest(p, FIGURES.filter((x) => x.id !== f.id), 1)[0]
   const cE = ENTITY_BY_KEY[`c:${cty.ref.id}`], fE = ENTITY_BY_KEY[`f:${fig.ref.id}`]
@@ -100,7 +100,7 @@ function ExampleResult() {
       <div className="ex-grid">
         <div className="ex-main" style={{ ['--sp' as string]: sp.c, ['--spbg' as string]: sp.bg }}>
           <div className="ex-head">
-            <div><span className="pill">{top.ideology.spectrum}</span><h3>{top.ideology.name}</h3></div>
+            <div><span className="pill">{top.ideology.family}</span><h3>{top.ideology.name}</h3></div>
             <MatchRing pct={top.sim} colour={sp.c} />
           </div>
           <div className="ex-body">
@@ -187,7 +187,7 @@ export default function Home() {
         </div>
         <div className="also">
           {[['Your ideal government', 'A cabinet of figures, each picked for the area where they agree with you most.'], ['Compatibility map', 'The world shaded by how close each country is to you.'],
-            ['Where you disagree', 'The statements that divide you from your closest figure.'], ['Your timeline', 'The two figures closest to you in every era.']].map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
+            ['Conflicts and issues', 'Slide toward a side on Palestine, Ukraine, the Cold War, guns or gender identity, and see who stands with you.'], ['Your timeline', 'The two figures closest to you in every era.']].map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
         </div>
       </Reveal>
 
@@ -201,8 +201,8 @@ export default function Home() {
 
       <Reveal as="section" className="wrap spectrum2">
         <div className="split-head">
-          <h2 className="big">Six families, eight places on the spectrum</h2>
-          <p>A family says where an ideology comes from; its place on the spectrum says where it stands. Marxism-Leninism and democratic socialism share a family, but not a place.</p>
+          <h2 className="big">Six families of ideology</h2>
+          <p>Every ideology, country, party and figure on the site belongs to a family, by where its ideas come from. Open one to see what it stands for.</p>
         </div>
         <FamilyStrips />
       </Reveal>

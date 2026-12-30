@@ -12,7 +12,7 @@ const OPTS: [number, string, string][] = [[2, 'Strongly agree', '✓'], [1, 'Agr
 
 /** Change answers theme by theme without retaking the test; Save gives the new result. */
 export default function EditAnswers({ aset, mode, onClose, onSave }: { aset: AnswerSet; mode: string; onClose: () => void; onSave: (a: AnswerSet) => void }) {
-  const [a, setA] = useState<AnswerSet>(() => ({ statements: { ...aset.statements }, ladder: { ...aset.ladder } }))
+  const [a, setA] = useState<AnswerSet>(() => ({ ...aset, statements: { ...aset.statements }, ladder: { ...aset.ladder } }))
   const [theme, setTheme] = useState(GROUPS[0].id)
   const [k, setK] = useState(0)
   const items = useMemo(() => {

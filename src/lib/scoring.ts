@@ -2,11 +2,13 @@ import type { AnswerSet, Axis, AxisScore, FacetScore, Ideology, Profile } from '
 import axesData from '../data/axes.json'
 import ideologiesData from '../data/ideologies.json'
 import spectrumData from '../data/spectrum.json'
+import { TOPIC_BY_ID, knownOf } from './stances'
+import { fitsFaith } from './faith'
 
 export const AXES = axesData as Axis[]
 const SPECTRUM = spectrumData as Record<string, string>
 export const IDEOLOGIES = (ideologiesData as Omit<Ideology, 'spectrum'>[]).map((i) => ({ ...i, spectrum: SPECTRUM[i.id] ?? '' })) as Ideology[]
-export const SPECTRA = ['Radical left', 'Left', 'Centre', 'Right', 'Far right', 'Third Position', 'Libertarian', 'Anarchist']
+export const SPECTRA = ['Radical left', 'Left', 'Centre-left', 'Centre', 'Centre-right', 'Right', 'Far right', 'Third Position', 'Libertarian', 'Anarchist']
 /** "Socialism · Radical left" */
 export const familyLabel = (i: Ideology) => (i.spectrum ? `${i.family} · ${i.spectrum}` : i.family)
 export const AXIS_BY_ID: Record<string, Axis> = Object.fromEntries(AXES.map((a) => [a.id, a]))
@@ -122,12 +124,12 @@ export function profileOf(a: AnswerSet): Profile {
   const axes: Record<string, AxisScore> = {}
   for (const ax of AXES) axes[ax.id] = scoreAxis(ax, a)
   const basis = basisOf(a), party = partyOf(a)
-  return { axes, basis, party, regime: regimeName(axes, basis, party), answers: a.statements }
+  return { axes, basis, party, regime: regimeName(axes, basis, party), answers: a.statements, pos: a.pos, faith: a.faith, regions: a.regions }
 }
 
 const ideologyProfiles = new Map<string, Profile>()
 export function ideologyProfile(id: string): Profile {
-  if (!ideologyProfiles.has(id)) ideologyProfiles.set(id, profileOf({ statements: IDEOLOGY_BY_ID[id].answers, ladder: {} }))
+  if (!ideologyProfiles.has(id)) ideologyProfiles.set(id, { ...profileOf({ statements: IDEOLOGY_BY_ID[id].answers, ladder: {} }), known: knownOf(`i:${IDEOLOGY_BY_ID[id].slug}`, 0.5) })
   return ideologyProfiles.get(id)!
 }
 
@@ -160,13 +162,26 @@ export function similarity(p: Profile, q: Profile): number | null {
     const w = WEIGHT[x.confidence]
     sw += w; s += w * (x.score - y.score) ** 2
   }
+  // sides a person took in conflicts and issues work like extra, lighter axes. A side we only estimate counts half,
+  // and ideologies move half as much as people, parties and countries, because they are mostly about the axes.
+  const mine = p.pos ? p : q.pos ? q : null, other = mine === p ? q : p
+  const known = other.known ?? (other.pos ? { v: other.pos, est: {} as Record<string, true>, weight: 1 } : undefined)
+  if (mine && known) {
+    for (const [id, x] of Object.entries(mine.pos!)) {
+      const y = known.v[id]
+      if (y === undefined || !TOPIC_BY_ID[id]) continue
+      const w = TOPIC_BY_ID[id].weight * known.weight * (known.est[id] ? 0.5 : 1)
+      sw += w; s += w * (x - y) ** 2
+    }
+  }
   if (!sw) return null
   // 2.5 points apart on average (about where opposite camps sit) counts as 0 %, so matches spread out instead of bunching at 50-90 %
   return Math.max(0, Math.round(100 * (1 - Math.sqrt(s / sw) / SPREAD)))
 }
 
 export function closestIdeologies(p: Profile, k = 5, exclude?: string) {
-  return IDEOLOGIES.filter((i) => i.id !== exclude)
+  // someone who gave their religion is not matched with the politics of another one
+  return IDEOLOGIES.filter((i) => i.id !== exclude && fitsFaith(i.id, p.faith))
     .map((i) => ({ ideology: i, sim: similarity(p, ideologyProfile(i.id)) ?? 0 }))
     .sort((a, b) => b.sim - a.sim)
     .slice(0, k)

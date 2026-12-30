@@ -1,5 +1,8 @@
 import type { AnswerSet } from './types'
 import { AXES } from './scoring'
+import { POS_IDS } from './stances'
+import { FAITH_IDS } from './faith'
+import { REGION_IDS } from './regions'
 
 /** All statement ids in a fixed order, so answers fit in a short URL. */
 export const ALL_STATEMENTS = AXES.flatMap((a) => a.statements.map((s) => s.id))
@@ -12,7 +15,24 @@ const exact = (v: number) => Math.abs(v * 2 - Math.round(v * 2)) > 1e-9 || !Numb
 export const pctOf = (v: number) => Math.round((v + 2) * 25)
 export const valOf = (pct: number) => pct / 25 - 2
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
-export function encodeAnswers(a: AnswerSet): string {
+// Religion, regions and sides go at the end, after '!': '<faith><regions>!<one letter per side>'. '_' = not given.
+function encodeExtras(a: AnswerSet): string {
+  const f = a.faith ? B64[FAITH_IDS.indexOf(a.faith)] ?? '_' : '_'
+  const r = (a.regions ?? []).map((x) => B64[REGION_IDS.indexOf(x)]).join('')
+  const p = POS_IDS.map((id) => { const v = a.pos?.[id]; return v === undefined ? '_' : B64[Math.round((v + 2) * 5)] }).join('').replace(/_+$/, '')
+  return f === '_' && !r && !p ? '' : `!${f}${r}!${p}`
+}
+function decodeExtras(s: string): Pick<AnswerSet, 'pos' | 'faith' | 'regions'> {
+  const [, meta = '', p = ''] = s.split('!')
+  const pos: Record<string, number> = {}
+  ;[...p].forEach((c, i) => { const n = B64.indexOf(c); if (c !== '_' && POS_IDS[i] && n >= 0 && n <= 20) pos[POS_IDS[i]] = n / 5 - 2 })
+  const regions = [...meta.slice(1)].map((c) => REGION_IDS[B64.indexOf(c)]).filter(Boolean)
+  const faith = FAITH_IDS[B64.indexOf(meta[0] ?? '_')]
+  return { ...(Object.keys(pos).length ? { pos } : {}), ...(faith ? { faith } : {}), ...(regions.length ? { regions } : {}) }
+}
+
+export function encodeAnswers(a: AnswerSet): string { return encodeMain(a) + encodeExtras(a) }
+function encodeMain(a: AnswerSet): string {
   const anyExact = ALL_STATEMENTS.some((id) => a.statements[id] !== undefined && exact(a.statements[id]))
   const st = anyExact
     ? '~' + ALL_STATEMENTS.map((id) => { const v = a.statements[id]; if (v === undefined) return '..'; const n = pctOf(v); return B64[Math.floor(n / 64)] + B64[n % 64] }).join('').replace(/(\.\.)+$/, '')
@@ -28,6 +48,10 @@ export function encodeAnswers(a: AnswerSet): string {
 }
 
 export function decodeAnswers(s: string): AnswerSet {
+  const i = s.indexOf('!')
+  return i < 0 ? decodeMain(s) : { ...decodeMain(s.slice(0, i)), ...decodeExtras(s.slice(i)) }
+}
+function decodeMain(s: string): AnswerSet {
   const cut = s.startsWith('~') ? s.lastIndexOf('.') : s.indexOf('.')
   const st = cut < 0 ? s : s.slice(0, cut), ld = cut < 0 ? '' : s.slice(cut + 1)
   const statements: Record<string, number> = {}
@@ -56,8 +80,9 @@ export function decodeAnswers(s: string): AnswerSet {
 // Packed answers for share links and QR codes: two statements per character (6 states each: -2..2 or blank).
 const ALPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const DIG = '01234_'
-export function packAnswers(a: AnswerSet): string {
-  const enc = encodeAnswers(a)
+export function packAnswers(a: AnswerSet): string { return packMain(a) + encodeExtras(a) }
+function packMain(a: AnswerSet): string {
+  const enc = encodeMain(a)
   if (enc.startsWith('~')) { const i = enc.lastIndexOf('.'); return `${enc.slice(0, i)}*${enc.slice(i + 1)}` }
   const [st, ld = ''] = enc.split('.')
   let out = ''
@@ -65,11 +90,15 @@ export function packAnswers(a: AnswerSet): string {
   return `${out}*${ld}`
 }
 export function unpackAnswers(s: string): AnswerSet {
+  const i = s.indexOf('!')
+  return i < 0 ? unpackMain(s) : { ...unpackMain(s.slice(0, i)), ...decodeExtras(s.slice(i)) }
+}
+function unpackMain(s: string): AnswerSet {
   const [packed = '', ld = ''] = s.split('*')
-  if (packed.startsWith('~')) return decodeAnswers(`${packed}.${ld}`)
+  if (packed.startsWith('~')) return decodeMain(`${packed}.${ld}`)
   let st = ''
   for (const c of packed) { const v = ALPH.indexOf(c); st += DIG[Math.floor(v / 6)] + DIG[v % 6] }
-  return decodeAnswers(`${st}.${ld}`)
+  return decodeMain(`${st}.${ld}`)
 }
 
 export const store = {

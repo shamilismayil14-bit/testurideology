@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import EditAnswers from '../result/EditAnswers'
 import { encodeAnswers } from '../lib/codec'
 import ResultView from '../result/ResultView'
+import type { AnswerSet } from '../lib/types'
 
 export const GROUPS: [string, string[]][] = [
   ['Who rules', ['1', '2a', '2b', '2c', '22', '24', '26']],
@@ -44,6 +45,7 @@ export default function AxesResult() {
   const agree = !!sorterIdeo && !!close[0] && sorterSim >= close[0].sim - 5
   const shown = agree ? sorterIdeo : top
   const nav = useNavigate()
+  const save = (a: AnswerSet) => nav(`/result/axes?m=${mode}&a=${encodeURIComponent(encodeAnswers(a))}`, { state: { fromTest: true }, preventScrollReset: true })
   const [editing, setEditing] = useState(false)
   useEffect(() => { if (fromTest) linked.set('tui.lastAxes', { code, mode, name: shown?.name, url: `/s/${share}?m=${mode}` }) }, [code, share, fromTest, shown?.name])
 
@@ -67,7 +69,7 @@ export default function AxesResult() {
   const shownSim = shown.id === top?.id ? close[0].sim : sorterSim
   return (
     <div className="wrap">
-      <ResultView p={p} shown={shown} sim={shownSim} share={share} code={code} editTo={`/test/axes/${mode}`} extra={extra} onEdit={aset ? () => setEditing(true) : undefined} />
+      <ResultView p={p} shown={shown} sim={shownSim} share={share} code={code} editTo={`/test/axes/${mode}`} extra={extra} onEdit={aset ? () => setEditing(true) : undefined} aset={aset ?? undefined} onAnswers={aset ? save : undefined} />
       {editing && aset && <EditAnswers aset={aset} mode={mode} onClose={() => setEditing(false)}
         onSave={(a) => { setEditing(false); nav(`/result/axes?m=${mode}&a=${encodeURIComponent(encodeAnswers(a))}`, { state: { fromTest: true } }); window.scrollTo({ top: 0 }) }} />}
       {mode !== 'long' && <p className="callout">This was the {mode} test ({answered} of {AXES.length} axes answered). <Link to={mode === 'short' ? '/test/axes/medium' : '/test/axes/long'}>Take a longer test</Link> for a sharper result.</p>}

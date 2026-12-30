@@ -27,7 +27,7 @@ export interface Ideology {
   slug: string
   name: string
   family: string
-  /** Radical left, Left, Centre, Right, Far right, Third Position, Libertarian or Anarchist */
+  /** Radical left, Left, Centre-left, Centre, Centre-right, Right, Far right, Third Position, Libertarian or Anarchist */
   spectrum: string
   branch: string
   colourFamily: string
@@ -42,7 +42,14 @@ export interface Ideology {
 export interface AnswerSet {
   statements: Record<string, number>
   ladder: Record<string, number | string>
+  /** sides taken in conflicts and issues that have no statement of their own: -2..2, + = the first side (lib/stances.ts) */
+  pos?: Record<string, number>
+  /** the person's own religion, if they gave it (lib/faith.ts) */
+  faith?: string
+  /** regions the person wants to see first, in order (lib/regions.ts) */
+  regions?: string[]
 }
+export interface Known { v: Record<string, number>; est: Record<string, true>; weight: number }
 export interface FacetScore { name: string; score: number | null; n: number }
 export interface AxisScore {
   axisId: string
@@ -59,6 +66,12 @@ export interface Profile {
   regime: string
   /** the raw statement answers (-2..+2), when known; matching compares these statement by statement */
   answers?: Record<string, number | null>
+  /** a person's sides, faith and regions */
+  pos?: Record<string, number>
+  faith?: string
+  regions?: string[]
+  /** an ideology's, country's, party's or figure's sides; only compared with a person's */
+  known?: Known
 }
 export interface FlowOption { label: string; next?: string; result?: string | null; resultName?: string; family?: { family: string; start?: string; modifier?: string } }
 export interface FlowNode { id: string; code: string; question: string; options: FlowOption[] }
