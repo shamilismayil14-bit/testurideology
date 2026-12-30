@@ -53,9 +53,9 @@ export default function App() {
       <ScrollTop />
       <header className="top">
         <Link to="/" className="brand" aria-label={SITE_NAME}>
-          <Logo /> <span className="beta">Beta</span>
+          <Logo />
         </Link>
-        <button className="menu-btn" aria-label="Menu" onClick={() => document.body.classList.toggle('nav-open')}>☰</button>
+        <button className="menu-btn" aria-label="Open or close the menu" onClick={() => document.body.classList.toggle('nav-open')}>☰</button>
         <nav onClick={() => document.body.classList.remove('nav-open')}>
           <NavLink to="/methodology">How it works</NavLink>
           <NavLink to="/tests">Tests</NavLink>
@@ -66,7 +66,7 @@ export default function App() {
           <NavLink to="/values">Values</NavLink>
           <NavLink to="/books">Books</NavLink>
           <ThemeButton />
-          <Link to="/test/ideology" className="btn-dark start">Start →</Link>
+          <Link to="/tests" className="btn-go start">Start →</Link>
         </nav>
       </header>
       <main>

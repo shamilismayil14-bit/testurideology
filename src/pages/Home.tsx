@@ -1,7 +1,5 @@
-import { FAMILIES, FAMILY_ORDER } from '../lib/content'
-import { AXIS_BY_ID } from '../lib/scoring'
-import { AxisIcon } from '../components/ui'
-import { GROUP_NAME, THEME_AXES } from '../result/util'
+import AxisExplorer from '../components/AxisExplorer'
+import FamilyStrips from '../components/FamilyStrips'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PERSPECTIVE } from '../lib/content'
@@ -13,8 +11,8 @@ import { linked } from '../lib/codec'
 import { TakenBanner, describe } from '../components/ui'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
-import { CountUp, MatchRing, Reveal } from '../components/Motion'
-import { SPECTRUM_STYLES, spectrumStyle } from '../lib/spectrum'
+import { MatchRing, Reveal } from '../components/Motion'
+import { spectrumStyle } from '../lib/spectrum'
 import type { Profile } from '../lib/types'
 
 const pctOf = (p: Profile, id: string) => {
@@ -138,13 +136,27 @@ const FAQ: [string, string][] = [
   ['Can I compare myself with others?', 'Yes. Compare puts you next to up to 12 ideologies, countries, parties or figures, and the Map shows everyone on two axes you choose.'],
 ]
 
+const LENGTHS: [string, number, string][] = [['short', 26, '5 minutes'], ['medium', 81, '15 minutes'], ['long', 221, '40 minutes']]
+function StartPicker() {
+  const [m, setM] = useState('medium')
+  return (
+    <div className="picker">
+      <small id="picker-l">How many statements?</small>
+      <div className="picker-row">
+        <div className="picker-opts" role="radiogroup" aria-labelledby="picker-l">
+          {LENGTHS.map(([id, n, t]) => <button key={id} role="radio" aria-checked={m === id} className={m === id ? 'on' : ''} onClick={() => setM(id)}><b>{n}</b><span>{t}</span></button>)}
+        </div>
+        <Link className="btn-go" to={`/test/axes/${m}`}>Start the test <Icon name="arrow" size={18} /></Link>
+      </div>
+    </div>
+  )
+}
+
 // ------------------------------------------------------------------ page
 export default function Home() {
   const nav = useNavigate()
   const sorter = linked.sorter(), axes = linked.axes()
   const saved = axes ?? sorter
-  const [view, setView] = useState<'family' | 'spectrum'>('family')
-  const spCount = (name: string) => IDEOLOGIES.filter((i) => i.spectrum === name).length
   return (
     <div className="home2">
       {saved && (
@@ -154,109 +166,46 @@ export default function Home() {
         </div>
       )}
 
-      <section className="wrap hero2">
-        <div className="hero-copy">
-          <h1 className="display">Where do you <em>really</em> stand in politics?</h1>
-          <p className="lede">Most people pick a label and never check it. Answer plain statements one at a time and find the ideology, country, party and figure, past and present, that think most like you.</p>
-          <div className="home-cta">
-            <Link className="btn-dark lg" to="/test/ideology">Find my ideology <Icon name="arrow" size={20} /></Link>
-            <Link className="btn-ghost lg" to="/tests">See all the tests</Link>
+      <section className="band home-band">
+        <div className="wrap hero2">
+          <div className="hero-copy">
+            <h1 className="display">Where do you <em>really</em> stand in politics?</h1>
+            <p className="lede">Agree or disagree with plain statements. See where you sit on 28 axes, and which of {IDEOLOGIES.length} ideologies, {COUNTRIES.length} countries, {PARTIES.length} parties and {FIGURES.length} figures think most like you.</p>
+            <StartPicker />
+            <p className="hero-alt">Short on time? The <Link to="/test/ideology">ideology test</Link> takes two minutes. Or <Link to="/tests">see all the tests</Link>.</p>
           </div>
-          <ul className="dots"><li>Free</li><li>No account</li><li>Private</li><li>Result right away</li></ul>
+          <Deck />
         </div>
-        <Deck />
       </section>
-
-      <Reveal as="section" className="wrap portrait">
-        <div className="split-head">
-          <h2 className="big">The full picture of where you stand</h2>
-          <p>Not just left or right: your result shows who, where and how closely people think like you, across {IDEOLOGIES.length} ideologies and more than 700 countries, parties and figures.</p>
-        </div>
-        <div className="feat-grid stagger-kids">
-          {[
-            ['book', 'Your ideology', `Which of ${IDEOLOGIES.length} ideologies matches you, and its place on the spectrum`],
-            ['globe', 'Your country', `Which of ${COUNTRIES.length} countries' laws are closest to your views`],
-            ['party', 'Your party', `The closest of ${PARTIES.filter((x) => !x.historical).length} current parties, in your country or anywhere`],
-            ['person', 'Your figure', `Which of ${FIGURES.length} leaders and thinkers, past and present, you agree with most`],
-            ['card', 'Your profile', '12 summary scales and 28 detailed axes, on a one-page card you can share'],
-            ['percent', 'How close', 'How strongly you match, and the ideologies you are torn between'],
-          ].map(([ic, t, d]) => <div key={t} className="feat"><Icon name={ic} size={30} /><div><h3>{t}</h3><p>{d}</p></div></div>)}
-        </div>
-      </Reveal>
 
       <ExampleResult />
 
-      <section className="dark-band">
-        <Reveal className="wrap how2" stagger>
-          <h2 className="big">How it works</h2>
-          <p className="lede">Read a statement, say how much you agree, and see where every answer puts you. Nothing more to it.</p>
-          <ol>
-            <li><small>01</small><h3>Answer</h3><p>Statements on the economy, the state, freedom, religion, the nation, war and technology, with "What does this mean?" under each.</p></li>
-            <li><small>02</small><h3>Scored on 28 axes</h3><p>Each answer moves you along its axes, from planning to free market, from secular to religious, from reform to revolution.</p></li>
-            <li><small>03</small><h3>See your matches</h3><p>Your closest ideologies, countries, parties and figures, scored statement by statement, and the books to read next.</p></li>
-          </ol>
-        </Reveal>
-      </section>
+      <Reveal as="section" className="wrap plain-how">
+        <div className="split-head">
+          <h2 className="big">How the test finds your matches</h2>
+          <p>Every answer moves one axis toward one of its poles, and each axis is scored on its own, so mixed views stay visible. Your answers are then compared, statement by statement, with those of every ideology, country, party and figure on the site.</p>
+        </div>
+        <div className="also">
+          {[['Your ideal government', 'A cabinet of figures, each picked for the area where they agree with you most.'], ['Compatibility map', 'The world shaded by how close each country is to you.'],
+            ['Where you disagree', 'The statements that divide you from your closest figure.'], ['Your timeline', 'The two figures closest to you in every era.']].map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
+        </div>
+      </Reveal>
 
       <Reveal as="section" className="wrap axes2">
         <div className="split-head">
           <h2 className="big">The 28 axes</h2>
-          <p>Every answer moves you along one of 28 axes. They are grouped under 12 themes so the result stays readable, but each axis is scored and shown on its own.</p>
+          <p>Each axis runs between two poles, and you get a percentage toward one of them. Pick an axis to see what it measures.</p>
         </div>
-        <div className="axis-cards stagger-kids">
-          {GROUPS.map((g, k) => (
-            <div key={g.id} className="axis-card">
-              <h3><small>{String(k + 1).padStart(2, '0')}</small> {GROUP_NAME[g.id]}</h3>
-              <ul className="ac-axes">{THEME_AXES[g.id].map((id) => { const a = AXIS_BY_ID[id]; return <li key={id}><AxisIcon id={id} size={18} /><b>{a.name}</b><span>{a.poles ? `${a.poles[0]} ↔ ${a.poles[1]}` : a.positions!.join(' · ')}</span></li> })}</ul>
-            </div>
-          ))}
-        </div>
+        <AxisExplorer />
       </Reveal>
-
 
       <Reveal as="section" className="wrap spectrum2">
-        <h2 className="big">Six families, eight places on the spectrum</h2>
-        <p className="lede">Every ideology has a family, where it comes from, and a place on the spectrum, where it stands. Marxism-Leninism and patriotic socialism are both in the socialist family, but not in the same place.</p>
-        <div className="seg">{(['family', 'spectrum'] as const).map((k) => <button key={k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{k === 'family' ? 'Families' : 'Spectrum'}</button>)}</div>
-        {view === 'family' ? (
-          <div className="sp-cards fam-cards stagger-kids">
-            {FAMILY_ORDER.map((f) => {
-              const xs = IDEOLOGIES.filter((i) => i.family === f), fam = FAMILIES[f]
-              return (
-                <Link key={f} to="/library" className="sp-card" style={{ background: 'var(--surface)', ['--sp' as string]: fam.colour === '#FFFFFF' ? '#B08D2A' : fam.colour === '#F2C318' ? '#9A7700' : fam.colour }}>
-                  <i /><h3>{f}</h3><p>{fam.core}.</p>
-                  <div className="lib-mix">{SPECTRUM_STYLES.map((x) => { const k = xs.filter((i) => i.spectrum === x.name).length; return k ? <span key={x.name} style={{ flex: k, background: x.c }} title={`${x.name}: ${k}`} /> : null })}</div>
-                  <small>{xs.length} ideologies →</small>
-                </Link>
-              )
-            })}
-          </div>
-        ) : (
-          <>
-            <div className="sp-bar">{SPECTRUM_STYLES.map((s) => <i key={s.name} style={{ background: s.c }} />)}</div>
-            <div className="sp-cards stagger-kids">
-              {SPECTRUM_STYLES.map((s) => (
-                <Link key={s.name} to={`/library?sp=${encodeURIComponent(s.name)}`} className="sp-card" style={{ background: s.bg, ['--sp' as string]: s.c }}>
-                  <i /><h3>{s.name}</h3><p>{s.desc}</p><small>{spCount(s.name)} ideologies →</small>
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
+        <div className="split-head">
+          <h2 className="big">Six families, eight places on the spectrum</h2>
+          <p>A family says where an ideology comes from; its place on the spectrum says where it stands. Marxism-Leninism and democratic socialism share a family, but not a place.</p>
+        </div>
+        <FamilyStrips />
       </Reveal>
-
-      <section className="dark-band">
-        <Reveal className="wrap depth" stagger>
-          <h2>Choose how deep to go</h2>
-          <p>Start quick or go all the way. Every depth uses the same statements and gives your result straight away.</p>
-          <div className="depth-cards">
-            <Link to="/test/axes/short" className="depth-card"><small>Short</small><b><CountUp to={26} /> <span>statements</span></b><p>A first reading of your views.</p><span className="meta"><Icon name="clock" size={16} /> About 5 min</span><span className="go">Start short <Icon name="arrow" size={16} /></span></Link>
-            <Link to="/test/axes/medium" className="depth-card hi"><small>Medium <em>Recommended</em></small><b><CountUp to={81} /> <span>statements</span></b><p>Much closer to the ideologies you are torn between.</p><span className="meta"><Icon name="clock" size={16} /> About 15 min</span><span className="go">Start medium <Icon name="arrow" size={16} /></span></Link>
-            <Link to="/test/axes/long" className="depth-card"><small>Long</small><b><CountUp to={221} /> <span>statements</span></b><p>Every statement, the most exact result.</p><span className="meta"><Icon name="clock" size={16} /> About 40 min</span><span className="go">Start long <Icon name="arrow" size={16} /></span></Link>
-          </div>
-          <p className="small">Or try the <Link to="/test/ideology">2-minute ideology test</Link>, the <Link to="/test/foreign">foreign policy test</Link>, or the <Link to="/test/grand">grand test</Link> (all of them in a row).</p>
-        </Reveal>
-      </section>
 
       <Reveal as="section" className="wrap faq">
         <div><h2 className="big">Questions people ask</h2><p>Everything people usually want to know before they start.</p></div>

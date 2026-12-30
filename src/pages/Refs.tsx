@@ -3,8 +3,7 @@ import SelfTest from '../components/SelfTest'
 import { Link, NavLink, useParams } from 'react-router-dom'
 import { ENTITIES, ENTITY_BY_KEY, KIND_LABEL, byKind, type Entity, type Kind } from '../lib/entities'
 import { AXES, IDEOLOGY_BY_ID, SPECTRA, closestIdeologies } from '../lib/scoring'
-import Icon from '../components/Icons'
-import { Reveal } from '../components/Motion'
+import Band, { BandSearch, SideFilter } from '../components/Band'
 import { spectrumStyle } from '../lib/spectrum'
 import { COUNTRIES, FIGURES, PARTIES, closest } from '../lib/refs'
 import { AxisBar, IdeologyChip } from '../components/ui'
@@ -36,55 +35,39 @@ export function EntityList({ kind }: { kind: Exclude<Kind, 'ideology'> }) {
   const all = byKind(kind)
   const isHist = (e: Entity) => (kind === 'party' ? e.sub.includes('historical') : kind === 'figure' ? !e.sub.endsWith(' · modern') : false)
   const spOf = (e: Entity) => IDEOLOGY_BY_ID[e.ideologyId ?? '']?.spectrum ?? ''
-  const base = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.toLowerCase()))
-    .filter((e) => hist === 'all' || (hist === 'historical') === isHist(e))
+  const found = all.filter((e) => (e.name + ' ' + e.sub).toLowerCase().includes(q.trim().toLowerCase()))
+  const base = found.filter((e) => hist === 'all' || (hist === 'historical') === isHist(e))
   const list = useMemo(() => base.filter((e) => !sp || spOf(e) === sp).sort((a, b) => a.name.localeCompare(b.name)), [base, sp])
-  const kicker = (e: Entity) => [kind === 'figure' ? (isHist(e) ? 'Historical figure' : 'Modern figure') : kind === 'country' ? 'Present-day country' : isHist(e) ? 'Historical party' : 'Party', spOf(e)].filter(Boolean).join(' · ')
   const title = { figure: 'Political figures', country: 'Countries', party: 'Parties' }[kind]
   const reset = () => setN(PAGE)
+  const intro = kind === 'figure'
+    ? `${FIGURES.length} leaders, thinkers and activists: ${FIGURES.filter((f) => !f.modern).length} historical and ${FIGURES.filter((f) => f.modern).length} living, all scored on the same 221 statements.`
+    : kind === 'country' ? `${COUNTRIES.length} countries, scored on their constitutions and laws, or on practice where the two are far apart.`
+    : `${PARTIES.length} parties: current ones in ${new Set(PARTIES.filter((p) => !p.historical).map((p) => p.iso)).size} countries, plus historical ones.`
+  const eras = [{ id: 'modern', name: kind === 'figure' ? 'Living' : 'Current' }, { id: 'historical', name: 'Historical' }]
   return (
-    <div className="wrap list-page">
-      <LibraryTabs />
-      <h1 className="display">{title}</h1>
-      <p className="lede">
-        {kind === 'figure' && `${FIGURES.length} leaders, thinkers and activists: ${FIGURES.filter((f) => !f.modern).length} historical (at least one for every ideology) and ${FIGURES.filter((f) => f.modern).length} living. Each is scored on the same 221 statements.`}
-        {kind === 'country' && `${COUNTRIES.length} countries, scored on their constitutions and laws (or on practice where the two are far apart).`}
-        {kind === 'party' && `${PARTIES.length} parties: current parties in ${new Set(PARTIES.filter((p) => !p.historical).map((p) => p.iso)).size} countries, plus historical ones.`}
-      </p>
-      <div className="searchbar"><Icon name="search" size={18} /><input placeholder={kind === 'figure' ? 'Search a name or role' : kind === 'party' ? 'Search a party or country' : 'Search a country'} value={q} onChange={(e) => { setQ(e.target.value); reset() }} aria-label="Search" /></div>
-      {kind !== 'country' && (
-        <div className="chipbar">
-          {(['all', 'modern', 'historical'] as const).map((h) => (
-            <button key={h} className={hist === h ? 'chip on' : 'chip'} onClick={() => { setHist(h); reset() }}>
-              {h === 'all' ? 'All' : h === 'modern' ? (kind === 'figure' ? 'Modern' : 'Current') : 'Historical'}
-              <small>{h === 'all' ? all.length : all.filter((e) => (h === 'historical') === isHist(e)).length}</small>
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="chipbar sub">
-        <button className={!sp ? 'chip on' : 'chip'} onClick={() => { setSp(''); reset() }}>Whole spectrum</button>
-        {SPECTRA.map((x) => {
-          const c = base.filter((e) => spOf(e) === x).length
-          return c ? <button key={x} className={sp === x ? 'chip on' : 'chip'} onClick={() => { setSp(sp === x ? '' : x); reset() }}><i style={{ background: spectrumStyle(x).c }} />{x} <small>{c}</small></button> : null
-        })}
-      </div>
-      <div className="panel">
-        <h2>{sp || `All ${title.toLowerCase()}`}</h2>
-        <small className="muted">Showing {Math.min(n, list.length)} of {list.length}</small>
-        <div className="ecard-grid">
-          {list.slice(0, n).map((e) => (
-            <Reveal key={e.key}>
-              <Link to={e.url} className="ecard">
-                <span className="ecard-img"><EntityImage e={e} size={kind === 'country' ? 58 : 52} /></span>
-                <span><small>{kicker(e)}</small><b>{e.name}</b><em>{kind === 'party' ? e.sub.replace(' · historical', '') : e.sub.replace(' · modern', '')}</em></span>
+    <>
+      <Band tabs title={title} side={<BandSearch value={q} onChange={(v) => { setQ(v); reset() }} placeholder={kind === 'figure' ? 'Search a name or role' : kind === 'party' ? 'Search a party or country' : 'Search a country'} />}>{intro}</Band>
+      <div className="wrap cat">
+        <aside className="cat-side">
+          {kind !== 'country' && <SideFilter label="Time" all="All" value={hist === 'all' ? '' : hist} onPick={(v) => { setHist((v || 'all') as typeof hist); reset() }} items={eras.map((x) => ({ ...x, n: found.filter((e) => (x.id === 'historical') === isHist(e)).length }))} />}
+          <SideFilter label="Spectrum" all="Whole spectrum" value={sp} onPick={(v) => { setSp(v); reset() }} items={SPECTRA.map((x) => ({ id: x, colour: spectrumStyle(x).c, n: base.filter((e) => spOf(e) === x).length }))} />
+        </aside>
+        <div className="cat-main">
+          <div className="cat-bar"><span className="muted">Showing {Math.min(n, list.length)} of {list.length}</span></div>
+          {!list.length && <p className="cat-empty">Nothing matches. Clear the search or a filter to see more.</p>}
+          <div className="ecard-grid">
+            {list.slice(0, n).map((e) => (
+              <Link key={e.key} to={e.url} className="ecard" style={{ ['--sp' as string]: spectrumStyle(spOf(e)).c }}>
+                <span className="ecard-img"><EntityImage e={e} size={kind === 'country' ? 64 : 60} /></span>
+                <span><b>{e.name}</b><em>{kind === 'party' ? e.sub.replace(' · historical', '') : e.sub.replace(' · modern', '')}</em><small><i />{spOf(e)}{kind !== 'country' && isHist(e) ? ' · historical' : ''}</small></span>
               </Link>
-            </Reveal>
-          ))}
+            ))}
+          </div>
+          {n < list.length && <button className="btn-ghost more" onClick={() => setN(n + PAGE * 2)}>Show more</button>}
         </div>
-        {n < list.length && <button className="btn-ghost more" onClick={() => setN(n + PAGE * 2)}>Show more</button>}
       </div>
-    </div>
+    </>
   )
 }
 

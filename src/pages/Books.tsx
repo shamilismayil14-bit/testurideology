@@ -7,7 +7,8 @@ import { FAMILY_ORDER } from '../lib/content'
 import { ENTITY_BY_KEY } from '../lib/entities'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
-import { CountUp, Reveal } from '../components/Motion'
+import Band, { BandSearch, SideFilter } from '../components/Band'
+import { Reveal } from '../components/Motion'
 
 const PAGE = 24
 
@@ -22,18 +23,11 @@ export default function Books() {
   const years = books.filter((b) => b.year).map((b) => b.year!)
   const span = years.length ? Math.max(...years) - Math.min(...years) : 0
   return (
-    <div className="wrap list-page">
-      <small className="crumb"><Link to="/">Home</Link> / Books</small>
-      <span className="eyebrow red">— Political library</span>
-      <h1 className="display">Books and key texts</h1>
-      <p className="lede">The founding texts behind every ideology and the writings of the figures on the site: where each current's ideas actually come from.</p>
-      <div className="stats">
-        <div><b><CountUp to={books.length} /></b><span>texts</span></div>
-        <div><b><CountUp to={fams.length} /></b><span>families</span></div>
-        <div><b>~<CountUp to={span} /></b><span>years of history</span></div>
-      </div>
-      <div className="stat-tiles">{fams.map((f) => <button key={f} className={'stat-tile' + (fam === f ? ' on' : '')} onClick={() => { setFam(fam === f ? '' : f); setN(PAGE) }}><b>{books.filter((b) => b.family === f).length}</b><span>{f}</span></button>)}</div>
-      <div className="searchbar"><Icon name="search" size={18} /><input placeholder="Search a book, author or year" value={q} onChange={(e) => { setQ(e.target.value); setN(PAGE) }} /></div>
+    <>
+      <Band title="Books and key texts" side={<BandSearch value={q} onChange={(v) => { setQ(v); setN(PAGE) }} placeholder="Search a book, author or year" />}>{books.length} founding texts behind the ideologies and figures on the site, across about {span} years.</Band>
+      <div className="wrap cat">
+        <aside className="cat-side"><SideFilter label="Family" all="Every family" value={fam} onPick={(v) => { setFam(v); setN(PAGE) }} items={fams.map((f) => ({ id: f, n: books.filter((b) => b.family === f).length }))} /></aside>
+        <div className="cat-main">
       <div className="panel">
         <h2>{fam || 'All texts'}</h2>
         <small className="muted">Showing {Math.min(n, list.length)} of {list.length}</small>
@@ -60,6 +54,8 @@ export default function Books() {
         </div>
         {n < list.length && <button className="btn-ghost more" onClick={() => setN(n + PAGE * 2)}>Show more</button>}
       </div>
-    </div>
+        </div>
+      </div>
+    </>
   )
 }

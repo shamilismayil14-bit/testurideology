@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { linked } from '../lib/codec'
 import { TakenBanner } from '../components/ui'
+import Band from '../components/Band'
 
 export const TESTS = [
   { kind: 'Everything', title: 'Grand test', desc: 'The ideology test, the long axes test and the foreign policy test in a row, on one result page. The most exact result, and the one that best tells close ideologies, figures and parties apart.', meta: '~270 questions · 50 min', to: '/test/grand' },
@@ -16,12 +17,12 @@ export default function Tests() {
   const nav = useNavigate()
   const sorter = linked.sorter(), axes = linked.axes()
   return (
-    <div className="page">
+    <>
+      <Band title="Choose a test">The ideology test follows a path of questions to a named result. The axes tests score you on 28 axes and match you to the closest ideologies.</Band>
+      <div className="wrap tests-page">
       {/* results saved in this browser, as on 12axes */}
       {sorter && <TakenBanner which="ideology" name={sorter.name} onView={() => nav(sorter.url ?? `/result/ideology?i=${sorter.id}`, { state: { fromTest: true } })} />}
       {axes && <TakenBanner which={`${axes.mode ?? ''} axes`.trim()} name={axes.name} onView={() => nav(axes.url ?? `/s/${axes.code}`, { state: { fromTest: true } })} />}
-      <h1>Choose a test</h1>
-      <p className="lede">The ideology tests follow a path of questions to a named result. The axes tests score you on 28 axes and match you to the closest ideologies.</p>
       <div className="cards">
         {TESTS.map((t) => (
           <Link key={t.to} to={t.to} className="card">
@@ -32,6 +33,7 @@ export default function Tests() {
           </Link>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   )
 }

@@ -6,7 +6,7 @@ import { decodeScores } from '../lib/scorecode'
 import { IDEOLOGIES, IDEOLOGY_BY_ID, profileOf } from '../lib/scoring'
 import { ENTITIES } from '../lib/entities'
 import EntityImage from '../components/EntityImage'
-import Icon from '../components/Icons'
+import Band, { BandSearch, SideFilter } from '../components/Band'
 import { Reveal } from '../components/Motion'
 import { LibraryTabs } from './Refs'
 
@@ -29,15 +29,12 @@ export default function Values() {
   const mine = useMine()
   const list = VALUES.filter((v) => (!cat || v.cat === cat) && (v.name + ' ' + v.about).toLowerCase().includes(q.toLowerCase()))
   return (
-    <div className="wrap list-page">
-      <LibraryTabs />
-      <h1 className="display">Values</h1>
-      <p className="lede">{VALUES.length} concrete positions, from federalism to pacifism. Ideologies, parties, countries and figures each hold some of them, and so do you. Open one to see who holds it most and how it is measured.</p>
-      <div className="searchbar"><Icon name="search" size={18} /><input placeholder="Search a value" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search values" /></div>
-      <div className="chipbar">
-        <button className={!cat ? 'chip on' : 'chip'} onClick={() => setCat('')}>All <small>{VALUES.length}</small></button>
-        {VALUE_CATS.map(([id, label]) => <button key={id} className={cat === id ? 'chip on' : 'chip'} onClick={() => setCat(cat === id ? '' : id)}><i style={{ background: CAT_COLOUR[id] }} />{label} <small>{VALUES.filter((v) => v.cat === id).length}</small></button>)}
-      </div>
+    <>
+      <Band tabs title="Values" side={<BandSearch value={q} onChange={setQ} placeholder="Search a value" />}>{VALUES.length} concrete positions, from federalism to pacifism. Open one to see who holds it most and how it is measured.</Band>
+      <div className="wrap cat">
+        <aside className="cat-side"><SideFilter label="Area" all="Every area" value={cat} onPick={setCat} items={VALUE_CATS.map(([id, name]) => ({ id, name, colour: CAT_COLOUR[id], n: VALUES.filter((v) => v.cat === id).length }))} /></aside>
+        <div className="cat-main">
+        {!list.length && <p className="cat-empty">No value matches. Clear the search or the filter to see more.</p>}
       {VALUE_CATS.filter(([id]) => list.some((v) => v.cat === id)).map(([id, label]) => (
         <Reveal as="section" key={id} className="panel lib-group" style={{ ['--gc' as string]: CAT_COLOUR[id] }}>
           <div className="lib-group-head"><h2>{label}</h2><span className="muted">{list.filter((v) => v.cat === id).length} values</span></div>
@@ -56,7 +53,9 @@ export default function Values() {
           </div>
         </Reveal>
       ))}
-    </div>
+        </div>
+      </div>
+    </>
   )
 }
 

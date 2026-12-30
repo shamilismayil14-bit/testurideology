@@ -28,6 +28,8 @@ export const ANSWERS = [
   { value: -2, label: 'Strongly disagree' },
 ]
 
+/** The Atlas is a claude.ai page. While it is private its link fails for visitors, so the site hides it; set to true once it is shared. */
+export const ATLAS_PUBLIC: boolean = false
 export const ATLAS_URL = 'https://claude.ai/artifact/BRD1of2XbzrnuWqYpaXRqM'
 
 /** Colour used to tint a family's pages (white religious family gets a warm gold so the tint is visible). */

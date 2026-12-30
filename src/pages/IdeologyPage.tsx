@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ATLAS_URL, tintFor } from '../lib/content'
+import { ATLAS_PUBLIC, ATLAS_URL, tintFor } from '../lib/content'
 import { AXES, IDEOLOGY_BY_SLUG, closestIdeologies, ideologyProfile } from '../lib/scoring'
 import { AxisBar, IdeologyChip, describe } from '../components/ui'
 import EntityHero from '../components/EntityHero'
@@ -27,7 +27,7 @@ export default function IdeologyPage() {
           {TH[i.id] && <p><b>Key texts:</b> {TH[i.id].texts}</p>}
           {i.panel && <p><b>Represented today by:</b> {i.panel}</p>}
           {i.texts && i.texts !== '—' && <p className="small"><b>Scored mainly from:</b> {i.texts}</p>}
-          <p className="small">Full profile (history, branches) in the <a href={ATLAS_URL} target="_blank" rel="noreferrer">Atlas of Political Ideologies</a>.</p>
+          {ATLAS_PUBLIC && <p className="small">Full profile (history, branches) in the <a href={ATLAS_URL} target="_blank" rel="noreferrer">Atlas of Political Ideologies</a>.</p>}
         </>}
         closest={[
           { label: 'Closest ideology', key: `i:${near[0].ideology.slug}`, sim: near[0].sim },
