@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { CAT_COLOUR, VALUES, VALUE_BY_ID, VALUE_CATS, valueHolders, valueParts, valueStrength } from '../lib/values'
 import { linked, unpackAnswers } from '../lib/codec'
 import { decodeScores } from '../lib/scorecode'
-import { IDEOLOGY_BY_ID, profileOf } from '../lib/scoring'
+import { IDEOLOGIES, IDEOLOGY_BY_ID, profileOf } from '../lib/scoring'
 import { ENTITIES } from '../lib/entities'
 import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
@@ -49,7 +49,7 @@ export default function Values() {
                   <span className="itile-tags"><span className="pill vpill">{label}</span>{you != null && you >= 80 && <span className="pill you">You {you}%</span>}</span>
                   <h3>{v.name}</h3>
                   <small>{v.about}</small>
-                  <em>{holders[v.id].length} of 140 ideologies</em>
+                  <em>{holders[v.id].length} of {IDEOLOGIES.length} ideologies</em>
                 </Link>
               )
             })}

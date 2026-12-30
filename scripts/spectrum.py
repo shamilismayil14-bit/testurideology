@@ -8,7 +8,7 @@ put(R, [1, 3, 5, 12]); put(C, [2, 4, 10, 13, 16]); put(LIB, [6, 7, 8, 9, 11, 14]
 # social democracy and conservatism
 put(L, [15]); put(R, [17, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35]); put(C, [26]); put(FR, [18, 36, 37])
 # socialism
-put(L, [38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 61]); put(TP, [140]); put(RL, list(range(47, 50)) + list(range(51, 61)) + list(range(62, 81)))
+put(L, [38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 61]); put(TP, [140]); put(RL, [47, 49] + list(range(51, 61)) + list(range(62, 81)))
 # anarchism
 put(AN, range(81, 97))
 # fascism and the far right

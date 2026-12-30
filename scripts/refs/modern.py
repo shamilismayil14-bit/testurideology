@@ -100,7 +100,7 @@ M = [
     ('rahulg', 'Rahul Gandhi', '1970–', 'India', 'Leader of the Opposition, Indian National Congress', 'party:in-inc', {}, 'Congress manifesto 2024'),
     ('imrankhan', 'Imran Khan', '1952–', 'Pakistan', 'Prime Minister 2018–22, founder of PTI (jailed)', 'party:pk-pti', {}, 'PTI manifesto'),
     # ---------------- writers, thinkers and activists
-    ('zizek', 'Slavoj Žižek', '1949–', 'Slovenia', 'Philosopher, Lacanian Marxist', 'I048:.5,I076:.5', {}, 'The Sublime Object of Ideology (1989)'),
+    ('zizek', 'Slavoj Žižek', '1949–', 'Slovenia', 'Philosopher, Lacanian Marxist', 'I076:.6,I074:.4', {}, 'The Sublime Object of Ideology (1989)'),
     ('varoufakis', 'Yanis Varoufakis', '1961–', 'Greece', 'Economist, founder of DiEM25', 'I042:.6,I043:.4', {}, 'Technofeudalism (2023); DiEM25 manifesto'),
     ('wolff', 'Richard D. Wolff', '1942–', 'United States', 'Marxian economist, Democracy at Work', 'I042:.5,I043:.5', {}, 'Democracy at Work (2012)'),
     ('woods', 'Alan Woods', '1944–', 'United Kingdom', 'Leader of the Revolutionary Communist International', 'I067', {}, 'Reason in Revolt (1995)'),

@@ -990,10 +990,6 @@
    "help": "These are schools of Marxist thought rather than parties.",
    "options": [
     {
-     "label": "Marx's own ideas, as he wrote them",
-     "to": "I048"
-    },
-    {
      "label": "How the ruling class wins people's consent through culture",
      "to": "I075"
     },

@@ -57,7 +57,6 @@ T = {
  'I045': ("Julius Nyerere, Kwame Nkrumah, Léopold Senghor, Kenneth Kaunda", "The Arusha Declaration (1967); Ujamaa: Essays on Socialism (1968); Consciencism (Nkrumah, 1964)"),
  'I046': ("Robert Owen, the Rochdale Pioneers, Charles Gide, José María Arizmendiarrieta", "the Rochdale Principles (1844); the ICA Statement on the Co-operative Identity (1995)"),
  'I047': ("Michael Albert, Robin Hahnel", "Parecon: Life After Capitalism (Albert, 2003)"),
- 'I048': ("Karl Marx, Friedrich Engels", "The Communist Manifesto (1848); Capital (1867–94); Critique of the Gotha Programme (1875)"),
  'I049': ("Karl Kautsky, August Bebel, Georgi Plekhanov", "The Class Struggle (Erfurt Programme, 1892); The Road to Power (1909)"),
  'I050': ("Otto Bauer, Max Adler, Rudolf Hilferding, Karl Renner", "The Question of Nationalities and Social Democracy (Bauer, 1907); Finance Capital (Hilferding, 1910)"),
  'I051': ("Vladimir Lenin, Joseph Stalin; later Fidel Castro, Ho Chi Minh; today Madeline Pendleton", "What Is to Be Done? (1902); Imperialism (1917); The State and Revolution (1917); Foundations of Leninism (1924)"),

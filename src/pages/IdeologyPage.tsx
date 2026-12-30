@@ -12,7 +12,8 @@ import { COUNTRIES, FIGURES, closest } from '../lib/refs'
 import { SORTER, pathTo } from '../lib/flow'
 
 export default function IdeologyPage() {
-  const i = IDEOLOGY_BY_SLUG[useParams().slug ?? '']
+  const slug = useParams().slug ?? ''
+  const i = IDEOLOGY_BY_SLUG[slug === 'classical-marxism' ? 'marxism-leninism' : slug] // removed entry: old links still open something useful
   if (!i) return <div className="page"><p>Ideology not found. <Link to="/library">All ideologies</Link></p></div>
   const p = ideologyProfile(i.id)
   const near = closestIdeologies(p, 6, i.id)

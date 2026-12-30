@@ -22,6 +22,6 @@ export const COMPASS_GROUPS: CGroup[] = [
   { id: 'reldem', name: 'Religious democracy', members: ['I113', 'I118', 'I121', 'I122'] },
 ]
 
-/** Not shown on the compass, by the user's choice: Trotskyism and its offshoots, classical and Austro-Marxism,
+/** Not shown on the compass, by the user's choice: Trotskyism and its offshoots, Austro-Marxism,
  *  orthodox (Kautskyan) Marxism, and patriotic socialism. They stay in the library. */
-export const LEFT_OUT = ['I048', 'I049', 'I050', 'I062', 'I063', 'I064', 'I065', 'I066', 'I067', 'I068', 'I069', 'I140']
+export const LEFT_OUT = ['I049', 'I050', 'I062', 'I063', 'I064', 'I065', 'I066', 'I067', 'I068', 'I069', 'I140']

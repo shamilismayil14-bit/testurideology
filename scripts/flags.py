@@ -96,7 +96,7 @@ F = {
     'I042': ('diag', [R, DR], 'gi:rose', WH), 'I043': ('diag', [R, YL], 'mdi:handshake', WH),
     'I044': ('solid', [R], 'mdi:hand-heart', WH), 'I045': ('h', [R, BK, GN], 'mdi:star', GD),
     'I046': ('solid', [R], 'gi:pine-tree', WH), 'I047': ('diag', [R, PU], 'mdi:account-group', WH),
-    'I048': ('solid', [R], 'mdi:book-open-variant', GD), 'I049': ('solid', [DR], 'mdi:book-open-variant', WH),
+    'I049': ('solid', [DR], 'mdi:book-open-variant', WH),
     'I050': ('h', [R, WH, R], 'mdi:book-open-variant', DR),
     'I051': ('solid', [R], 'mdi:hammer-sickle', YL), 'I052': ('solid', [DR], 'mdi:hammer-sickle', YL),
     'I053': ('solid', [R], 'gi:eagle-emblem', BK), 'I054': ('solid', [R], 'mdi:star', YL), 'I055': ('solid', [DR], 'mdi:star', YL),
