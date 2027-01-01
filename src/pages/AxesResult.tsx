@@ -52,7 +52,7 @@ export default function AxesResult() {
 
   if (!shown || !close[0]) return <div className="wrap"><p>No answers yet. <Link to="/tests">Take a test</Link></p></div>
   const extra = sorterIdeo && top ? (
-    <section className="both-tests rv-box">
+    <section id="tests" className="both-tests rv-box">
       <h2>Your two tests</h2>
       <div className="bt-row">
         <div><span className="small">Ideology test</span><b><Flag id={sorterIdeo.id} h={18} /> {sorterIdeo.name}</b><span className="small">{sorterSim}% match with your axes · #{sorterRank} of {IDEOLOGIES.length}</span></div>

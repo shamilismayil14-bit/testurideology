@@ -1,6 +1,6 @@
 import { AXES, IDEOLOGIES, ideologyProfile } from '../lib/scoring'
 import { GROUPS, groupScore, type Group } from '../lib/groups'
-import { SPREAD } from '../lib/scoring'
+import { matchPct } from '../lib/scoring'
 import type { Profile } from '../lib/types'
 
 export const GROUP_NAME: Record<string, string> = {
@@ -38,7 +38,7 @@ export function subSim(p: Profile, q: Profile, axes: string[]): number | null {
     }
   }
   if (!n) return null
-  return Math.max(0, Math.round(100 * (1 - Math.sqrt(s / n) / SPREAD)))
+  return matchPct(s / n, !p.known || !q.known)
 }
 
 /** Group scores (0..100 toward first pole) for every ideology, computed once. */
@@ -65,4 +65,10 @@ export const THEME_AXES: Record<string, string[]> = {
   federal: ['1'], democracy: ['2a', '2b', '2c', '22', '24'], security: ['14', '26', '25', '5'], militaristic: ['13'],
   nationalist: ['8', '9', '16', '23'], economy: ['3', '10', '18', '21'], morality: ['4', '11', '20'], religion: ['6'],
   egalitarian: ['19', '17'], revolution: ['15'], technology: ['12'], ecology: ['7'],
+}
+
+/** Place on the compass in % from the left and from the top. */
+export function compassPoint(p: Profile) {
+  const at = (id: string) => lean(p, GROUPS.find((g) => g.id === id)!)?.a
+  return { x: 100 - (at('economy') ?? 50), y: 100 - ((at('security') ?? 50) + (100 - (at('democracy') ?? 50))) / 2 }
 }

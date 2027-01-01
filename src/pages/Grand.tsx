@@ -1,14 +1,16 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { decodeAnswers, linked, packAnswers } from '../lib/codec'
 import { IDEOLOGIES, IDEOLOGY_BY_ID, closestIdeologies, ideologyProfile, profileOf, similarity } from '../lib/scoring'
 import { encodeScores } from '../lib/scorecode'
-import { withModifiers } from '../lib/flow'
 import { decodeF, foreignScores, foreignTypes } from '../lib/foreign'
 import { DIMS } from '../data/foreign'
 import { GRAND_STAGES, grand } from '../lib/grand'
 import { Flag, ResumePrompt } from '../components/ui'
 import ResultView from '../result/ResultView'
+import EditAnswers from '../result/EditAnswers'
+import type { AnswerSet } from '../lib/types'
+import { encodeAnswers } from '../lib/codec'
 
 /** Start page: what the grand test is, and a button to begin (or carry on). */
 export function GrandStart() {
@@ -44,7 +46,9 @@ export function GrandStart() {
 
 /** One page with all three results; the matches use every statement answered. */
 export function GrandResult() {
-  const [q] = useSearchParams()
+  const [q, setQ] = useSearchParams()
+  const [editing, setEditing] = useState(false)
+  const save = (a: AnswerSet) => { const n = new URLSearchParams(q); n.set('a', encodeAnswers(a)); setQ(n, { preventScrollReset: true }) }
   const sorter = q.get('i') ? IDEOLOGY_BY_ID[q.get('i')!] : undefined
   const mods = q.get('mods')?.split('|').filter(Boolean) ?? []
   const aset = useMemo(() => decodeAnswers(q.get('a') ?? ''), [q])
@@ -61,17 +65,16 @@ export function GrandResult() {
   const sRank = sorter ? 1 + IDEOLOGIES.filter((i) => (similarity(p, ideologyProfile(i.id)) ?? 0) > sSim).length : 0
   const agree = !!sorter && !!close[0] && sSim >= close[0].sim - 8
   const shown = agree ? sorter! : close[0]?.ideology
-  const title = shown ? (agree ? withModifiers(shown.name, mods) : shown.name) : 'My result'
 
   if (!shown) return <div className="wrap"><p>No answers yet. <Link to="/test/grand">Start the grand test</Link></p></div>
   const extra = (
     <>
-      <section className="grand-three rv-box">
+      <section id="tests" className="grand-three rv-box">
         <h2>Your three tests</h2>
         <div className="bt-row three">
           <div>
             <span className="small">Ideology test</span>
-            {sorter ? <b><Flag id={sorter.id} h={18} /> {withModifiers(sorter.name, mods)}</b> : <b>—</b>}
+            {sorter ? <b><Flag id={sorter.id} h={18} /> {sorter.name}</b> : <b>—</b>}
             {sorter && <span className="small">{sSim}% match with your axes · #{sRank} of {IDEOLOGIES.length}</span>}
           </div>
           <div>
@@ -91,7 +94,7 @@ export function GrandResult() {
             : `The two tests disagree: the ideology test follows a few key questions, the axes weigh all ${Object.keys(aset.statements).length} statements you answered. The headline follows the axes.`}
         </p>
       </section>
-      {DIMS.some((d) => fs[d.id] != null) && <section className="rv-box">
+      {DIMS.some((d) => fs[d.id] != null) && <section id="foreign" className="rv-box">
         <h2>Foreign policy</h2>
         {DIMS.map((d) => {
           const x = fs[d.id]
@@ -112,7 +115,8 @@ export function GrandResult() {
   )
   return (
     <div className="wrap">
-      <ResultView p={p} shown={shown} sim={similarity(p, ideologyProfile(shown.id)) ?? 0} share={share} code={code} editTo="/test/axes/long" extra={extra} name={title} title="Your grand test profile" />
+      <ResultView p={p} shown={shown} sim={similarity(p, ideologyProfile(shown.id)) ?? 0} share={share} code={code} editTo="/test/axes/long" extra={extra} tags={agree ? mods : []} title="Your grand test result" onEdit={() => setEditing(true)} aset={aset} onAnswers={save} />
+      {editing && <EditAnswers aset={aset} mode="long" onClose={() => setEditing(false)} onSave={(a) => { setEditing(false); save(a) }} />}
     </div>
   )
 }

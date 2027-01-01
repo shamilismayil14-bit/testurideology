@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { AnswerSet, Known } from '../lib/types'
 import { TOPICS, setSide, sideOf, sideWord, topicsOf, type Side, type StanceSet, type Topic } from '../lib/stances'
-import { FAITHS, faithName } from '../lib/faith'
-import { REGIONS, regionName } from '../lib/regions'
+import { FAITHS } from '../lib/faith'
+import { REGIONS } from '../lib/regions'
 import { flagUrl } from '../lib/refs'
 import Icon from './Icons'
 
@@ -14,7 +14,7 @@ const SETS: Record<StanceSet, { title: string; intro: string; result: string }> 
   past: { title: 'Whose side would you have been on?', result: 'Conflicts in history', intro: 'Slide toward the side you would have supported. These count half as much as the conflicts of today.' },
 }
 
-function Mark({ s }: { s: Side }) {
+export function Mark({ s }: { s: Side }) {
   if (s.flag) return <img className="sd-flag" src={flagUrl(s.flag)} alt="" />
   if (s.stripes) { const n = s.stripes.length; return <span className="sd-flag" style={{ background: `linear-gradient(${s.stripes.map((c, i) => `${c} ${(100 * i) / n}% ${(100 * (i + 1)) / n}%`).join(',')})` }} /> }
   return <i className="sd-dot" style={{ background: s.c }} />
@@ -125,25 +125,48 @@ function SideRows({ rows }: { rows: { t: Topic; v: number; est?: boolean }[] }) 
   )
 }
 
-/** On the result page: the sides you took, and a window to change them. */
-export function StandsResult({ a, onSave }: { a: AnswerSet; onSave?: (a: AnswerSet) => void }) {
-  const [draft, setDraft] = useState<AnswerSet | null>(null)
-  const rows = (set: StanceSet) => topicsOf(set).flatMap((t) => { const v = sideOf(a, t); return v === undefined ? [] : [{ t, v }] })
-  if (draft) return (
-    <div className="stands-edit">
-      {(['issue', 'now', 'past'] as const).map((s) => <div key={s}><h3>{SETS[s].result}</h3><SideGrid set={s} a={draft} onChange={setDraft} /></div>)}
-      <h3>Your religion</h3><FaithPick a={draft} onChange={setDraft} />
-      <h3>Regions you want to see first</h3><RegionPick a={draft} onChange={setDraft} />
-      <div className="step-foot"><button className="btn-ghost" onClick={() => setDraft(null)}>Cancel</button><button className="btn-go" onClick={() => { onSave?.(draft); setDraft(null) }}>Save</button></div>
+/** A window over the page, closed with Cancel, Escape or a click outside. */
+function Window({ title, onClose, onSave, children }: { title: string; onClose: () => void; onSave: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', h); document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', h); document.body.style.overflow = '' }
+  }, [onClose])
+  return (
+    <div className="ea-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div className="win" role="dialog" aria-modal="true" aria-label={title}>
+        <h2>{title}</h2>
+        <div className="win-body">{children}</div>
+        <div className="step-foot"><button className="btn-ghost" onClick={onClose}>Cancel</button><button className="btn-go" onClick={onSave}>Save</button></div>
+      </div>
     </div>
   )
-  const any = (['issue', 'now', 'past'] as const).some((s) => rows(s).length)
+}
+
+/** On the result page: the sides you took in one set, and a window to change them. */
+export function StandsResult({ a, set, onSave }: { a: AnswerSet; set: StanceSet; onSave?: (a: AnswerSet) => void }) {
+  const [draft, setDraft] = useState<AnswerSet | null>(null)
+  const rows = topicsOf(set).flatMap((t) => { const v = sideOf(a, t); return v === undefined ? [] : [{ t, v }] })
+  const note = { issue: 'Six of these are statements of the test. Gender identity and guns count as half an axis each.', now: 'Each counts as half an axis. Someone who takes your side matches you more, someone on the other side less.', past: 'Each counts half as much as a conflict of today.' }[set]
   return (
     <>
-      <p className="muted">{any ? 'Sides on conflicts, gender identity and guns count as extra, lighter axes. Where the site only estimates the other side\'s view, it counts half.' : 'You have not taken a side yet. Adding a few makes your matches sharper.'}</p>
-      {(['issue', 'now', 'past'] as const).map((s) => rows(s).length > 0 && <div key={s} className="stands-set"><h3>{SETS[s].result}</h3><SideRows rows={rows(s)} /></div>)}
-      {(a.faith || a.regions) && <p className="muted">{a.faith && <>Religion: <b>{faithName(a.faith)}</b>. </>}{a.regions && <>First regions: <b>{a.regions.map(regionName).join(', ')}</b>.</>}</p>}
-      {onSave && <button className="btn-ghost sm" onClick={() => setDraft(a)}>✎ {any ? 'Change' : 'Take sides'}</button>}
+      <div className="st-head"><p className="muted">{rows.length ? note : 'You have not taken a side yet. Adding a few makes your matches sharper.'}</p>{onSave && <button className="btn-dark sm" onClick={() => setDraft(a)}>{rows.length ? 'Change' : 'Take sides'}</button>}</div>
+      <SideRows rows={rows} />
+      {draft && <Window title={SETS[set].title} onClose={() => setDraft(null)} onSave={() => { onSave?.(draft); setDraft(null) }}><SideGrid set={set} a={draft} onChange={setDraft} /></Window>}
+    </>
+  )
+}
+
+/** In the banner of the result page: first regions and religion. */
+export function RegionsButton({ a, onSave }: { a: AnswerSet; onSave: (a: AnswerSet) => void }) {
+  const [draft, setDraft] = useState<AnswerSet | null>(null)
+  return (
+    <>
+      <button className="hb-btn" onClick={() => setDraft(a)}>{a.regions ? 'Change' : 'Choose'}</button>
+      {draft && <Window title="Regions and religion" onClose={() => setDraft(null)} onSave={() => { onSave(draft); setDraft(null) }}>
+        <p className="step-p">Figures, countries and parties from these regions are shown first. Percentages stay the same.</p><RegionPick a={draft} onChange={setDraft} />
+        <h3>Your religion</h3><p className="step-p">Only leaves out the politics of other religions.</p><FaithPick a={draft} onChange={setDraft} />
+      </Window>}
     </>
   )
 }

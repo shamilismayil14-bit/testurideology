@@ -1,6 +1,6 @@
 import refsData from '../data/refs.json'
 import type { Profile } from './types'
-import { profileOf, similarity } from './scoring'
+import { exactSimilarity, profileOf } from './scoring'
 import { knownOf } from './stances'
 
 interface RefBase { id: string; name: string; a: string }
@@ -31,9 +31,10 @@ export function refProfile(r: RefBase): Profile {
 
 export function closest<T extends RefBase>(p: Profile, list: T[], k = 3): { ref: T; sim: number }[] {
   return list
-    .map((ref) => ({ ref, sim: similarity(p, refProfile(ref)) ?? 0 }))
+    .map((ref) => ({ ref, sim: exactSimilarity(p, refProfile(ref)) ?? 0 }))
     .sort((a, b) => b.sim - a.sim)
     .slice(0, k)
+    .map((x) => ({ ...x, sim: Math.round(x.sim) }))
 }
 
 /** Countries that have scored parties, for the party selector. */
@@ -43,3 +44,6 @@ export const PARTY_COUNTRIES = [...new Map(PARTIES.filter((p) => !p.historical).
 /** Flag image for an ISO code (modern countries). Historical states get no flag. */
 export const flagUrl = (iso: string) => `${import.meta.env.BASE_URL}flags/${iso.toLowerCase()}.svg`
 export const HAS_FLAG = (iso: string) => !['SU', 'DD', 'OT'].includes(iso)
+
+/** "Communist Party (Nepal)": short party names need their country to mean anything. */
+export const partyName = (x: { name: string; country?: string }) => (x.country && x.name.split(' ').length <= 2 ? `${x.name} (${x.country})` : x.name)

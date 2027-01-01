@@ -144,7 +144,15 @@ const WEIGHT: Record<AxisScore['confidence'], number> = { high: 1, medium: 0.75,
 /** Average answer gap (on the -2..+2 scale) that counts as a 0 % match. */
 export const SPREAD = 2.5
 
-export function similarity(p: Profile, q: Profile): number | null {
+/** Average squared distance to a percentage. Entries on the site are compared by distance, which keeps them well apart.
+ *  A person is compared by squared distance: nobody answers 221 statements exactly like a theory, so small differences cost
+ *  little and big ones a lot. The order of matches is the same either way. */
+const matchExact = (ms: number, person: boolean) => Math.max(0, 100 * (1 - (person ? ms / SPREAD ** 2 : Math.sqrt(ms) / SPREAD)))
+export const matchPct = (ms: number, person: boolean) => Math.round(matchExact(ms, person))
+
+export const similarity = (p: Profile, q: Profile): number | null => { const s = exactSimilarity(p, q); return s == null ? null : Math.round(s) }
+/** Unrounded, for putting matches in order. */
+export function exactSimilarity(p: Profile, q: Profile): number | null {
   let sw = 0, s = 0
   for (const ax of AXES) {
     let n = 0, d = 0
@@ -176,13 +184,14 @@ export function similarity(p: Profile, q: Profile): number | null {
   }
   if (!sw) return null
   // 2.5 points apart on average (about where opposite camps sit) counts as 0 %, so matches spread out instead of bunching at 50-90 %
-  return Math.max(0, Math.round(100 * (1 - Math.sqrt(s / sw) / SPREAD)))
+  return matchExact(s / sw, !p.known || !q.known)
 }
 
 export function closestIdeologies(p: Profile, k = 5, exclude?: string) {
   // someone who gave their religion is not matched with the politics of another one
   return IDEOLOGIES.filter((i) => i.id !== exclude && fitsFaith(i.id, p.faith))
-    .map((i) => ({ ideology: i, sim: similarity(p, ideologyProfile(i.id)) ?? 0 }))
+    .map((i) => ({ ideology: i, sim: exactSimilarity(p, ideologyProfile(i.id)) ?? 0 }))
     .sort((a, b) => b.sim - a.sim)
     .slice(0, k)
+    .map((x) => ({ ...x, sim: Math.round(x.sim) }))
 }
