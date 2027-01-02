@@ -33,7 +33,7 @@ function Sheet({ p, top, sim, n, aset, qr, tall }: Omit<Props, 'code'> & { qr: s
     <div className={'k' + (tall ? ' tall' : '') + (sides.length ? '' : ' nosides')} style={{ ['--k' as string]: fam.c }}>
       <header>
         <div><small>testur<b>ideology</b></small><small>{n} statements · 28 axes</small></div>
-        <div className="k-title"><span><Flag id={top.id} h={34} /> {top.family}</span><h3>{top.name}</h3></div>
+        <div className="k-title"><span><Flag id={top.id} h={34} /> {top.family} · {top.spectrum}</span><h3>{top.name}</h3></div>
         <strong>{sim}%<small>match</small></strong>
       </header>
       <div className="k-body">

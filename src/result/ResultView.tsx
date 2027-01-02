@@ -11,6 +11,7 @@ import EntityImage from '../components/EntityImage'
 import Icon from '../components/Icons'
 import { CountUp, Reveal } from '../components/Motion'
 import { familyStyle } from '../lib/family'
+import { spectrumStyle } from '../lib/spectrum'
 import { inRegions, regionName } from '../lib/regions'
 import { RegionsButton, StandsResult } from '../components/Sides'
 import type { AnswerSet } from '../lib/types'
@@ -384,12 +385,13 @@ export default function ResultView({ p, shown, sim, share, code, editTo, extra, 
           <div className="hb-l">
             <small>{title}{n ? ` · ${n} statements` : ''}</small>
             <h1>{shown.name}</h1>
+            <div className="hb-fam"><b>{shown.family}</b><span title={spectrumStyle(shown.spectrum).desc}>{shown.spectrum}</span></div>
             <p>{describe(shown.id)}</p>
             {!!tags?.length && <ul className="hb-tags" aria-label="Your strands">{tags.map((t) => <li key={t}>{t}</li>)}</ul>}
             <div className="hb-links"><Link to={`/library/${shown.slug}`}>About {shown.name} →</Link>{onEdit ? <button onClick={onEdit}>Edit answers</button> : <Link to={editTo}>Take it again</Link>}</div>
           </div>
           <div className="hb-r">
-            <div className="hb-match"><strong><CountUp to={sim} />%</strong><span>match with {shown.name}, part of {shown.family.toLowerCase()}</span></div>
+            <div className="hb-match"><strong><CountUp to={sim} />%</strong><span>match with {shown.name}</span></div>
             {facts.map(([k, v, to]) => <div key={k}><small>{k}</small><Link to={to}>{v}</Link></div>)}
             {aset && onAnswers && <div className="hb-reg"><span><small>First regions</small><b>{aset.regions ? aset.regions.map(regionName).join(', ') : 'The whole world'}</b></span><RegionsButton a={aset} onSave={onAnswers} /></div>}
           </div>

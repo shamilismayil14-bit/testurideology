@@ -1688,3 +1688,4 @@ main { overflow-x: clip; }
 .k:not(.tall) .k-axes { height: calc(100% - 36px); align-content: space-between; gap: 0 26px; } .k:not(.tall) .k-ax { grid-template-columns: 22px minmax(0, 1.9fr) 1fr 48px; gap: 8px; font-size: 17px; } .k.tall .k-ax { grid-template-columns: 22px minmax(0, 1.7fr) 1fr 50px; }
 .k footer b { color: #151515; } .win h2 { margin-bottom: 1.4rem; }
 :root[data-theme='dark'] .rv .oi-card em { color: var(--muted); } :root[data-theme='dark'] .rv .cp-tile b, :root[data-theme='dark'] .rv .cp-tile small { color: var(--ink); }
+.hb-fam { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.1rem; font-size: 1.1rem; } .hb-fam b { background: #fff; color: var(--hc); border-radius: 99px; padding: .3rem 1rem; } .hb-fam span { font-weight: 600; }
